@@ -4587,6 +4587,670 @@ CH.push((function(){
   };
 })());
 
+CH.push((function(){
+
+  var CATS = ["State-Building","Environment","Economics","Culture","Social Structure"];
+
+  // Definitions follow the AMSCO Chapter 19 reading (no teacher Knowt set yet).
+  var VOCAB = [
+    // ---- State-Building ----
+    ["Gunpowder Empires","Large multiethnic states in Southwest, Central, and South Asia that relied on firearms to conquer and control their territories.","State-Building"],
+    ["Tamerlane","Mongol-Turkic ruler (Timur the Lame) of the late 1300s whose ruthless conquests in Persia and India set the stage for the rise of the Turkic empires.","State-Building"],
+    ["Samarkand","Trading city in modern-day Uzbekistan that served as Tamerlane's base and a center of learning and the arts under his rule.","State-Building"],
+    ["Ottoman Empire","The largest and most enduring Islamic empire of the period, founded by the Osman Dynasty in the 1300s and lasting until its defeat in 1918.","State-Building"],
+    ["Constantinople","Byzantine capital that fell to Ottoman cannon in 1453 and was renamed Istanbul.","State-Building"],
+    ["Mehmed II (\"the Conqueror\")","Ottoman sultan (ruled 1451–1481) who besieged and took Constantinople in 1453 and made it the empire's capital.","State-Building"],
+    ["Topkapi Palace","Royal residence of the Ottoman sultans in Istanbul, begun during the reign of Mehmed II.","State-Building"],
+    ["Suleiman I","Ottoman sultan (ruled 1520–1566) under whom the empire reached its peak; called \"the Lawgiver\" for reforming the legal system.","State-Building"],
+    ["Vienna","Main city of Austria that Suleiman's armies besieged in 1529 but failed to take, causing great fear in Christian Europe.","State-Building"],
+    ["Rhodes","Eastern Mediterranean island, long a stronghold of Christian knights, captured by Suleiman's navy in 1522.","State-Building"],
+    ["viziers","Strong advisors who came to occupy influential positions in Ottoman government and spoke for the sultan as sultans became less capable.","State-Building"],
+    ["Battle of Lepanto","1571 naval battle in which a mostly Spanish and Venetian force defeated the Ottomans after Suleiman's death.","State-Building"],
+    ["Sick Man of Europe","Nickname for the Ottoman Empire as it declined under weak sultans and strong European neighbors.","State-Building"],
+    ["Safavids","Shia Islamic empire in Persia (Iran) that rose in the 1500s through military might and strong leadership, despite having no real navy and no natural defenses.","State-Building"],
+    ["Ismail","Young Safavid military leader who conquered Iran, was proclaimed shah in 1501, and used Shia Islam as a unifying force.","State-Building"],
+    ["shah","Persian title equivalent to king or emperor.","State-Building"],
+    ["Shah Abbas I (\"Abbas the Great\")","Safavid ruler (1587–1629) who led the empire at its height, imported European weapons and advisors, and beautified Isfahan.","State-Building"],
+    ["Isfahan","Safavid capital beautified by Shah Abbas with broad avenues, parks, mosques, schools, and famous gardens.","State-Building"],
+    ["Qizilbash","Turkic (Turcoman) militants who helped establish the Safavid Empire and served as its warriors.","State-Building"],
+    ["Babur","Descendant of Tamerlane who founded the Mughal Dynasty in northern India in the 1520s.","State-Building"],
+    ["Akbar","Most capable Mughal ruler (1556–1605), known for efficient government, religious tolerance, and support of the arts.","State-Building"],
+    ["Delhi","Capital of Akbar's Mughal Empire in northern India.","State-Building"],
+    ["Shah Jahan","Mughal ruler (1627–1658) who built the Taj Mahal as a tomb for his wife.","State-Building"],
+    ["Aurangzeb","Mughal ruler (1658–1707) who expanded south, drained the treasury, tried to rid the empire of Hindu influences, and enforced strict Islamic rules.","State-Building"],
+    // ---- Environment ----
+    ["Bosporus Strait","The only waterway linking the Aegean Sea with the Black Sea; controlling it made Istanbul a nexus for trade.","Environment"],
+    ["Strait of Hormuz","Vital waterway between the Persian Gulf and the Gulf of Oman, held by the Portuguese until Shah Abbas took it with English help in 1622.","Environment"],
+    // ---- Economics ----
+    ["middlemen","Traders who handle goods moving in both directions and profit from the exchange, as Ottoman traders did between Europe and Asia.","Economics"],
+    ["trade agreements","Deals such as the Ottomans' with France that opened commerce but diminished Ottoman profits in the long term.","Economics"],
+    ["Barbary pirates","Mediterranean pirates who captured Europeans and sold them as slaves to the sultan and other high officials.","Economics"],
+    ["Grand Bazaar","Istanbul marketplace full of foreign imports such as Russian amber, Chinese silk and spices, African ivory, and Persian carpets.","Economics"],
+    // ---- Culture ----
+    ["ghazi ideal","Model for warrior life from the Eurasian steppes that blended nomadic values with willingness to serve as a holy fighter for Islam.","Culture"],
+    ["Suleimani Mosque","Magnificent mosque Suleiman ordered built in Istanbul, visible from the Golden Horn.","Culture"],
+    ["coffeehouses","Ottoman meeting places for business deals, poetry recitations, and scholarly debates; they thrived even though banned by Islamic law.","Culture"],
+    ["ulama","Scholars and experts in Islamic law who competed with the warrior aristocracy for positions in the Ottoman bureaucracy.","Culture"],
+    ["Shariah Law","System of Islamic jurisprudence covering all aspects of life, such as criminal justice, marriage, and inheritance; it replaced Justinian's law in Ottoman lands.","Culture"],
+    ["harem","Residence where a ruler's wives and concubines lived; rivalry there to promote heirs gave rise to \"harem politics.\"","Culture"],
+    ["miniature paintings","Small detailed Ottoman paintings and illuminated manuscripts that became famous after Mehmed II set up a workshop to produce them.","Culture"],
+    ["Sikhism","Relatively new religion that developed from Hinduism and may have been influenced by Sufism; Akbar gave it land grants.","Culture"],
+    ["sati","Ritual in which a widow killed herself on her husband's funeral pyre; Akbar tried, in vain, to ban it.","Culture"],
+    ["Din-i-Ilahi","\"Divine faith\" that Akbar created to reconcile Hinduism and Islam; it never caught on.","Culture"],
+    ["Taj Mahal","Mughal mausoleum in Agra built by Shah Jahan as a tomb for his wife, blending Islamic and Indian arts.","Culture"],
+    ["Sunni–Shia split","Religious division that fueled conflict between the Sunni Ottomans and the Shia Safavids, still felt in Iraq and Iran today.","Culture"],
+    // ---- Social Structure ----
+    ["devshirme","Ottoman system that forcibly recruited Christian boys from conquered lands, converted them to Islam, and trained them for the military or government.","Social Structure"],
+    ["Janissaries","Elite Ottoman infantry made up of boys taken through the devshirme; called \"slaves of the state\" but offered a path of upward mobility.","Social Structure"],
+    ["impressed","Forced into service, as many people were in the Ottoman navy as galley slaves.","Social Structure"],
+    ["zamindars","Mughal officials in charge of taxes, construction, or water supply; later paid in land grants and allowed to keep part of the peasants' taxes.","Social Structure"],
+    ["castes","Social groupings in India, usually tied to specific occupations; merchant castes handled trade, banking, and handicrafts.","Social Structure"],
+    ["harem politics","Competition among a sultan's wives, concubines, and eunuchs to promote heirs; it weakened later Ottoman and Mughal rulers.","Social Structure"]
+  ].map(function(v){ return {term:v[0], def:v[1], cat:v[2]}; });
+
+  var SHEET = [
+    {name:"Big picture", dates:"1450–1750", items:[
+      "Three Islamic <b>Gunpowder Empires</b>: <b>Ottoman</b>, <b>Safavid</b>, <b>Mughal</b> (Russia was the fourth gunpowder empire)",
+      "All rose on cannons and firearms, ruled many ethnic groups, and left great art and buildings",
+      "All declined as Western Europe got stronger, especially at sea",
+      "Russia modernized its army and survived; the Islamic empires did not"
+    ]},
+    {name:"What the three shared", dates:"", items:[
+      "Muslim rulers from <b>nomadic Turkic</b> backgrounds who spoke Turkic languages",
+      "Filled power vacuums left by the breakup of the Mongol khanates",
+      "Armies built on artillery, cannons, and gunpowder",
+      "Rivals were weak and corrupt, and Europe fought itself instead of uniting against them"
+    ]},
+    {name:"Tamerlane", dates:"late 1300s", items:[
+      "Mongol-Turkic conqueror from <b>Samarkand</b>: Persia and India",
+      "Massacred about 100,000 Hindus outside Delhi",
+      "Supported learning, literature, and architecture in Samarkand",
+      "Used heavy artillery but left no lasting government; his empire fell apart",
+      "His descendant <b>Babur</b> founded the Mughals"
+    ]},
+    {name:"Ottoman rise", dates:"1300s–1566", items:[
+      "Osman Dynasty ruled over 600 years, until 1918",
+      "<b>Mehmed II</b> took <b>Constantinople</b> in 1453 with cannon; renamed it Istanbul",
+      "Istanbul controlled the <b>Bosporus Strait</b>; <b>Topkapi Palace</b> begun",
+      "Took the Balkans, made Venice pay a yearly tax; later Syria, Egypt, Algeria",
+      "<b>Suleiman I</b>: took Hungary 1526, besieged <b>Vienna</b> 1529, took <b>Rhodes</b> 1522; \"the Lawgiver\""
+    ]},
+    {name:"Devshirme and Janissaries", dates:"", items:[
+      "Christian boys aged 8 to 20 taken from conquered European lands",
+      "Converted to Islam, trained in politics, arts, military",
+      "Best became <b>Janissaries</b>; others became administrators, scribes, tax collectors",
+      "\"Slaves of the state,\" yet a path of upward mobility; some parents wanted it",
+      "Later the Janissaries tried coups against the sultans"
+    ]},
+    {name:"Ottoman economy", dates:"", items:[
+      "Tribute from conquered areas; navy let traders act as <b>middlemen</b>",
+      "Controlled North African gold and slave trade",
+      "Sold own tiles, pottery, rugs; Christian and Jewish merchants taxed but free to trade",
+      "<b>Trade agreements</b> with France hurt profits long term",
+      "New American cash crops near Izmir: cotton and tobacco",
+      "Heavy taxes on peasants and corrupt local collectors fed decline"
+    ]},
+    {name:"Ottoman society", dates:"", items:[
+      "Warrior aristocracy competed with the <b>ulama</b> for posts",
+      "<b>Viziers</b> gained power as sultans weakened; <b>harem politics</b>",
+      "Small middle class of merchants and artisans, then poor peasants, then slaves",
+      "Slaves from war, <b>Barbary pirates</b>, and <b>impressed</b> galley rowers",
+      "Welcomed Jews expelled from Spain in 1492; non-Muslims paid a tax; elite always Muslim"
+    ]},
+    {name:"Ottoman decline", dates:"1571 on", items:[
+      "<b>Battle of Lepanto</b> 1571: Spanish and Venetian fleet beats the Ottomans",
+      "Weak sultans, strong European neighbors: \"<b>Sick Man of Europe</b>\"",
+      "Women and eunuchs powerful behind the scenes",
+      "Grew less tolerant and more insular; slavery lasted into the 1900s"
+    ]},
+    {name:"Ottoman continuity and change", dates:"", items:[
+      "Change: Orthodox Christianity to Islam, emperor to sultan, Justinian's law to <b>Shariah</b>",
+      "Continuity: Istanbul still the west end of the Silk Roads; <b>Grand Bazaar</b>",
+      "<b>Coffeehouses</b> thrived even though banned; scholars read Aristotle and Ibn Khaldun",
+      "Hagia Sophia turned into a mosque; <b>miniature paintings</b>; guilds for gold, silver, silk"
+    ]},
+    {name:"Safavids", dates:"1501–1760", items:[
+      "Squeezed in the middle, no real navy, no natural defenses",
+      "<b>Ismail</b> proclaimed <b>shah</b> in 1501 at about 14 or 15; Shia Islam unified the state",
+      "Constant war with the Sunni Ottomans; stopped at <b>Tabriz</b> in 1541",
+      "Fights were also over overland trade routes, and kept both from threatening Europe",
+      "<b>Qizilbash</b> warriors; no religious tolerance, Sunnis forced to convert"
+    ]},
+    {name:"Shah Abbas I", dates:"1587–1629", items:[
+      "Safavid height; drafted Christian boys like the Janissaries",
+      "Imported European weapons and European military advisors",
+      "Shahs ran religion too: a Shia theocracy, a model for today's Iran",
+      "Beautified <b>Isfahan</b>; took the <b>Strait of Hormuz</b> in 1622 with English ships"
+    ]},
+    {name:"Safavid decline", dates:"1722–1760", items:[
+      "Weak shahs, lavish spending, military costs, falling revenue",
+      "1722: Sunni Pashtun (Afghan) rebels sack Isfahan",
+      "Ottomans and Russians grab land; replaced by the Zand Dynasty in 1760",
+      "Women veiled but could inherit and sometimes divorce under Islamic law; little political power"
+    ]},
+    {name:"Mughal India", dates:"1520s–1800s", items:[
+      "<b>Babur</b>, descendant of Tamerlane, founds the dynasty in the 1520s",
+      "<b>Akbar</b> (1556–1605): conquers south and west, rules from <b>Delhi</b>",
+      "Fair laws, appeals to the emperor, strong civil service",
+      "<b>Zamindars</b> collect taxes; later paid in land, kept more taxes, built private armies",
+      "Peasants paid one third of their produce"
+    ]},
+    {name:"Akbar's tolerance", dates:"", items:[
+      "Grants to Hindus, Muslims, a Catholic church in Goa, and <b>Sikhs</b>",
+      "Hindus in government; married Hindu wives",
+      "Ended the tax on non-Muslims for Hindus; invited Catholic priests to explain Christianity",
+      "Tried to ban child marriage and <b>sati</b>, in vain",
+      "<b>Din-i-Ilahi</b> failed to unite Hindus and Muslims"
+    ]},
+    {name:"Later Mughals", dates:"1627–1707", items:[
+      "Arab traders carried most overseas trade: textiles, spices, gems for gold and silver",
+      "<b>Shah Jahan</b> built the <b>Taj Mahal</b>",
+      "<b>Aurangzeb</b> killed his brothers for the throne, expanded south, drained the treasury",
+      "Banned music, pushed strict Islam, sparked Hindu and peasant revolts",
+      "After him, British and French gained power; British took over in the 1800s"
+    ]},
+    {name:"Why they declined", dates:"", items:[
+      "Pressure from European trading companies, especially the British",
+      "Heirs fighting through harem politics",
+      "Weak or corrupt leaders; fell behind in military and naval technology",
+      "Expensive armies meant crushing taxes on peasants",
+      "Religious divisions: Hindu vs Muslim, Sunni vs Shia"
+    ]},
+    {name:"Historians' debate", dates:"", items:[
+      "<b>Hodgson</b> coined \"Gunpowder Empires\" in the 1970s",
+      "<b>Pomeranz and Topik</b>: the empires joined the global economy (coffee)",
+      "<b>Minorsky</b>: Safavids fell from poor leadership, the harem's \"shadow government\"",
+      "<b>McNeill</b>: they failed to keep up with European military innovations",
+      "<b>Amy Chua</b>: they were strongest when most tolerant, so the Ottomans outlasted the others"
+    ]}
+  ];
+
+  var TABLES = [
+    {title:"Ottoman, Safavid, and Mughal Empires, 1450–1750", head:["","Ottoman","Safavid","Mughal"], rows:[
+      ["Religion","Mostly Sunni; some tolerance under Suleiman, less under later rulers","Mostly Shia; no tolerance, Ismail made Sunnis convert","Tolerance under Akbar, but his blend of Islam and Hinduism wasn't popular; less tolerance later"],
+      ["Taxes","Taxes on non-Muslims and on peasants","Taxes used to push people toward Shia Islam","Tax on non-Muslims ended by Akbar, brought back later; taxes on peasants"],
+      ["Military","Janissaries granted villages for upkeep; military independent of central government; strong navy","Qizilbash warriors helped found the empire; military independent of central government; no real navy","Warriors granted villages; zamindars made the military independent of central government; small navy"]
+    ]},
+    {title:"The empires at a glance", head:["Empire","Key rulers","Capital","Ended"], rows:[
+      ["Ottoman","Mehmed II, Suleiman I","Istanbul","1918, after World War I (became Turkey)"],
+      ["Safavid","Ismail, Shah Abbas I","Isfahan","1760, replaced by the Zand Dynasty"],
+      ["Mughal","Babur, Akbar, Shah Jahan, Aurangzeb","Delhi","British took power in the 1800s"]
+    ]},
+    {title:"Monumental architecture", head:["Empire","Building","Where"], rows:[
+      ["Ottoman","Suleimani Mosque; Topkapi Palace; Hagia Sophia made a mosque","Istanbul"],
+      ["Safavid","Mosques, parks, and gardens of Isfahan","Isfahan"],
+      ["Mughal","Taj Mahal (a tomb)","Agra"]
+    ]},
+    {title:"Why did the Gunpowder Empires rise and decline?", head:["Historian","Argument"], rows:[
+      ["Marshall Hodgson","Coined \"Gunpowder Empires\" for the big land empires of 1450–1750"],
+      ["Pomeranz and Topik","The empires became part of the growing global economy, like coffee reaching Europe"],
+      ["Vladimir Minorsky","Safavids fell from fading ideology, military infighting, and the harem's shadow government"],
+      ["William McNeill","Rulers didn't keep up with European military and naval innovations"],
+      ["Amy Chua","Empires were strongest when most tolerant; intolerance brought decline"]
+    ]}
+  ];
+
+  var TIMELINE = [
+    ["late 1300s","Tamerlane conquers Persia and India from Samarkand"],
+    ["1300s","Osman Dynasty founds the Ottoman Empire"],
+    ["1451","Mehmed II becomes sultan"],
+    ["1453","Ottomans take Constantinople; it becomes Istanbul"],
+    ["1492","Ottomans welcome Jews expelled from Spain"],
+    ["1501","Ismail proclaimed shah of Iran"],
+    ["1520","Suleiman I becomes sultan"],
+    ["1520s","Babur founds the Mughal Dynasty"],
+    ["1522","Ottomans capture Rhodes"],
+    ["1526","Ottomans overrun Hungary"],
+    ["1529","First Ottoman siege of Vienna fails"],
+    ["1541","Ottomans stop the Safavids at Tabriz"],
+    ["1556","Akbar begins his reign"],
+    ["1566","Suleiman dies"],
+    ["1571","Battle of Lepanto"],
+    ["1587","Shah Abbas I takes the Safavid throne"],
+    ["1605","Akbar dies"],
+    ["1622","Abbas takes the Strait of Hormuz with English help"],
+    ["1627","Shah Jahan begins his reign"],
+    ["1639","Lasting Ottoman-Safavid peace"],
+    ["1658","Aurangzeb takes the throne"],
+    ["1707","Aurangzeb dies; Mughal decline speeds up"],
+    ["1722","Afghan rebels sack Isfahan"],
+    ["1760","Zand Dynasty replaces the Safavids"],
+    ["1918","Ottoman Empire defeated in World War I"]
+  ];
+
+  var CONTENT_Q = [
+    ["What did all three Islamic Gunpowder Empires rely on to conquer and control land?",["Navies","Firearms and cannons","Elephants","Mercenaries from Europe"],1],
+    ["Which city did Tamerlane rule from?",["Baghdad","Samarkand","Delhi","Isfahan"],1],
+    ["Who took Constantinople in 1453?",["Suleiman I","Mehmed II","Tamerlane","Shah Abbas"],1],
+    ["What waterway made Istanbul a nexus for trade?",["Strait of Hormuz","Bosporus Strait","Strait of Gibraltar","Red Sea"],1],
+    ["Under which sultan did the Ottoman Empire reach its peak?",["Mehmed II","Suleiman I","Osman","Ismail"],1],
+    ["What were boys taken through the devshirme trained to become?",["Merchants","Janissaries and administrators","Priests","Farmers"],1],
+    ["Which battle in 1571 was a major Ottoman naval defeat?",["Vienna","Lepanto","Tabriz","Rhodes"],1],
+    ["Which branch of Islam did the Safavids use to unify their state?",["Sunni","Shia","Sufi","Ibadi"],1],
+    ["Who took the Strait of Hormuz with English help in 1622?",["Ismail","Shah Abbas I","Akbar","Suleiman"],1],
+    ["Who founded the Mughal Dynasty?",["Akbar","Babur","Aurangzeb","Shah Jahan"],1],
+    ["What faith did Akbar create to reconcile Hinduism and Islam?",["Sikhism","Din-i-Ilahi","Sufism","Zoroastrianism"],1],
+    ["Who built the Taj Mahal?",["Akbar","Shah Jahan","Aurangzeb","Babur"],1],
+    ["Textbook MC: Busbecq's description of Suleiman's court is best understood in the context of the Ottoman practice of",["Allowing traders to serve as middlemen","Inviting sons of Muslim peasants to become Janissaries","Letting local officials grow rich from taxes","Converting Christian boys to Islam and training them in politics and the military"],3],
+    ["Textbook MC: Which development contradicted Busbecq's view that Ottoman officials rose by merit?",["European slaves served as galley slaves","Christians and Jews rose to high posts","Public servants grew wealthy and corrupt by skimming taxes","Parents wanted their sons to become Janissaries"],2],
+    ["Textbook MC: According to an Ottoman legal opinion from 1650, one right women had under Islamic law was the right",["To inherit property","To divorce","To represent themselves in court","To legal counsel"],1],
+    ["Textbook MC: An important source of political power for women in the Ottoman Empire was",["Local politics","Harem politics","The devshirme","The Janissary system"],1],
+    ["Textbook MC: Rivalry between Iran and Turkey today is rooted in historical conflict over",["How to practice Islam correctly","Control of natural resources","The role of the shah","Democracy"],0]
+  ];
+
+  var TF_Q = [
+    ["The leaders of all three Islamic Gunpowder Empires came from nomadic Turkic backgrounds.",true,"They also spoke Turkic languages.","State-Building"],
+    ["Tamerlane left behind a strong, lasting government in the lands he conquered.",false,"His empire fell apart except for the area Babur later took.","State-Building"],
+    ["Mehmed II's cannon helped break the walls of Constantinople.",true,"The city fell in 1453.","State-Building"],
+    ["Suleiman's armies captured Vienna in 1529.",false,"They besieged it twice and failed.","State-Building"],
+    ["Janissaries were called \"slaves of the state\" but could rise to high positions.",true,"Some parents even wanted their sons taken.","Social Structure"],
+    ["The Safavids had a strong navy on the Arabian Sea.",false,"They had no real navy.","State-Building"],
+    ["Akbar ended the tax on non-Muslims for Hindus.",true,"Later rulers brought it back.","Economics"],
+    ["Aurangzeb continued Akbar's policy of religious tolerance.",false,"He tried to rid the empire of Hindu influences and banned music.","Culture"],
+    ["Coffeehouses thrived in the Ottoman Empire even though Islamic law banned them.",true,"They hosted business, poetry, and debates.","Culture"],
+    ["Shah Abbas I took the Strait of Hormuz with the help of English ships.",true,"1622, the start of British interest in Iran.","Environment"]
+  ];
+
+  // Reading-guide questions written from the AMSCO reading (the teacher's packet for this chapter hasn't been added yet).
+  var PACKET = [
+    {section:"Introduction", items:[
+      {q:"What does the term Gunpowder Empires mean?", a:"Large multiethnic states in Southwest, Central, and South Asia that relied on firearms to conquer and control their land."},
+      {q:"Name the three Islamic Gunpowder Empires.", a:"The Ottoman, Safavid, and Mughal Empires. (Russia was the other gunpowder empire.)"},
+      {q:"Why did Russia survive while the Islamic empires fell?", a:"Russia modernized its army on English, French, and Dutch models; the Islamic empires did not modernize."}
+    ]},
+    {section:"Rise of the Islamic Gunpowder Empires", items:[
+      {q:"List four traits the leaders of the three empires shared.", a:"Nomadic Turkic backgrounds, Turkic languages, they took advantage of power vacuums left by the Mongol khanates, and they relied on gunpowder armies."},
+      {q:"Besides their own military might, what helped these empires succeed early on?", a:"The regimes they replaced were weak and corrupt, and European nations fought each other instead of uniting against them."},
+      {q:"What was the ghazi ideal?", a:"A model for warrior life that blended nomadic values with serving as a holy fighter for Islam."},
+      {q:"What did Tamerlane do well, and where did he fail?", a:"He used artillery to conquer and protect Silk Road routes and supported learning and the arts in Samarkand, but he left no effective government, so wars ruined the economy."}
+    ]},
+    {section:"The Ottoman Empire", items:[
+      {q:"How did Mehmed II take Constantinople, and why did Istanbul prosper?", a:"Ottoman cannon broke the triple walls in 1453. Istanbul controlled the Bosporus Strait, the only link between the Aegean and Black Seas."},
+      {q:"How did the devshirme work?", a:"Christian boys aged 8 to 20 were taken from conquered European lands, converted to Islam, and trained for the army (Janissaries) or government."},
+      {q:"Why was becoming a Janissary a form of upward mobility?", a:"Though called slaves of the state, they could rise to elite military and government posts, so some parents wanted their sons recruited."},
+      {q:"What did Suleiman I accomplish?", a:"He took Hungary (1526) and Rhodes (1522), besieged Vienna (1529), took Tripoli, built the Suleimani Mosque, and reformed the law (\"the Lawgiver\")."},
+      {q:"How did the Ottomans make money from trade?", a:"Tribute from conquered lands, acting as middlemen, controlling North African gold and slaves, selling their own tiles, pottery, and rugs, and taxing Christian and Jewish merchants."},
+      {q:"What economic problems contributed to Ottoman decline?", a:"Heavy taxes on peasants, corrupt local tax collectors, the cost of troops, trade agreements with France that cut profits, and falling import profits by the 1600s."},
+      {q:"Describe the Ottoman social structure.", a:"Warrior aristocracy and ulama at the top, a small middle class of merchants and artisans, then poor peasants, then slaves."},
+      {q:"How did the Ottomans treat Jews and Christians?", a:"They welcomed Jews expelled from Spain in 1492 and let Christians and Jews worship if they paid a tax on non-Muslims, but the elite was always Muslim."},
+      {q:"What caused the Ottoman decline after Suleiman?", a:"The loss at Lepanto (1571), weak sultans, strong European neighbors, harem politics, and growing intolerance."},
+      {q:"What changed and what stayed the same after the Ottomans took Constantinople?", a:"Change: Islam replaced Orthodoxy, a sultan replaced the emperor, Shariah replaced Justinian's law. Continuity: still the west end of the Silk Roads, the Grand Bazaar, a center of arts and learning."}
+    ]},
+    {section:"The Safavids", items:[
+      {q:"What two problems did the Safavids face?", a:"They had no real navy, and their land had no natural defenses."},
+      {q:"How did Ismail unify his empire?", a:"He used Shia Islam as a unifying force and denied legitimacy to Sunnis."},
+      {q:"Why did the Ottomans and Safavids fight?", a:"Religion (Sunni vs Shia) and control of overland trade routes."},
+      {q:"How did Shah Abbas strengthen the Safavids?", a:"He drafted soldiers like the Janissaries, imported European weapons and advisors, beautified Isfahan, and took the Strait of Hormuz with English help."},
+      {q:"What caused the Safavid decline?", a:"Weak, lavish rulers and military spending with falling revenue; the 1722 Afghan revolt sacked Isfahan, and Ottomans and Russians took land."},
+      {q:"What rights did Safavid women have?", a:"They were veiled and restricted but could inherit and, in extreme cases, divorce under Islamic law. They had little political influence."}
+    ]},
+    {section:"Mughal India", items:[
+      {q:"Who founded the Mughal Dynasty, and how was he connected to Tamerlane?", a:"Babur, a descendant of Tamerlane, in the 1520s."},
+      {q:"How did Akbar run his government?", a:"From Delhi, with fair laws, the right to appeal to him, and a strong civil service of capable men from Central Asia."},
+      {q:"How did the zamindar system change after Akbar?", a:"Zamindars kept more of the taxes and used the money to build personal armies loyal to them."},
+      {q:"Give three examples of Akbar's tolerance.", a:"He gave Hindus government posts, married Hindu wives, dropped the non-Muslim tax for Hindus, funded a church in Goa and Sikh land, and invited Catholic priests to court."},
+      {q:"What was Din-i-Ilahi, and did it work?", a:"A \"divine faith\" meant to reconcile Hinduism and Islam. It failed to win converts."},
+      {q:"Who carried most Mughal overseas trade, and what was traded?", a:"Arab traders. Textiles, tropical foods, spices, and precious stones, mostly for gold and silver."},
+      {q:"How did Aurangzeb weaken the empire?", a:"He drained the treasury expanding south, banned music, pushed strict Islam, and sparked Hindu and peasant revolts. After him, the British and French gained power."}
+    ]},
+    {section:"Decline and Historical Perspectives", items:[
+      {q:"List the main reasons the Gunpowder Empires declined.", a:"European trading companies, harem politics among heirs, weak or corrupt leaders, falling behind in military and naval tech, crushing taxes on peasants, and religious divisions."},
+      {q:"What was McNeill's explanation for decline?", a:"Rulers didn't keep up with European military and naval innovations, leaving them exposed."},
+      {q:"What was Amy Chua's thesis?", a:"Empires held power best when most tolerant; intolerance brought decline, which is why the Ottomans outlasted the Safavids and Mughals."}
+    ]},
+    {section:"Short-answer practice", items:[
+      {q:"Give TWO examples of Akbar's tolerance toward other faiths.", a:"He let Hindus serve in government and dropped the tax on non-Muslims for Hindus. (Also: married Hindu wives, funded a Catholic church in Goa, gave Sikhs land.)"},
+      {q:"Explain ONE example of tolerance in the early Ottoman Empire and its result.", a:"Mehmed II invited Jews expelled from Spain to Istanbul; they became physicians, diplomats, and writers and may have brought the printing press."},
+      {q:"Explain TWO common traits behind the rise of the three empires.", a:"Gunpowder armies, and Turkic leaders who filled the power vacuum left by the Mongol khanates."},
+      {q:"Explain ONE common cause of their decline.", a:"They failed to keep up with European military and naval technology (or: harem politics, weak rulers, heavy peasant taxes)."}
+    ]}
+  ];
+
+  return {
+    id:"19", num:19, short:"Gunpowder Empires",
+    title:"Islamic Gunpowder Empires", years:"1450–1750 C.E.",
+    pages:"353–369", heading:"Chapter 19 Study Hub",
+    blurb:"The Ottomans, Safavids, and Mughals: Mehmed II and Suleiman, Janissaries, Shah Abbas and Shia Iran, Akbar's tolerance, and why all three fell behind Europe.",
+    cats:CATS, vocab:VOCAB, sheet:SHEET, tables:TABLES,
+    timeline:TIMELINE, contentQ:CONTENT_Q, tfQ:TF_Q, packet:PACKET
+  };
+})());
+
+CH.push((function(){
+
+  var CATS = ["State-Building","Environment","Economics","Culture","Social Structure"];
+
+  // Definitions follow the AMSCO Chapter 20 reading (no teacher Knowt set yet).
+  var VOCAB = [
+    // ---- State-Building ----
+    ["Ming Dynasty","Chinese dynasty (1368–1644) that overthrew the Mongol Yuan, restored Chinese traditions, and stabilized East Asia for nearly 300 years.","State-Building"],
+    ["Beijing","Northern Ming capital, home of the Forbidden City.","State-Building"],
+    ["Nanjing","Southern Ming capital, beautified along with Beijing.","State-Building"],
+    ["Forbidden City","Walled compound of royal palaces in Beijing where the Ming royal family lived.","State-Building"],
+    ["civil service exam","Traditional Confucian exam the Ming brought back to staff the bureaucracy; Europeans later admired and copied the system.","State-Building"],
+    ["Great Wall of China","Wall the Ming restored and expanded to keep out northern invaders after Mongol armies captured a Ming emperor in the 1440s.","State-Building"],
+    ["Zheng He","Muslim admiral (1371–1433) sent by Emperor Yongle on seven great voyages across the Indian Ocean to display Ming might and collect tribute.","State-Building"],
+    ["Yongle","Ming emperor who sent Zheng He on his voyages beginning in 1405.","State-Building"],
+    ["Li Zicheng","Minor court official who led a peasant revolt during a famine and took Beijing in 1644, ending the Ming.","State-Building"],
+    ["Manchu","People from Manchuria, northeast of China, who ousted Li Zicheng in 1644 and founded the Qing Dynasty.","State-Building"],
+    ["Qing Dynasty","Manchu dynasty (1644–1911) that kept the Chinese bureaucracy and exams but forced Manchu customs on the Chinese.","State-Building"],
+    ["Kangxi","Long-reigning Qing emperor (1661–1722) who expanded into Taiwan, Mongolia, and Central Asia, tolerated missionaries at times, and sponsored scholarship.","State-Building"],
+    ["Tibet","Mountainous land north of India over which Kangxi imposed a Chinese protectorate.","State-Building"],
+    ["Emperor Qianlong","Qing emperor (1736–1795), a poet and art lover, who annexed Xinjiang, emptied the treasury on costly wars, and rejected Britain's request for more trade.","State-Building"],
+    ["Xinjiang","Western region annexed by Qianlong with mass killings of the local Muslim Uighurs.","State-Building"],
+    ["White Lotus Rebellion","Peasant uprising (1796–1804) against high taxes and corruption that hoped to restore the Ming; the Qing crushed it brutally.","State-Building"],
+    ["Oda Nobunaga","First of the three great daimyo, who used Portuguese muskets to take Kyoto in 1568 and unified about a third of Japan.","State-Building"],
+    ["Kyoto","Japanese city Oda Nobunaga took in 1568.","State-Building"],
+    ["Toyotomi Hideyoshi","Nobunaga's successor, who brought most of Japan under his control, banned Christianity in 1587, and disarmed the peasants.","State-Building"],
+    ["Edo","City (modern Tokyo) that became Japan's center of power under the Tokugawa.","State-Building"],
+    ["Tokugawa Ieyasu","Daimyo who controlled Edo, was declared shogun in 1603, and founded the Tokugawa Shogunate.","State-Building"],
+    ["Tokugawa Shogunate","Japanese military government that centralized a feudal system and ruled into the mid-1800s.","State-Building"],
+    ["Period of Great Peace","Era of Tokugawa rule from 1603 into the mid-nineteenth century.","State-Building"],
+    ["hans","The roughly 250 territories of Tokugawa Japan, each controlled by a daimyo with his own army.","State-Building"],
+    ["\"Hermit Kingdom\"","Nickname for Korea, which stayed isolated from the world except for its close links with China.","State-Building"],
+    // ---- Environment ----
+    ["Macau","Portuguese base in China where Jesuit missionaries such as Matteo Ricci lived and worked.","Environment"],
+    ["Malacca","Port on the Malay Peninsula where Portugal built a fort in 1511; the Dutch later captured it.","Environment"],
+    // ---- Economics ----
+    ["monopoly","Complete control over a market, such as Portugal tried to hold over the Asian spice trade.","Economics"],
+    ["trading post empire","Portugal's empire of forts and outposts from Hormuz to Goa to Malacca, built to control trade rather than large territories.","Economics"],
+    ["Batavia","Dutch fort on Java, built in 1620, from which the Dutch tried to monopolize the spice trade.","Economics"],
+    ["Guangzhou (Canton)","The one port where the Qing confined European traders.","Economics"],
+    ["proto-industrial","Describes a society with some industry, like Qing China, where most people still worked on farms.","Economics"],
+    ["silver","Metal Europeans used to buy Chinese tea, silk, and porcelain, since China imported few goods.","Economics"],
+    // ---- Culture ----
+    ["Confucianism","Philosophy the Ming revived; it valued a stable agrarian society and honored the family above the individual.","Culture"],
+    ["Jesuits","Catholic missionaries who won respect at the Chinese court with their science and learning but made few converts among the scholar-gentry.","Culture"],
+    ["Matteo Ricci","Italian Jesuit who arrived in Macau in 1582 and impressed the Chinese with his learning.","Culture"],
+    ["Kangxi Dictionary","Dictionary of about 42,000 Chinese characters that Kangxi authorized; the standard Chinese dictionary for two centuries.","Culture"],
+    ["Collection of Books","Massive collection sponsored by Kangxi, comparable to Diderot's Encyclopedia in France.","Culture"],
+    ["Journey to the West","1590s Chinese fiction based on Xuanzang's pilgrimage to India; some scholars trace the modern novel to it.","Culture"],
+    ["The Golden Lotus","China's first realistic novel (1610), by Lanling Xiaoxiao Sheng.","Culture"],
+    ["The Dream of the Red Chamber","1791 romance novel by Cao Xueqin about eighteenth-century aristocrats, written in vernacular Mandarin.","Culture"],
+    ["Matsuo Basho","Great Japanese poet (1644–1694) who developed and elevated the haiku.","Culture"],
+    ["haiku","Brief form of Japanese poetry elevated by Matsuo Basho.","Culture"],
+    ["kabuki theater","Stylized Japanese dance-drama so popular that audiences watched for entire days; it appealed to the growing middle class.","Culture"],
+    ["Korean alphabet","Simple writing system created at the Korean king's order in 1444 so even uneducated peasants could read.","Culture"],
+    // ---- Social Structure ----
+    ["queues","Braided pigtails the Qing forced Chinese men to wear in the Manchu style; those who refused were executed.","Social Structure"],
+    ["foot binding","Traditional practice that conferred status on Chinese women while greatly restricting their movement.","Social Structure"],
+    ["daimyo","Japanese landholding aristocrats, each with his own army of samurai.","Social Structure"],
+    ["samurai","Japanese warrior class that declined in importance once the civil wars ended.","Social Structure"],
+    ["ronin","Samurai without masters; some roamed the countryside as bandits.","Social Structure"],
+    ["Eta","Japan's lowest class, ostracized for unclean jobs such as executioner and butcher; comparable to India's untouchables.","Social Structure"]
+  ].map(function(v){ return {term:v[0], def:v[1], cat:v[2]}; });
+
+  var SHEET = [
+    {name:"Big picture", dates:"1368–1750", items:[
+      "<b>Ming</b> (1368–1644) and <b>Qing</b> (1644–1911) keep East Asia stable",
+      "Portuguese, then Dutch and English traders push into Asian trade",
+      "Japan unifies under three daimyo and the <b>Tokugawa</b>",
+      "Korea keeps its identity and isolates itself: the <b>Hermit Kingdom</b>",
+      "All three limit or control contact with Europeans"
+    ]},
+    {name:"Ming Dynasty", dates:"1368–1644", items:[
+      "Overthrew the Mongol Yuan; wiped out Mongol dress and names",
+      "Revived <b>Confucianism</b>, the <b>civil service exam</b>, and the bureaucracy",
+      "National school system; Europeans later copied the exam system",
+      "Capitals <b>Beijing</b> (with the <b>Forbidden City</b>) and <b>Nanjing</b>; silk industry grew",
+      "Lost Mongolian lands; Mongols captured a Ming emperor in the 1440s, so the Ming rebuilt the <b>Great Wall</b>"
+    ]},
+    {name:"Zheng He's voyages", dates:"1405–1433", items:[
+      "Muslim admiral sent by Emperor <b>Yongle</b>; seven voyages",
+      "Indonesia, Ceylon, India, Arabia, East Africa",
+      "Over 300 ships and about 28,000 people (Columbus had 3 ships)",
+      "Goal: show Ming might and collect tribute; brought back a giraffe",
+      "Stopped pirates for a while; some Chinese moved to Southeast Asian ports"
+    ]},
+    {name:"Why China stopped", dates:"after 1433", items:[
+      "Confucian scholars feared foreign trade threatened social order",
+      "Some saw other cultures as barbaric",
+      "Yongle's son Zhu Gaozhi thought the voyages cost too much",
+      "Ships with more than two masts banned; pirates came back"
+    ]},
+    {name:"Portuguese trading empire", dates:"1509–1600s", items:[
+      "Best ships and guns in Europe; beat a Turkish-Egyptian-Venetian fleet at Diu in 1509",
+      "Forts at Hormuz (1507), Goa (1510), <b>Malacca</b> (1511)",
+      "Goal: a spice <b>monopoly</b>, a trading post empire, not big territories",
+      "Reached China in 1514; missionaries followed, then <b>Jesuits</b> at <b>Macau</b>",
+      "Too small, corrupt, and short on ships; the Dutch took Malacca and built <b>Batavia</b> (1620); the English took India"
+    ]},
+    {name:"Rise of the Qing", dates:"1644", items:[
+      "Famine; peasant revolt under <b>Li Zicheng</b> takes Beijing",
+      "<b>Manchu</b> pretend to help the Ming, oust Li, start the Qing",
+      "Took about 40 years to pacify China, then ruled until 1911",
+      "Forced Manchu style: <b>queues</b> or execution; Manchus in the top jobs",
+      "Kept the Chinese bureaucracy and civil service exams"
+    ]},
+    {name:"Kangxi", dates:"1661–1722", items:[
+      "Took Taiwan, Mongolia, Central Asia; protectorate over <b>Tibet</b>",
+      "Mixed on Christians: tolerant at times, many converted; later emperors weren't",
+      "Respected Jesuits for their Chinese, Confucian learning, and science",
+      "Confucian scholar and poet; <b>Kangxi Dictionary</b> and <b>Collection of Books</b>",
+      "Often compared with Louis XIV"
+    ]},
+    {name:"Qianlong", dates:"1736–1795", items:[
+      "Poet and art lover; reign started well run with record tax income",
+      "Annexed <b>Xinjiang</b> with mass killings of the Muslim Uighurs",
+      "Put the Dalai Lama on Tibet's throne; beat Nepal",
+      "Costly failures in Burma and Vietnam emptied the treasury",
+      "Confined Europeans to <b>Guangzhou (Canton)</b>; 1793 letter to George III: no need for British goods",
+      "Corruption and high taxes led to the <b>White Lotus Rebellion</b> (1796–1804)"
+    ]},
+    {name:"Qing economy and society", dates:"", items:[
+      "<b>Proto-industrial</b>: some industry, but most people farmed",
+      "Population growth caused a land shortage; laws limited land ownership",
+      "Exported tea, silk, porcelain, paid for in <b>silver</b>; silk workshops paid wages",
+      "Confucian family: generations in one house, elders revered, clans",
+      "Women lower status: no formal education, no divorce, <b>foot binding</b>, widows pressured not to remarry"
+    ]},
+    {name:"Chinese arts", dates:"", items:[
+      "<b>Journey to the West</b> (1590s): some trace the modern novel to it",
+      "<b>The Golden Lotus</b> (1610): first realistic novel",
+      "<b>The Dream of the Red Chamber</b> (1791): vernacular Mandarin",
+      "Ming pottery and Manchu woodblock prints"
+    ]},
+    {name:"Unifying Japan", dates:"1568–1603", items:[
+      "Shoguns ruled in the emperor's name; feuding <b>daimyo</b> left Japan in disarray",
+      "Gunpowder weapons helped unify Japan, as in Turkey, Persia, and India",
+      "<b>Oda Nobunaga</b>: Portuguese muskets, took <b>Kyoto</b> 1568, unified a third; killed 1582",
+      "<b>Toyotomi Hideyoshi</b>: most of Japan; died 1598",
+      "<b>Tokugawa Ieyasu</b>: shogun 1603 at <b>Edo</b>; <b>Period of Great Peace</b>"
+    ]},
+    {name:"Tokugawa Japan", dates:"1603–mid-1800s", items:[
+      "About 250 <b>hans</b>, each run by a daimyo",
+      "Daimyo had to keep homes in Edo; families stayed as hostages",
+      "Samurai lost their purpose; some became <b>ronin</b> or bureaucrats",
+      "Order: emperor, warriors, peasants, artisans, merchants, <b>Eta</b>",
+      "Merchants seen as parasites but some got richer than daimyo"
+    ]},
+    {name:"Tokugawa economy and culture", dates:"", items:[
+      "Silk; Iwami Ginzan silver mine; banking and paper money",
+      "Surplus rice and cotton",
+      "Foreign trade restricted, but Chinese, Dutch, and Korean traders did well",
+      "Woodblock prints; <b>Matsuo Basho</b> and <b>haiku</b>; <b>kabuki theater</b>",
+      "Ihara Saikaku's stories popular with merchants"
+    ]},
+    {name:"Japan and Europeans", dates:"1540s–1630s", items:[
+      "Traders and missionaries welcomed at first",
+      "Converts destroyed Buddhist shrines",
+      "Hideyoshi banned Christianity in 1587; missionaries expelled",
+      "By the 1630s nearly all foreigners expelled, foreign books banned, no travel abroad, no big ships",
+      "Only Dutch merchants kept trading"
+    ]},
+    {name:"Korea", dates:"1444–1630s", items:[
+      "1444: king orders a simple alphabet so peasants can read",
+      "Fought off Japan 1592–1598 with Ming help",
+      "Weakened, it fell to the Manchu in the 1630s",
+      "Isolated except for ties to China: the <b>Hermit Kingdom</b>"
+    ]},
+    {name:"Historians' debate", dates:"", items:[
+      "<b>Geoff Wade</b>: Zheng He's voyages were \"proto-colonialistic\" gunboat diplomacy",
+      "<b>Jin Guo Ping and Wu Zhilian</b>: domestic politics, to show Yongle was the legitimate ruler",
+      "Why stop? China saw itself as the middle of the world and needed nothing",
+      "<b>Zhang Jian</b>: they were just too expensive"
+    ]}
+  ];
+
+  var TABLES = [
+    {title:"China, Japan, and Korea, c. 1600", head:["","China","Japan","Korea"], rows:[
+      ["Language family","Sino-Tibetan","Altaic","Altaic"],
+      ["Population","160 million","19 million","10 million"],
+      ["Ethnic diversity","High","Low","Low"],
+      ["Beliefs","Buddhism, Confucianism, Daoism; lots of syncretism","Buddhism, Confucianism, Shinto; lots of syncretism","Buddhism, Confucianism, Shamanism; lots of syncretism"],
+      ["Government","Ming until 1644, then the Manchu","Unified under a shogun between 1568 and 1603","Fought off Japan, then fell under the Manchu in the 1630s"],
+      ["Reaction to the West","Traded with foreigners by land and sea","Allowed Christianity at first, then expelled foreigners and traded only with the Dutch","\"Hermit Kingdom\" that resisted European influence"]
+    ]},
+    {title:"Kangxi and Louis XIV", head:["Kangxi only","Both","Louis XIV only"], rows:[
+      ["Ruled Qing China for 61 years","Became ruler as a child","Ruled France for 72 years"],
+      ["Encouraged Western education","Excelled at riding and archery","\"Sun King\""],
+      ["Opened ports to foreign trade","Spoke several languages; supported the arts","Built Versailles"],
+      ["Extended control over Tibet","Promoted science; loved landscape gardens","Extended France's eastern borders"],
+      ["Studied Western astronomy, physics, medicine","Ruled during their empire's golden age","Symbol of absolute monarchy"]
+    ]},
+    {title:"Ming vs Qing", head:["","Ming","Qing"], rows:[
+      ["Rulers","Ethnic Chinese (Han)","Manchu from Manchuria"],
+      ["Dates","1368–1644","1644–1911"],
+      ["Ended by","Li Zicheng's peasant revolt, then the Manchu","The 1911 revolution"],
+      ["Bureaucracy","Brought back the civil service exam","Kept the exam and bureaucracy"],
+      ["Culture policy","Erased Mongol influence, revived Confucian ways","Forced Manchu dress and queues on Chinese men"],
+      ["Outside world","Zheng He's voyages, then pulled back","Expanded on land; limited Europeans to Canton"]
+    ]},
+    {title:"Why did Zheng He sail, and why did China stop?", head:["Historian","Argument"], rows:[
+      ["Geoff Wade","International: \"proto-colonialistic\" control of ports and trade routes, gunboat diplomacy"],
+      ["Jin Guo Ping and Wu Zhilian","Domestic: to make Chinese accept Yongle as the legitimate emperor"],
+      ["Some historians","Stopped because China felt it was the middle of the world and needed nothing foreign"],
+      ["Zhang Jian","Stopped for practical reasons: the voyages were too expensive"]
+    ]}
+  ];
+
+  var TIMELINE = [
+    ["1368","Ming Dynasty overthrows the Yuan"],
+    ["1405","Zheng He's first voyage"],
+    ["1433","Zheng He's voyages end"],
+    ["1440s","Mongols capture a Ming emperor"],
+    ["1444","Korean king orders a new alphabet"],
+    ["1507","Portuguese fort at Hormuz"],
+    ["1509","Portuguese win at Diu"],
+    ["1510","Portuguese take Goa"],
+    ["1511","Portuguese take Malacca"],
+    ["1514","Portuguese traders reach China"],
+    ["1568","Oda Nobunaga takes Kyoto"],
+    ["1582","Matteo Ricci arrives; Nobunaga assassinated"],
+    ["1587","Hideyoshi bans Christianity"],
+    ["1592–1598","Korea fights off Japanese invasions"],
+    ["1603","Tokugawa Ieyasu becomes shogun"],
+    ["1620","Dutch build Batavia on Java"],
+    ["1630s","Japan expels foreigners; Manchu take over Korea"],
+    ["1644","Li Zicheng takes Beijing; Qing Dynasty begins"],
+    ["1661","Kangxi's reign begins"],
+    ["1722","Kangxi dies"],
+    ["1736","Qianlong's reign begins"],
+    ["1791","The Dream of the Red Chamber"],
+    ["1793","Qianlong rejects Britain's request for more trade"],
+    ["1796–1804","White Lotus Rebellion"],
+    ["1911","Qing Dynasty ends"]
+  ];
+
+  var CONTENT_Q = [
+    ["Which dynasty did the Ming overthrow?",["Song","Yuan","Qing","Tang"],1],
+    ["What system did the Ming bring back to staff the bureaucracy?",["Devshirme","The civil service exam","Feudalism","The tribute system"],1],
+    ["Who sent Zheng He on his voyages?",["Kangxi","Yongle","Qianlong","Kublai Khan"],1],
+    ["What was the main purpose of Zheng He's voyages?",["To find gold","To display Ming might and receive tribute","To spread Islam","To conquer Africa"],1],
+    ["Where did the Dutch build a fort in 1620?",["Macau","Batavia","Goa","Hormuz"],1],
+    ["Who led the peasant revolt that took Beijing in 1644?",["Zheng He","Li Zicheng","Oda Nobunaga","Kangxi"],1],
+    ["What did the Qing force Chinese men to wear?",["Turbans","Queues","Kimonos","Veils"],1],
+    ["Where did the Qing confine European traders?",["Beijing","Guangzhou (Canton)","Nanjing","Macau"],1],
+    ["Who became shogun in 1603?",["Oda Nobunaga","Tokugawa Ieyasu","Toyotomi Hideyoshi","Matsuo Basho"],1],
+    ["What were masterless samurai called?",["Daimyo","Ronin","Eta","Hans"],1],
+    ["What was Korea's nickname?",["Land of the Rising Sun","Hermit Kingdom","Middle Kingdom","Sick Man of Asia"],1],
+    ["Textbook MC: One cause of the rise of silk workshops in Qing China was",["Increased demand for silk in Europe from new sea trade routes","Better security on the Silk Roads after the Yuan fell","More competition from silk makers in Europe","Higher peasant wages from rising land ownership"],0],
+    ["Textbook MC: Which change in Qing agriculture happened as many peasants became wage earners in silk workshops?",["Rising productivity meant fewer farmers were needed","A growing population caused a land shortage","Crop failures forced people off farms","Silk work became more prestigious than farming"],1],
+    ["Textbook MC: After Jesuits impressed his court with science, Kangxi treated them with",["Great tolerance, allowing conversion to Christianity","Tolerance, but banned conversion","Intolerance, but let them stay","Intolerance, expelling them"],0],
+    ["Textbook MC: What technology let Hideyoshi enforce his edicts on powerful daimyo?",["Steel swords","Cannons","Warships","Gunpowder and muskets"],3],
+    ["Textbook MC: Hideyoshi's policies, like those of Peter the Great and Louis XIV, were meant to",["Give elected leaders more power","Copy England's government","Centralize power and control the upper class","Strengthen local landlords' armies"],2]
+  ];
+
+  var TF_Q = [
+    ["The Ming tried to erase Mongol influence and revive Confucian traditions.",true,"Mongol dress and names were discouraged.","Culture"],
+    ["Zheng He's fleet was smaller than Columbus's.",false,"Over 300 ships vs Columbus's three.","State-Building"],
+    ["After Zheng He, building ships with more than two masts became a crime.",true,"Zhu Gaozhi discouraged sailing abroad.","State-Building"],
+    ["Portugal built a land empire covering large territories in Asia.",false,"It was a trading post empire of forts.","Economics"],
+    ["The Manchu took over China by first pretending to help the Ming.",true,"Then they ousted Li Zicheng.","State-Building"],
+    ["The Qing abolished the civil service exams.",false,"They kept the bureaucracy and the exams.","State-Building"],
+    ["Qianlong told George III that China had no need for British goods.",true,"1793.","Economics"],
+    ["Under the Tokugawa, merchants ranked above peasants.",false,"Peasants ranked above artisans and merchants.","Social Structure"],
+    ["Daimyo families had to live in Edo as hostages when the daimyo went home.",true,"This kept the daimyo under control.","State-Building"],
+    ["Korea created a new alphabet so that even peasants could learn to read.",true,"Ordered by the king in 1444.","Culture"]
+  ];
+
+  // Reading-guide questions written from the AMSCO reading (the teacher's packet for this chapter hasn't been added yet).
+  var PACKET = [
+    {section:"Ming Dynasty", items:[
+      {q:"In what sense was the Ming Dynasty conservative?", a:"It wanted to return to China's past: it erased Mongol dress and names and revived Confucian ways."},
+      {q:"What did the Ming bring back or build to run the government?", a:"The civil service exam, a national school system, and the bureaucracy that had fallen apart under the Mongols."},
+      {q:"Why did the Ming restore the Great Wall?", a:"Mongol armies defeated the Ming and captured an emperor in the 1440s, so the wall was rebuilt to keep northern invaders out."}
+    ]},
+    {section:"The Voyages of Zheng He", items:[
+      {q:"Who was Zheng He, and where did he go?", a:"A Muslim admiral sent by Yongle in 1405; he reached Indonesia, Ceylon, India, Arabia, and East Africa on seven voyages."},
+      {q:"What was the main purpose of the voyages?", a:"To display Ming might and receive tribute."},
+      {q:"How did Zheng He's fleet compare to Columbus's?", a:"Over 300 ships and about 28,000 people, vs Columbus's three small ships."},
+      {q:"What were the results of the voyages?", a:"Prestige, new markets, exotic goods like a giraffe, more knowledge of the world, Chinese migration to Southeast Asia, and a short-term end to piracy."},
+      {q:"Why were the voyages controversial, and how did they end?", a:"Confucian scholars feared trade would upset social order, some saw foreigners as barbaric, and Zhu Gaozhi found them too costly. He ended them and banned ships with more than two masts."}
+    ]},
+    {section:"A Portuguese Trading Empire in Asia", items:[
+      {q:"Why could the Portuguese control Indian Ocean trade?", a:"They had Europe's best ships and weapons, won at Diu in 1509, and built forts at Hormuz, Goa, and Malacca."},
+      {q:"What was the goal of the Portuguese forts?", a:"A monopoly on the spice trade and licensing ships between Malacca and Hormuz: a trading post empire, not territorial control."},
+      {q:"How successful were the Jesuits in China?", a:"Their learning impressed the court, but the scholar-gentry saw them as barbaric and few converted."},
+      {q:"Why did the Portuguese trading empire weaken?", a:"Portugal was small, lacked men and ships, merchants traded on their own, officials were corrupt, and the Dutch and English pushed them out."}
+    ]},
+    {section:"The Rise of the Qing Dynasty", items:[
+      {q:"How did the Manchu come to power?", a:"After Li Zicheng's peasant revolt took Beijing in 1644, the Manchu pretended to help the Ming, ousted Li, and declared the Qing Dynasty."},
+      {q:"How were the Manchu like and unlike the Mongols?", a:"Like them, they were foreign, put their own people in top jobs, and kept the bureaucracy. Unlike them, they were less tolerant and forced Manchu culture, like queues, on the Chinese."},
+      {q:"What did Kangxi accomplish?", a:"He expanded into Taiwan, Mongolia, and Central Asia, controlled Tibet, encouraged schools, and sponsored the Kangxi Dictionary and the Collection of Books."},
+      {q:"Why did the Chinese respect the Jesuits?", a:"They learned Chinese, respected Confucianism, and taught European science."},
+      {q:"What did Qianlong do?", a:"He annexed Xinjiang, installed the Dalai Lama, beat Nepal, lost costly wars in Burma and Vietnam, and confined European trade to Canton."},
+      {q:"What caused the White Lotus Rebellion?", a:"Corrupt officials, high taxes, and a wish to restore the Ming."}
+    ]},
+    {section:"Qing Economy, Society, and Arts", items:[
+      {q:"Why was China called proto-industrial?", a:"Some industry existed, but most people still farmed."},
+      {q:"Why did silk workshops grow?", a:"European demand for silk and the silver flowing in to pay for it; former peasants worked there for wages."},
+      {q:"How did Confucianism shape family life?", a:"Family came before the individual; generations lived together, elders were revered, and clans kept order."},
+      {q:"Describe the status of women in Ming and Qing China.", a:"Lower than men: no formal education, no divorce, widows pressured not to remarry, and foot binding."},
+      {q:"Name three works of Chinese literature from this era.", a:"Journey to the West, The Golden Lotus, and The Dream of the Red Chamber."}
+    ]},
+    {section:"Japan", items:[
+      {q:"How was Japan unified?", a:"Three daimyo, helped by gunpowder: Oda Nobunaga took Kyoto, Toyotomi Hideyoshi controlled most of Japan, and Tokugawa Ieyasu became shogun in 1603."},
+      {q:"How did the Tokugawa control the daimyo?", a:"Daimyo had to keep homes in Edo, and their families stayed there as hostages when they went home."},
+      {q:"What happened to the samurai in peacetime?", a:"They lost importance; some became ronin or bandits, and the government urged them to become bureaucrats."},
+      {q:"Describe Japan's social order.", a:"Emperor and court, then warriors (daimyo, samurai, ronin), then peasants, then artisans and merchants, with the Eta at the bottom."},
+      {q:"Why were merchants ranked low, and why is that ironic?", a:"Confucian ideas saw them as parasites, but some grew richer than the daimyo."},
+      {q:"How did Japan's economy grow under the Tokugawa?", a:"Silk, a huge silver mine, banking and paper money, and surplus rice and cotton."},
+      {q:"Why did Japan turn against Europeans?", a:"Christian converts destroyed Buddhist shrines; Hideyoshi banned Christianity in 1587, and by the 1630s almost all foreigners were expelled."}
+    ]},
+    {section:"Korea", items:[
+      {q:"How did Korea keep its identity?", a:"It kept its own language and created a simple alphabet in 1444."},
+      {q:"What happened to Korea between 1592 and the 1630s?", a:"With Ming help it fought off Japan, but the war weakened it, and the Manchu took over in the 1630s."},
+      {q:"Why was Korea called the Hermit Kingdom?", a:"Except for its ties with China, it stayed isolated from the rest of the world."}
+    ]},
+    {section:"Short-answer practice", items:[
+      {q:"Give ONE similarity between Zheng He's voyages and Portuguese voyages.", a:"Both used armed ships to dominate ports and trade routes in the Indian Ocean."},
+      {q:"Give TWO differences between Zheng He's voyages and Portuguese voyages.", a:"Zheng He sought tribute and prestige while Portugal wanted a spice monopoly and profit; China stopped after 1433 while Portugal built lasting forts."},
+      {q:"Explain TWO similarities between China and Japan in dealing with European traders, 1450–1750.", a:"Both limited where Europeans could trade, and both distrusted missionaries at times."},
+      {q:"Explain ONE difference between China and Japan in dealing with European traders.", a:"China traded through Canton and let some Jesuits work at court, while Japan expelled nearly all Europeans and traded only with the Dutch."}
+    ]}
+  ];
+
+  return {
+    id:"20", num:20, short:"East Asia",
+    title:"East Asian Stability Meets Foreign Traders", years:"1368–1800 C.E.",
+    pages:"372–385", heading:"Chapter 20 Study Hub",
+    blurb:"The Ming and Zheng He, Portugal's trading post empire, the Manchu Qing under Kangxi and Qianlong, Tokugawa Japan, and Korea the Hermit Kingdom.",
+    cats:CATS, vocab:VOCAB, sheet:SHEET, tables:TABLES,
+    timeline:TIMELINE, contentQ:CONTENT_Q, tfQ:TF_Q, packet:PACKET
+  };
+})());
+
 /* =======================  AP-LEVEL QUESTION BANK  =======================
    mc: [stem, [correct, wrong, wrong, wrong], explanation, theme, level]
        level 2 = medium (cause and effect, "why"); level 3 = hard (AP style: compare, continuity and change, evidence, sourcing)
@@ -6317,6 +6981,297 @@ tf: [
  ["Russia's 1861 emancipation freed the serfs without any payments to nobles.", false, "Nobles were paid back, and serfs could buy the land they worked.", "Social Structure"],
  ["The Time of Troubles ended when the Zemsky Sobor chose Michael Romanov in 1613.", true, "The Romanovs ruled until 1917.", "State-Building"],
  ["Cossacks were mainly nobles who served as royal officials.", false, "Many were runaway serfs and fierce fighters on the steppes.", "Social Structure"]
+]
+},
+/* ---- Chapter 19 ---- */
+"19": {
+mc: [
+ ["Why did the Ottoman, Safavid, and Mughal Empires rise in the same period?",
+  ["Turkic leaders with gunpowder armies filled the power vacuum left by the Mongol khanates",
+   "European powers helped Muslim rulers overthrow the Mongols in exchange for trading rights",
+   "A shared Shia faith united Turkic tribes from the Mediterranean to India",
+   "Each empire was founded by a son of Tamerlane, who divided his lands among his heirs at his death"],
+  "All three were led by Turkic Muslims who relied on artillery and cannons.", "State-Building", 2],
+ ["Why did Istanbul prosper after Mehmed II made it the Ottoman capital?",
+  ["It controlled the Bosporus Strait, the only waterway linking the Aegean and Black Seas",
+   "It had the only port on the Mediterranean that the Venetian navy could not reach",
+   "It sat at the eastern end of the Silk Roads, where Chinese merchants unloaded goods",
+   "It was surrounded by rich farmland that let the sultans stop taxing the peasants"],
+  "Istanbul also stayed the western end of the overland Silk Roads.", "Environment", 2],
+ ["Why were Christian boys taken through the devshirme useful to the sultan?",
+  ["They owed their rise entirely to the sultan rather than to powerful families",
+   "They brought European military technology that the Ottomans could not make",
+   "They kept their Christian faith, which made them trusted by European diplomats at court",
+   "They came from noble families who paid the sultan large sums for their training"],
+  "Converted and trained by the state, they formed the Janissaries and staffed the government.", "Social Structure", 2],
+ ["Why did conflict between the Ottomans and the Safavids matter to Europe?",
+  ["Fighting each other kept both empires from becoming as great a threat to Europe",
+   "It forced both empires to buy European weapons and become dependent on Europe",
+   "It pushed both empires to ally with Venice and Spain against each other",
+   "It closed the overland trade routes, which made Europeans give up on Asian trade entirely"],
+  "They fought over religion and overland trade routes.", "State-Building", 2],
+ ["How did the Mughal zamindar system contribute to the empire's decline?",
+  ["Zamindars kept more taxes and built personal armies loyal to themselves",
+   "Zamindars refused to collect taxes from Hindus, which bankrupted the empire",
+   "Zamindars were all foreign officials who sent the empire's tax money abroad",
+   "Zamindars gave peasants ownership of their land, which ended the tax system"],
+  "It worked under Akbar but broke down under later rulers.", "Social Structure", 2],
+ ["Why did Aurangzeb's reign weaken the Mughal Empire?",
+  ["His costly southern wars and strict Islamic rules sparked revolts and drained the treasury",
+   "His tolerance of Hindus angered Muslim nobles, who then rebelled and joined the British",
+   "He ended the zamindar system, which left the empire with no way to collect taxes",
+   "He moved the capital to Goa, which cut Delhi off from the overland trade of Central Asia"],
+  "He banned music and tried to rid the empire of Hindu influences.", "State-Building", 2],
+ ["Why did the Ottoman trade agreements with France hurt the empire over time?",
+  ["Their terms ended up reducing Ottoman profits in the long term",
+   "They required the Ottomans to give France control of the Bosporus Strait",
+   "They banned Ottoman coffee from being sold anywhere in Western Europe",
+   "They made the sultan convert the empire's Christian subjects to Catholicism"],
+  "They opened commerce but diminished Ottoman profits in the long run.", "Economics", 2],
+ ["The Ottomans welcomed Jews expelled from Spain in 1492, and many became physicians, diplomats, and writers. Which conclusion is best supported?",
+  ["Religious tolerance could bring skilled people and new ideas into an empire.",
+   "The Ottomans gave non-Muslims equal access to the highest offices of the empire.",
+   "Jewish refugees were drafted into the Janissaries through the devshirme system.",
+   "The Ottomans tolerated Jews only because Spain demanded that they take them in."],
+  "Some accounts credit Jewish settlers with bringing the printing press. The elite was still always Muslim.", "Culture", 3],
+ ["Ismail used Shia Islam to unify his empire and denied legitimacy to any Sunni. Which consequence would most directly follow?",
+  ["Frequent hostility with the Sunni Ottoman Empire",
+   "An alliance with the Ottomans against the Mughals in India",
+   "The rapid spread of Sunni Islam throughout Persia under his heirs",
+   "Peaceful relations with every Sunni state that bordered Persia"],
+  "The Safavids were stopped at Tabriz in 1541, and the split still shapes Iraq and Iran.", "Culture", 3],
+ ["Historical summary: Akbar gave Hindus government posts; he dropped the tax on non-Muslims for Hindus; he funded a Catholic church and Sikh land. Which relationship does this pattern illustrate?",
+  ["A ruler could use tolerance to hold together a religiously divided empire.",
+   "Mughal rulers were forced by Hindu princes to give up control of religion.",
+   "Akbar planned to convert all of India to Christianity through Catholic priests.",
+   "Tolerance was required of every Mughal ruler by Islamic law and the ulama."],
+  "He ruled a Muslim dynasty over a mostly Hindu population.", "State-Building", 3],
+ ["Which evidence best challenges the claim that the Ottoman government always rewarded merit?",
+  ["Local tax collectors grew wealthy and corrupt by skimming money from peasants.",
+   "Janissaries were trained in politics, the arts, and the military before serving.",
+   "Some parents wanted their sons to be recruited into the Janissaries for advancement.",
+   "Boys from shepherd families could rise to the highest offices in government."],
+  "The other choices support the claim, as Busbecq described.", "Economics", 3],
+ ["Why would it be misleading to describe the Janissaries simply as slaves?",
+  ["Though taken by force, they could rise to elite and powerful positions.",
+   "They were free volunteers who chose to join the army for high pay.",
+   "They were Muslim nobles who served only when the sultan asked them.",
+   "They came only from Ottoman Turkish families and could never be sold."],
+  "They were called \"slaves of the state,\" but service was a path of upward mobility.", "Social Structure", 3],
+ ["After Suleiman, the Ottomans lost at Lepanto, sultans grew weaker, and harem politics shaped succession. Which interpretation best fits this evidence?",
+  ["Weak leadership could leave an empire exposed to stronger rivals.",
+   "The empire collapsed immediately after the death of Suleiman.",
+   "European navies conquered most Ottoman lands by the end of the 1500s.",
+   "Harem politics strengthened the sultans by giving them more advisors."],
+  "The empire survived until 1918, so \"collapsed immediately\" overstates it.", "State-Building", 3],
+ ["Which statement most carefully expresses the connection between gunpowder and these empires?",
+  ["Firearms and artillery helped these states conquer and control large territories.",
+   "Gunpowder alone made the rise of all three empires certain and unstoppable.",
+   "These empires invented gunpowder weapons and sold them to Europe and China.",
+   "Gunpowder let these empires defeat European navies throughout the 1700s."],
+  "The right answer avoids overstatement. Their navies actually fell behind Europe's.", "State-Building", 3],
+ ["McNeill wrote that until about 1600 the Ottoman army was at the forefront of military skill, but later leaders did not keep up with European innovations. Which conclusion is best supported?",
+  ["Early military strength did not protect the Ottomans from later decline.",
+   "The Ottomans never had a strong military compared with European states.",
+   "European armies had always been stronger than the armies of the Ottomans.",
+   "The Ottomans fell behind because the Safavids took their gunpowder supply."],
+  "Military discipline declined while European technology advanced.", "State-Building", 3],
+ ["Amy Chua argued that empires held power best when they were most tolerant. Which evidence would best support her claim?",
+  ["The relatively tolerant Ottomans outlasted the Safavid and Mughal Empires.",
+   "The Safavids forced Sunnis to convert and grew strong under Shah Abbas.",
+   "Aurangzeb expanded the Mughal Empire to its largest size by conquest.",
+   "Suleiman reformed the legal system and was called \"the Lawgiver.\""],
+  "Chua used this to explain why the Ottomans lasted until 1918.", "Culture", 3],
+ ["From the perspective of Shah Abbas I, why would he import European weapons and military advisors?",
+  ["To match the gunpowder strength of the rival Ottoman Empire.",
+   "To prepare an invasion of Western Europe by sea.",
+   "To convert his soldiers to Christianity through European teachers.",
+   "To replace the Shia clergy with foreign officials loyal to Europe."],
+  "He also drafted soldiers in a way similar to the Janissaries.", "State-Building", 3],
+ ["Shah Abbas took the Strait of Hormuz from the Portuguese in 1622 with the help of English ships. Which interpretation best fits this evidence?",
+  ["European rivalries could create openings for Asian rulers.",
+   "The Safavids had built the strongest navy in the Indian Ocean.",
+   "England had become an enemy of the Safavids and their trade.",
+   "Portugal willingly handed the strait over to the Safavid shah."],
+  "The Safavids had no real navy, and this began Britain's long interest in Iran.", "Environment", 3],
+ ["After 1453, Islam replaced Orthodoxy, a sultan replaced the emperor, and Shariah replaced Justinian's law, yet Istanbul stayed the western end of the Silk Roads. Which statement best describes this?",
+  ["Political and religious change happened alongside economic continuity.",
+   "The Ottoman conquest ended Constantinople's role in long-distance trade.",
+   "Ottoman rule changed little about religion or government in the region.",
+   "Byzantine law and the Orthodox faith remained in place under the sultan."],
+  "The Grand Bazaar stayed full of Russian, Chinese, African, and Persian goods.", "Economics", 3],
+ ["Which development best explains why the Mughals depended on Arab traders for overseas commerce?",
+  ["Indian traders did not care to travel on the Indian Ocean.",
+   "Mughal law banned all foreign trade carried by Indian ships.",
+   "The Portuguese had already destroyed the entire Mughal navy.",
+   "Arab traders were the only merchants who accepted Mughal silver."],
+  "Goods like textiles, spices, and gems were traded for gold and silver.", "Economics", 3],
+ ["Which evidence most strongly qualifies the claim that Akbar's religious policy succeeded?",
+  ["His Din-i-Ilahi faith failed to win over his Hindu and Muslim subjects.",
+   "He gave grants of land and money to both Hindus and Muslims.",
+   "He invited Roman Catholic priests to Delhi to explain Christianity.",
+   "He appointed Hindus as zamindars at both high and low levels."],
+  "The other choices support the claim. Later rulers also brought back the tax on non-Muslims.", "Culture", 3],
+ ["Which factor contributed to the decline of all three Islamic Gunpowder Empires?",
+  ["Expensive armies placed heavy tax burdens on peasants and villages.",
+   "All three were conquered by Russia during the eighteenth century.",
+   "All three converted to Christianity after contact with Europeans.",
+   "All three lost their capitals to the Mongols in the seventeenth century."],
+  "Others: weak leaders, harem politics, religious division, and falling behind in military technology.", "Economics", 3]
+],
+tf: [
+ ["The Ottoman Empire was the largest and most enduring of the Islamic Gunpowder Empires.", true, "One dynasty ruled it for over 600 years, until 1918.", "State-Building"],
+ ["Mehmed II took Constantinople after its walls fell to an Ottoman naval blockade without the use of cannon.", false, "Ottoman cannon bombarded the walls.", "State-Building"],
+ ["Suleiman's armies captured Vienna in 1529, which caused great fear in Christian Europe.", false, "They besieged Vienna but failed to take it.", "State-Building"],
+ ["The devshirme recruited Muslim peasant boys from Anatolia to serve as Janissaries.", false, "It took Christian boys from conquered lands in Europe.", "Social Structure"],
+ ["In 1571, a mostly Spanish and Venetian force defeated the Ottomans at the Battle of Lepanto.", true, "This came after Suleiman's death.", "State-Building"],
+ ["Ismail made Sunni Islam the unifying faith of the Safavid Empire.", false, "He used Shia Islam and denied legitimacy to Sunnis.", "Culture"],
+ ["The Safavid Empire fell after Sunni Pashtun rebels sacked Isfahan and Ottomans and Russians seized its lands.", true, "The Zand Dynasty replaced it in 1760.", "State-Building"],
+ ["Babur, a descendant of Tamerlane, founded the Mughal Dynasty in the 1520s.", true, "His grandson was Akbar.", "State-Building"],
+ ["Akbar succeeded in banning sati and child marriage throughout the Mughal Empire.", false, "He tried, but in vain.", "Social Structure"],
+ ["Shah Jahan built the Taj Mahal as a mosque for the people of Delhi.", false, "It is a tomb for his wife, in Agra.", "Culture"],
+ ["Ottoman coffeehouses were places for business deals, poetry, and scholarly debate.", true, "They thrived even though Islamic law banned them.", "Culture"],
+ ["Unlike the three Islamic empires, Russia modernized its army on Western European models and survived as an independent state.", true, "The Islamic empires did not modernize.", "State-Building"]
+]
+},
+
+/* ---- Chapter 20 ---- */
+"20": {
+mc: [
+ ["Why did the Ming Dynasty bring back the civil service exam and Confucian traditions?",
+  ["To erase Mongol influence and restore China's own ways of governing",
+   "To copy the government systems they had learned about from European missionaries",
+   "To reward the Mongol nobles who had helped the Ming overthrow the Yuan",
+   "To replace Confucianism with Buddhism as the official faith of the empire"],
+  "The bureaucracy had fallen into disuse under the Mongols.", "State-Building", 2],
+ ["Why did the Ming restore and expand the Great Wall?",
+  ["Mongol armies defeated the Ming and captured an emperor in the 1440s",
+   "Japanese pirates had begun raiding the northern capital of Beijing from the Yellow Sea",
+   "The Manchu had already conquered Korea and were threatening Nanjing",
+   "Russian fur traders were moving south out of Siberia toward Beijing"],
+  "The wall had not been kept up under Mongol rule.", "State-Building", 2],
+ ["Why did Confucian scholars criticize Zheng He's voyages?",
+  ["They feared foreign trade and contact would threaten China's stable social order",
+   "They wanted the fleet to conquer India and Arabia rather than collect tribute",
+   "They believed Zheng He was secretly spreading Islam to the lands he visited",
+   "They thought the voyages were too small to impress other powers of the Indian Ocean"],
+  "Confucianism valued a stable, agrarian lifestyle.", "Culture", 2],
+ ["Why did the Portuguese build forts from Hormuz to Goa to Malacca?",
+  ["To control the spice trade and license ships rather than rule large territories",
+   "To conquer the Ming Dynasty and set up a Catholic government in China",
+   "To protect Chinese merchant fleets from the pirates who had returned to the South China Sea",
+   "To settle Portuguese farmers on large plantations along the Indian coast"],
+  "It was a trading post empire built on outposts.", "Economics", 2],
+ ["Why did Portugal's trading empire weaken by the seventeenth century?",
+  ["Portugal lacked the people and ships to enforce a large trade empire",
+   "The Ming navy drove Portuguese ships out of every Indian Ocean port",
+   "The Pope ordered Portugal to hand its Asian forts over to Spain",
+   "Portugal chose to focus on the fur trade in Siberia instead of spices"],
+  "Corruption and Dutch and English rivals also hurt it.", "Economics", 2],
+ ["How did the Manchu take control of China in 1644?",
+  ["They claimed to help the Ming against Li Zicheng, then seized power themselves",
+   "They were invited by the Ming emperor to take the throne after he gave up power",
+   "They won a long naval war against the Ming along the southern coast of China",
+   "They bought the throne from Li Zicheng with silver from their trade with Europe"],
+  "Li Zicheng's peasant revolt took Beijing during a famine.", "State-Building", 2],
+ ["Why did Japanese leaders turn against Christianity in the late 1500s?",
+  ["Some converts destroyed Buddhist shrines and seemed disloyal to Japanese traditions",
+   "Christian missionaries tried to overthrow Hideyoshi with Portuguese soldiers",
+   "Dutch traders demanded that Japan ban Catholicism as a condition of trade",
+   "The emperor converted to Buddhism and ordered all foreigners out in 1587"],
+  "Hideyoshi banned Christianity in 1587.", "Culture", 2],
+ ["The Tokugawa required daimyo to keep homes in Edo and leave their families there. Which conclusion is best supported?",
+  ["The shogunate used hostage-taking to keep powerful landholders loyal.",
+   "The daimyo had become elected officials who served in the capital and voted on new laws.",
+   "The Tokugawa ended the feudal system and abolished the daimyo.",
+   "Edo was too dangerous for daimyo families to live anywhere else."],
+  "It reduced the daimyo to landlords rather than independent leaders.", "State-Building", 3],
+ ["Japanese merchants ranked below peasants, yet some became wealthier than the daimyo. Which interpretation best fits this evidence?",
+  ["Legal rank and actual wealth did not always match in Tokugawa society.",
+   "The Tokugawa promoted merchants to the top of the social pyramid, above the warrior class.",
+   "Peasants were the wealthiest group in Japan during the Great Peace.",
+   "The daimyo became merchants and gave up all of their land."],
+  "Confucian ideas saw merchants as parasites, but trade made some rich.", "Social Structure", 3],
+ ["Historical summary: Oda Nobunaga bought Portuguese muskets; Hideyoshi took swords and guns from farmers; Tokugawa Ieyasu became shogun. Which relationship does this pattern illustrate?",
+  ["Control of gunpowder weapons helped leaders centralize power.",
+   "European traders took political control of Japan in the 1500s.",
+   "Japan rejected all foreign technology during its unification.",
+   "Disarming the peasants caused the daimyo to gain more power."],
+  "The same pattern shows up in the Islamic Gunpowder Empires.", "State-Building", 3],
+ ["The Qing forced Chinese men to wear queues but kept the civil service exams. Which statement best explains this combination?",
+  ["Foreign rulers could impose their culture while keeping useful local institutions.",
+   "The Qing wanted to blend Manchu and Chinese culture equally in every area of public and private life.",
+   "The Qing kept the exams only because Chinese scholars refused to serve otherwise.",
+   "The Manchu had no government institutions of their own before 1644."],
+  "The Mongols also kept some Chinese practices while putting their own people on top.", "State-Building", 3],
+ ["Which evidence best challenges the claim that the Qing were closed to all outside ideas?",
+  ["Kangxi studied Western science and respected the Jesuits at his court.",
+   "Qianlong told George III in 1793 that China had no need for any British manufactured goods.",
+   "The Qing confined all European traders to the port of Guangzhou.",
+   "Later Qing emperors forced Chinese Catholics to worship in secret."],
+  "The other choices support the claim instead.", "Culture", 3],
+ ["Why would it be misleading to describe Zheng He's voyages as voyages of conquest?",
+  ["They sought tribute and prestige rather than lasting colonies.",
+   "They used no soldiers and carried only scholars and merchants.",
+   "They never left Chinese waters or reached the Indian Ocean.",
+   "They were paid for by foreign rulers in Africa and Arabia who invited the Chinese fleet to visit."],
+  "Wade argues they still involved coercion, but China built no colonies.", "State-Building", 3],
+ ["Geoff Wade argued that Zheng He's fleets were gunboats, with most of their crews military men. Which statement most carefully expresses his view?",
+  ["The voyages may have used force or threats to win recognition of Ming power.",
+   "The voyages were peaceful trade missions that carried no weapons at all.",
+   "The voyages were mainly meant to settle Chinese farmers in Africa.",
+   "The voyages conquered every port that Zheng He's ships visited."],
+  "He called it \"proto-colonialistic\" gunboat diplomacy, not outright conquest.", "State-Building", 3],
+ ["Zhang Jian argues that the voyages ended because people complained about their cost. Which kind of explanation is this?",
+  ["A domestic, practical explanation for the end of the voyages.",
+   "An international explanation based on rivalry with Portugal.",
+   "A religious explanation based on Zheng He's Muslim faith.",
+   "An environmental explanation based on storms in the Indian Ocean."],
+  "Others argue China simply felt it needed nothing from the outside world.", "State-Building", 3],
+ ["China sold tea, silk, and porcelain to Europe but bought few goods in return. Which consequence would most directly follow?",
+  ["Large amounts of silver flowed into China to pay for its exports.",
+   "China's economy shrank because it could not sell its products.",
+   "European merchants stopped trading with China within a few years.",
+   "China began importing large amounts of British manufactured goods."],
+  "The silver helped fund silk workshops where former peasants worked for wages.", "Economics", 3],
+ ["Under Qianlong, the bureaucracy grew corrupt and taxes rose, and the White Lotus Rebellion broke out. Which conclusion is best supported?",
+  ["Heavy taxes and corruption could provoke peasant unrest.",
+   "The White Lotus rebels wanted European merchants to take over the government of China.",
+   "Qianlong's reign was free of serious internal conflict.",
+   "The rebellion succeeded in restoring the Ming Dynasty."],
+  "The rebels hoped to restore the Ming, but the Qing crushed them.", "Social Structure", 3],
+ ["Korea fought off Japan with Ming help, fell under the Manchu in the 1630s, and stayed isolated except for China. Which interpretation best fits this evidence?",
+  ["Korea's relationship with China shaped both its security and its isolation.",
+   "Korea became a European colony after the Japanese invasions ended.",
+   "Korea led a military alliance of Japan and other Asian states against the Qing Dynasty.",
+   "Korea traded more with Europe than with any of its Asian neighbors."],
+  "It earned the name Hermit Kingdom.", "State-Building", 3],
+ ["From the perspective of a Korean king in 1444, why would he order a new alphabet?",
+  ["Chinese characters were hard to learn and did not fit the Korean language.",
+   "Korea wanted to adopt the Chinese language in all of its schools.",
+   "Japanese invaders had banned the use of Chinese writing in Korea.",
+   "European missionaries asked for a script to print the Bible in Korean."],
+  "Korean is not related to Chinese, and the new script let peasants read.", "Culture", 3],
+ ["Which statement best compares how China and Japan dealt with Europeans before 1750?",
+  ["Both limited contact, but Japan expelled nearly all Europeans except the Dutch.",
+   "Both welcomed missionaries and allowed Christianity to spread without limits.",
+   "China expelled all Europeans, while Japan opened every port to them.",
+   "Neither traded with Europeans at any point during these centuries."],
+  "China confined traders to Canton but let some Jesuits work at court.", "Economics", 3]
+],
+tf: [
+ ["The Ming Dynasty discouraged Mongol dress and names in order to restore Chinese traditions.", true, "It promoted Confucian ways of thinking and living.", "Culture"],
+ ["Zheng He's voyages were led by a Confucian scholar who sought new lands for Chinese settlement.", false, "Zheng He was a Muslim admiral seeking tribute and prestige.", "State-Building"],
+ ["After the voyages ended, building a ship with more than two masts became a punishable offense in China.", true, "Zhu Gaozhi discouraged Chinese from sailing away.", "State-Building"],
+ ["The Portuguese won a decisive victory over a Turkish-Egyptian-Venetian fleet at Diu in 1509.", true, "This helped them control Indian Ocean trade.", "Economics"],
+ ["The Dutch built Batavia on Java chiefly to spread Catholicism in Southeast Asia.", false, "They used it to try to monopolize the spice trade.", "Economics"],
+ ["The Qing Dynasty began when the Manchu defeated the Ming in a long war along the southern coast.", false, "They ousted Li Zicheng after his revolt took Beijing.", "State-Building"],
+ ["Kangxi authorized a dictionary of about 42,000 Chinese characters.", true, "It became the standard Chinese dictionary.", "Culture"],
+ ["Qianlong's campaigns against Burma and Vietnam were successful and filled the empire's treasury.", false, "They were costly failures that emptied it.", "State-Building"],
+ ["Qing China was a fully industrial society in which most people worked in factories.", false, "It was proto-industrial; most people still farmed.", "Economics"],
+ ["Oda Nobunaga used muskets bought from Portuguese traders to take Kyoto in 1568.", true, "He unified about a third of Japan.", "State-Building"],
+ ["Hideyoshi banned Christian worship in 1587 in response to an invasion by Spanish soldiers.", false, "He acted after converts destroyed Buddhist shrines.", "Culture"],
+ ["Japan's Eta were outcasts who did jobs considered unclean, such as executioner and butcher.", true, "They are compared with India's untouchables.", "Social Structure"]
 ]
 }
 };
