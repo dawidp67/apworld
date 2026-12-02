@@ -499,6 +499,20 @@
     .chap-check{ grid-column:2; grid-row:1 / span 3; }
   }
   .picker-foot{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  /* ---- Multi-chapter review ---- */
+  .picker-mode{ margin:0 0 16px; }
+  .picker-mode button{ font-size:0.86rem; padding:7px 14px; }
+  .review-tools{ display:flex; align-items:center; justify-content:space-between; gap:8px 12px; flex-wrap:wrap; margin:-4px 0 12px; }
+  .review-count{ font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-soft); }
+  .review-count.nudge{ color:var(--danger); animation:shake .4s var(--ease-out); }
+  @keyframes shake{ 25%{ transform:translateX(-4px); } 75%{ transform:translateX(4px); } }
+  .review-btns{ display:flex; gap:6px; }
+  .picker-list.multi .chap-check{ border-radius:7px; }
+  button.btn:disabled{ opacity:0.45; cursor:not-allowed; transform:none; box-shadow:none; }
+  .ch-tag{ display:inline-block; font-family:var(--font-mono); font-size:0.6rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--accent); background:var(--accent-soft); border:1px solid var(--accent-line); border-radius:5px; padding:2px 6px; margin-right:8px; vertical-align:0.22em; white-space:nowrap; }
+  .tl-event .ch-tag{ margin:0 0 0 8px; vertical-align:0.1em; }
+  .packet-section .ch-tag{ vertical-align:0.15em; }
   .picker-foot .fc-hint{ text-align:left; }
   .btn.go{ padding:12px 22px; font-size:0.95rem; display:inline-flex; align-items:center; gap:8px; }
   .btn.go svg{ width:16px; height:16px; transition:transform .25s var(--ease-out); }
@@ -522,11 +536,22 @@
     <div class="site-banners picker-banners" id="pickerBanners" hidden></div>
     <p class="eyebrow">AP World History · AMSCO</p>
     <h2 id="pickerTitle">Which chapter are you studying?</h2>
-    <p class="lede">Stars and best quiz scores save separately for each chapter on this device.</p>
+    <p class="lede" id="pickerLede">Stars and best quiz scores save separately for each chapter on this device.</p>
+    <div class="seg picker-mode" id="pickerMode" aria-label="Study one chapter or review several">
+      <button data-val="one" aria-pressed="true">One chapter</button>
+      <button data-val="review" aria-pressed="false">Review several</button>
+    </div>
+    <div class="review-tools" id="reviewTools" hidden>
+      <span class="review-count" id="reviewCount" aria-live="polite"></span>
+      <span class="review-btns">
+        <button class="btn small" id="reviewAll">Select all</button>
+        <button class="btn small" id="reviewNone">Deselect all</button>
+      </span>
+    </div>
     <div class="picker-list" id="pickerList" role="radiogroup" aria-labelledby="pickerTitle"></div>
     <div class="picker-foot">
-      <p class="fc-hint"><kbd>↑</kbd> <kbd>↓</kbd> to choose · <kbd>Enter</kbd> to open</p>
-      <button class="btn primary go" id="pickerGo">Continue
+      <p class="fc-hint" id="pickerHint"><kbd>↑</kbd> <kbd>↓</kbd> to choose · <kbd>Enter</kbd> to open</p>
+      <button class="btn primary go" id="pickerGo"><span id="pickerGoText">Continue</span>
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
       </button>
     </div>
@@ -7298,6 +7323,7 @@ tf: [
     c.apMC = hb.mc.map(function(m){ return {q:m[0], a:m[1], why:m[2], cat:m[3], lvl:m[4], fromTest:/^test/.test(m[5] || ""), missed:m[5] === "test-missed"}; });
     c.apTF = hb.tf;
     c.hasMissed = c.apMC.some(function(m){ return m.missed; }) || c.apTF.some(function(t){ return t[4] === "test-missed"; });
+    c.key = c.id;
     BY_ID[c.id] = c;
   });
   var ORDER = CH.slice().sort(function(a,b){ return a.num - b.num; }).map(function(c){ return c.id; });
@@ -7315,13 +7341,14 @@ tf: [
   function rawSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
   function pref(key, val){ return val === undefined ? rawGet("apw."+key) : rawSet("apw."+key, val); }
   // per-chapter storage; chapter 10 falls back to the keys the first version of the site used
-  function store(key, val){
-    var k = "apw.ch" + cur.id + "." + key;
+  function chStore(c, key, val){
+    var k = "apw.ch" + c.id + "." + key;
     if (val !== undefined) return rawSet(k, val);
     var v = rawGet(k);
-    if (v === null && cur.legacyPrefix) v = rawGet(cur.legacyPrefix + key);
+    if (v === null && c.legacyPrefix) v = rawGet(c.legacyPrefix + key);
     return v;
   }
+  function store(key, val){ return chStore(cur, key, val); }
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
   function escRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
   function highlight(text, q){
@@ -7432,11 +7459,121 @@ tf: [
     });
   }
 
+  /* =======================  MULTI-CHAPTER REVIEW  ======================= */
+  // Builds one combined "chapter" out of several, so every tab works on the mix.
+  var CAT_ALIAS = {"Economy":"Economics", "Social":"Social Structure"};
+  var CAT_ORDER = ["State-Building","Environment","Economics","Culture","Social Structure","Technology"];
+  function normCat(x){ return CAT_ALIAS[x] || x; }
+  function chTag(c){ return '<span class="ch-tag">Ch '+c.num+'</span>'; }
+  function mustKnowLines(vocab){
+    return [10,9,8].map(function(n){
+      var t = vocab.filter(function(v){ return v.ap === n; }).map(function(v){ return v.term; });
+      return t.length ? '<b>'+n+'/10:</b> '+t.map(esc).join(", ") : "";
+    }).filter(Boolean);
+  }
+  // Sort key for timeline labels like "c. 3000 B.C.E.", "1st–6th c.", "late 1300s", "before 1450"
+  function yearKey(label){
+    var s = String(label).toLowerCase(), m = s.match(/(\d+)\s*(st|nd|rd|th)?/);
+    if (!m) return Infinity;
+    var n = +m[1];
+    if (m[2]) n = (n - 1) * 100;                       // an ordinal means a century
+    else if (/early/.test(s)) n += 5;
+    else if (/mid/.test(s)) n += 50;
+    else if (/late/.test(s)) n += 75;
+    if (/before|by /.test(s)) n -= 0.5;
+    if (/after/.test(s)) n += 0.5;
+    return /b\.?\s?c/.test(s) ? -n : n;
+  }
+  var reviewCache = {};
+  function buildReview(ids){
+    var key = "review:" + ids.join(",");
+    if (reviewCache[key]) return reviewCache[key];
+    var chs = ids.map(function(id){ return BY_ID[id]; });
+    var cats = [];
+    chs.forEach(function(c){ c.cats.forEach(function(x){ x = normCat(x); if (cats.indexOf(x) === -1) cats.push(x); }); });
+    cats.sort(function(a,b){ var i = CAT_ORDER.indexOf(a), j = CAT_ORDER.indexOf(b); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); });
+    function each(fn){ return chs.reduce(function(out, c){ return out.concat(fn(c)); }, []); }
+    function tf(c){ return function(t){ var x = t.slice(); x[3] = normCat(x[3]); x.ch = c.id; return x; }; }
+    var tl = each(function(c){ return c.timeline.map(function(t, i){ return {t:[t[0], t[1], c], k:yearKey(t[0]), o:i, c:ids.indexOf(c.id)}; }); });
+    tl.sort(function(a,b){ return (a.k - b.k) || (a.c - b.c) || (a.o - b.o); });
+    var withNotes = chs.filter(function(c){ return c.notesPage; });
+    var tqa = chs.filter(function(c){ return c.teacherQA && c.teacherQA.length; });
+    var nums = chs.map(function(c){ return c.num; });
+    var r = {
+      id:"review", key:key, isReview:true, chapters:ids.slice(), num:null,
+      chip:"Review · " + ids.length + " ch",
+      docTitle:"Review: Chapters " + nums.join(", "),
+      heading:"Multi-Chapter Review",
+      blurb:"Chapters " + nums.slice(0, -1).join(", ") + " and " + nums[nums.length-1] + ", all mixed together: " + chs.map(function(c){ return c.short; }).join(", ") + ".",
+      cats:cats,
+      vocab:each(function(c){ return c.vocab.map(function(v){ var x = Object.assign({}, v); x.cat = normCat(v.cat); x.ch = c.id; x.chNum = c.num; return x; }); }),
+      sheet:each(function(c){
+        var lines = c.hasAP ? mustKnowLines(c.vocab) : [];
+        return (lines.length ? [{name:"Teacher’s must-knows", dates:"AP 8–10", items:lines, cls:"teacher", chTag:chTag(c)}] : [])
+          .concat(c.sheet.map(function(sec){ return Object.assign({}, sec, {chTag:chTag(c)}); }));
+      }),
+      tables:each(function(c){ return c.tables.map(function(t){ return Object.assign({}, t, {title:"Ch " + c.num + " · " + t.title}); }); }),
+      timeline:tl.map(function(x){ return x.t; }),
+      contentQ:each(function(c){ return c.contentQ.map(function(q){ var x = q.slice(); x.ch = c.id; return x; }); }),
+      tfQ:each(function(c){ return c.tfQ.map(tf(c)); }),
+      apMC:each(function(c){ return c.apMC.map(function(m){ return Object.assign({}, m, {cat:normCat(m.cat), ch:c.id}); }); }),
+      apTF:each(function(c){ return c.apTF.map(tf(c)); }),
+      packet:each(function(c){ return c.packet.map(function(sec){ return {section:sec.section, chNum:c.num, items:sec.items}; }); }),
+      teacherQA:each(function(c){ return c.teacherQA || []; }),
+      tqaSections:tqa.map(function(c){ return {section:c.title, chNum:c.num, items:c.teacherQA}; }),
+      notesPage:withNotes.length ? {
+        intro:"The notes-page guides from " + (withNotes.length === 1 ? "Chapter " + withNotes[0].num : "Chapters " + withNotes.map(function(c){ return c.num; }).join(", ")) + ", one after another.",
+        blocks:each(function(c){ return c.notesPage ? c.notesPage.blocks.map(function(b){ return Object.assign({}, b, {title:chTag(c) + b.title}); }) : []; })
+      } : null
+    };
+    r.hasAP = chs.some(function(c){ return c.hasAP; });
+    r.hasTeacher = chs.some(function(c){ return c.hasTeacher; });
+    r.hasMissed = chs.some(function(c){ return c.hasMissed; });
+    return (reviewCache[key] = r);
+  }
+
   /* =======================  CHAPTER PICKER  ======================= */
   var picker = $("picker"), page = $("page"), pickerList = $("pickerList");
   var pickerSel = null;
+  var pickMode = pref("pickMode") === "review" ? "review" : "one";
+  var reviewSel = {}; (pref("reviewSel") || []).forEach(function(id){ reviewSel[id] = 1; });
+  var reviewFocus = null;
   var busy = false;
 
+  function reviewIds(){ return visibleOrder().filter(function(id){ return reviewSel[id]; }); }
+  function setPickMode(m){
+    pickMode = m;
+    pref("pickMode", m);
+    segSet($("pickerMode"), m);
+    var multi = m === "review";
+    $("pickerTitle").textContent = multi ? "Which chapters are you reviewing?" : "Which chapter are you studying?";
+    $("pickerLede").textContent = multi ? "Pick as many as you want. Vocab, flashcards, quizzes, the timeline, and everything else get mixed together."
+                                        : "Stars and best quiz scores save separately for each chapter on this device.";
+    $("reviewTools").hidden = !multi;
+    $("pickerHint").innerHTML = multi ? "<kbd>Space</kbd> to check · <kbd>Enter</kbd> to start" : "<kbd>↑</kbd> <kbd>↓</kbd> to choose · <kbd>Enter</kbd> to open";
+    pickerList.classList.toggle("multi", multi);
+    pickerList.setAttribute("role", multi ? "group" : "radiogroup");
+    Array.prototype.forEach.call(pickerList.querySelectorAll(".chap-opt"), function(b){ b.setAttribute("role", multi ? "checkbox" : "radio"); });
+    syncChecks(false);
+  }
+  // Reflect the current selection (one chapter or the review set) on the list and the Continue button.
+  function syncChecks(focus){
+    var multi = pickMode === "review", vis = visibleOrder();
+    if (multi && vis.indexOf(reviewFocus) === -1) reviewFocus = reviewIds()[0] || vis[0];
+    var focusId = multi ? reviewFocus : pickerSel;
+    Array.prototype.forEach.call(pickerList.querySelectorAll(".chap-opt"), function(b){
+      var id = b.getAttribute("data-ch");
+      b.setAttribute("aria-checked", String(multi ? !!reviewSel[id] : id === pickerSel));
+      b.tabIndex = id === focusId ? 0 : -1;
+      if (focus && id === focusId) b.focus();
+    });
+    var n = reviewIds().length;
+    $("reviewCount").textContent = n === 0 ? "None selected" : n === 1 ? "1 selected · pick at least 2" : n + " of " + vis.length + " selected";
+    $("reviewAll").disabled = n === vis.length;
+    $("reviewNone").disabled = n === 0;
+    $("pickerGoText").textContent = multi ? (n >= 2 ? "Start review" : "Pick 2 or more") : "Continue";
+    $("pickerGo").disabled = multi && n < 2;
+  }
   function renderPicker(){
     var last = pref("last"), list = visibleOrder();
     pickerList.innerHTML = list.map(function(id){
@@ -7450,32 +7587,57 @@ tf: [
         '</button>';
     }).join("");
     var feat = SITE.featuredChapter;
-    pickSelect(list.indexOf(last) !== -1 ? last : list.indexOf(feat) !== -1 ? feat : list[list.length-1], false);
+    pickerSel = list.indexOf(last) !== -1 ? last : list.indexOf(feat) !== -1 ? feat : list[list.length-1];
+    setPickMode(pickMode);
   }
   function syncPickerFade(){
     pickerList.classList.toggle("more", pickerList.scrollTop + pickerList.clientHeight < pickerList.scrollHeight - 4);
   }
   pickerList.addEventListener("scroll", syncPickerFade, {passive:true});
   window.addEventListener("resize", function(){ if (!picker.hidden) syncPickerFade(); });
-  function pickSelect(id, focus){
-    pickerSel = id;
-    Array.prototype.forEach.call(pickerList.querySelectorAll(".chap-opt"), function(b){
-      var on = b.getAttribute("data-ch") === id;
-      b.setAttribute("aria-checked", String(on));
-      b.tabIndex = on ? 0 : -1;
-      if (on && focus) b.focus();
-    });
+  function pickSelect(id, focus){ pickerSel = id; syncChecks(focus); }
+  function toggleReview(id){
+    if (reviewSel[id]) delete reviewSel[id]; else reviewSel[id] = 1;
+    reviewFocus = id;
+    pref("reviewSel", reviewIds());
+    syncChecks(false);
   }
+  function scrollToChecked(){
+    var selOpt = pickerList.querySelector('.chap-opt[aria-checked="true"]');
+    if (selOpt && pickerList.scrollHeight > pickerList.clientHeight){
+      pickerList.scrollTop = Math.max(0, selOpt.offsetTop - (pickerList.clientHeight - selOpt.offsetHeight) / 2);
+    }
+  }
+  $("pickerMode").addEventListener("click", function(e){
+    var btn = e.target.closest("button"); if (!btn || busy) return;
+    var m = btn.getAttribute("data-val");
+    if (m === pickMode) return;
+    // starting a review with nothing picked yet: begin from the chapter that was selected
+    if (m === "review" && !reviewIds().length && pickerSel){ reviewSel[pickerSel] = 1; reviewFocus = pickerSel; }
+    setPickMode(m);
+    scrollToChecked(); syncPickerFade();
+  });
+  $("reviewAll").addEventListener("click", function(){
+    visibleOrder().forEach(function(id){ reviewSel[id] = 1; });
+    pref("reviewSel", reviewIds()); syncChecks(false);
+  });
+  $("reviewNone").addEventListener("click", function(){
+    reviewSel = {}; pref("reviewSel", []); syncChecks(false);
+  });
   pickerList.addEventListener("click", function(e){
     var b = e.target.closest(".chap-opt"); if (!b) return;
-    pickSelect(b.getAttribute("data-ch"), false);
+    if (pickMode === "review") toggleReview(b.getAttribute("data-ch"));
+    else pickSelect(b.getAttribute("data-ch"), false);
   });
-  pickerList.addEventListener("dblclick", function(e){ if (e.target.closest(".chap-opt")) openFromPicker(); });
+  pickerList.addEventListener("dblclick", function(e){ if (pickMode === "one" && e.target.closest(".chap-opt")) openFromPicker(); });
   pickerList.addEventListener("keydown", function(e){
-    var vis = visibleOrder(), i = vis.indexOf(pickerSel);
-    if (e.key === "ArrowDown" || e.key === "ArrowRight"){ e.preventDefault(); pickSelect(vis[(i+1) % vis.length], true); }
-    else if (e.key === "ArrowUp" || e.key === "ArrowLeft"){ e.preventDefault(); pickSelect(vis[(i-1+vis.length) % vis.length], true); }
-    else if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openFromPicker(); }
+    var vis = visibleOrder(), multi = pickMode === "review", at = multi ? reviewFocus : pickerSel, i = vis.indexOf(at);
+    var to = null;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") to = vis[(i+1) % vis.length];
+    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") to = vis[(i-1+vis.length) % vis.length];
+    if (to){ e.preventDefault(); if (multi){ reviewFocus = to; syncChecks(true); } else pickSelect(to, true); return; }
+    if (multi && e.key === " "){ e.preventDefault(); toggleReview(at); }
+    else if (e.key === "Enter" || (!multi && e.key === " ")){ e.preventDefault(); openFromPicker(); }
   });
   $("pickerGo").addEventListener("click", openFromPicker);
   document.addEventListener("keydown", function(e){
@@ -7484,12 +7646,20 @@ tf: [
   });
 
   function openFromPicker(){
-    if (busy || !pickerSel) return;
+    if (busy) return;
+    var multi = pickMode === "review", ids = reviewIds(), src;
+    if (multi){
+      if (ids.length < 2){ replay($("reviewCount"), "nudge"); return; }
+      src = pickerList.querySelector('.chap-opt[aria-checked="true"] .ch-pill');
+    } else {
+      if (!pickerSel) return;
+      src = pickerList.querySelector('.chap-opt[data-ch="'+pickerSel+'"] .ch-pill');
+    }
     busy = true;
-    var src = pickerList.querySelector('.chap-opt[data-ch="'+pickerSel+'"] .ch-pill');
-    var switching = !cur || cur.id !== pickerSel;
-    if (switching) loadChapter(pickerSel);
-    pref("last", pickerSel);
+    var key = multi ? "review:" + ids.join(",") : pickerSel;
+    var switching = !cur || cur.key !== key;
+    if (switching){ if (multi) loadReview(ids); else loadChapter(pickerSel); }
+    pref("last", multi ? "review" : pickerSel);
 
     page.hidden = false;
     page.classList.remove("dim");
@@ -7514,23 +7684,32 @@ tf: [
     });
   }
 
+  // Point the picker at whatever is open right now.
+  function pickerShowCurrent(){
+    if (!cur) return;
+    if (cur.isReview){
+      reviewSel = {}; cur.chapters.forEach(function(id){ reviewSel[id] = 1; });
+      reviewFocus = cur.chapters[0];
+      setPickMode("review");
+    } else {
+      pickerSel = cur.id;
+      setPickMode("one");
+    }
+  }
   function openPicker(){
     if (busy) return;
     busy = true;
     renderPicker();
-    if (cur) pickSelect(cur.id, false);
+    pickerShowCurrent();
     var card = picker.querySelector(".picker-card");
     picker.hidden = false;
     root.classList.add("locked");
     var src = $("chipLabel");
-    var selOpt = pickerList.querySelector('.chap-opt[aria-checked="true"]');
-    if (selOpt && pickerList.scrollHeight > pickerList.clientHeight){
-      pickerList.scrollTop = Math.max(0, selOpt.offsetTop - (pickerList.clientHeight - selOpt.offsetHeight) / 2);
-    }
+    scrollToChecked();
     syncPickerFade();
     var dst = pickerList.querySelector('.chap-opt[aria-checked="true"] .ch-pill');
     // the card starts slightly lowered and scaled, so measure where the pill ends up first
-    var dstRect = dst.getBoundingClientRect();
+    var dstRect = dst ? dst.getBoundingClientRect() : null;
     picker.style.transition = "none"; card.style.transition = "none";
     picker.classList.add("pre");
     void picker.offsetWidth;
@@ -7539,24 +7718,27 @@ tf: [
     requestAnimationFrame(function(){ picker.classList.remove("pre"); });
     Promise.all([fly(src, dst, 700, dstRect), wait(reduceMotion ? 0 : 560)]).then(function(){
       busy = false;
-      var sel = pickerList.querySelector('.chap-opt[aria-checked="true"]'); if (sel) sel.focus({preventScroll:true});
+      var sel = pickerList.querySelector('.chap-opt[tabindex="0"]'); if (sel) sel.focus({preventScroll:true});
     });
   }
   function closePickerBack(){
-    // Escape: go back to the chapter already open
-    pickSelect(cur.id, false);
+    // Escape: go back to whatever is already open
+    pickerShowCurrent();
     openFromPicker();
   }
   $("chapterChip").addEventListener("click", openPicker);
 
   /* =======================  LOAD A CHAPTER  ======================= */
-  function loadChapter(id){
-    cur = BY_ID[id];
+  function loadChapter(id){ applyChapter(BY_ID[id]); }
+  function loadReview(ids){ applyChapter(buildReview(ids)); }
+  function applyChapter(c){
+    cur = c;
     CATS = cur.cats; VOCAB = cur.vocab; CONTENT_Q = cur.contentQ; TF_Q = cur.tfQ;
     AP_MC = cur.apMC; AP_TF = cur.apTF;
 
-    document.title = "Chapter " + cur.num + " · AP World Study Hub";
-    $("chipText").textContent = "Chapter " + cur.num;
+    document.title = (cur.isReview ? cur.docTitle : "Chapter " + cur.num) + " · AP World Study Hub";
+    $("chipText").textContent = cur.isReview ? cur.chip : "Chapter " + cur.num;
+    $("chapterChip").setAttribute("aria-label", cur.isReview ? "Change the chapters in this review" : "Switch chapter");
     $("hubTitle").innerHTML = cur.heading.split(" ").map(function(w, i){
       return '<span class="word" style="--w:'+i+'">'+esc(w)+'</span>';
     }).join(" ");
@@ -7636,15 +7818,11 @@ tf: [
   function renderSheet(){
     var grid = $("sheetGrid");
     var sheet = cur.sheet;
-    if (cur.hasAP){
-      var lines = [10,9,8].map(function(n){
-        var t = VOCAB.filter(function(v){ return v.ap === n; }).map(function(v){ return v.term; });
-        return t.length ? '<b>'+n+'/10:</b> '+t.map(esc).join(", ") : "";
-      }).filter(Boolean);
-      sheet = [{name:"Teacher\u2019s must-knows", dates:"AP 8\u201310", items:lines, cls:"teacher"}].concat(sheet);
+    if (cur.hasAP && !cur.isReview){   // a review already has one must-knows card per chapter
+      sheet = [{name:"Teacher\u2019s must-knows", dates:"AP 8\u201310", items:mustKnowLines(VOCAB), cls:"teacher"}].concat(sheet);
     }
     grid.innerHTML = sheet.map(function(sec){
-      return '<div class="sheet-card spot'+(sec.cls?' '+sec.cls:'')+'"><h3>'+sec.name+(sec.dates?' <span class="dates">'+sec.dates+'</span>':'')+'</h3><ul>'+
+      return '<div class="sheet-card spot'+(sec.cls?' '+sec.cls:'')+'"><h3>'+(sec.chTag || "")+sec.name+(sec.dates?' <span class="dates">'+sec.dates+'</span>':'')+'</h3><ul>'+
         sec.items.map(function(i){ return '<li>'+i+'</li>'; }).join("")+'</ul></div>';
     }).join("");
     stagger(grid);
@@ -7682,10 +7860,10 @@ tf: [
       return true;
     });
     if (vocabAP === "sort") list = list.map(function(v,i){ return [v,i]; }).sort(function(a,b){ return ((b[0].ap==null?-1:b[0].ap) - (a[0].ap==null?-1:a[0].ap)) || a[1]-b[1]; }).map(function(x){ return x[0]; });
-    vocabCountEl.textContent = list.length + " of " + VOCAB.length + " terms" + (cur.hasAP ? " \u00b7 AP ratings come from your teacher\u2019s Knowt set" : cur.hasTeacher ? " \u00b7 Teacher tags mark terms from your teacher\u2019s Knowt set" : "");
+    vocabCountEl.textContent = list.length + " of " + VOCAB.length + " terms" + (cur.isReview ? " from " + cur.chapters.length + " chapters" : "") + (cur.hasAP ? " \u00b7 AP ratings come from your teacher\u2019s Knowt set" : cur.hasTeacher ? " \u00b7 Teacher tags mark terms from your teacher\u2019s Knowt set" : "");
     vocabListEl.innerHTML = list.length ? list.map(function(v){
       return '<div class="vocab-item"><div class="vt">'+highlight(v.term, vocabQuery)+'</div><div class="vd">'+highlight(v.def, vocabQuery)+
-        '</div><span class="vtags">'+apBadge(v)+'<span class="vcat">'+esc(v.cat)+'</span></span></div>';
+        '</div><span class="vtags">'+apBadge(v)+'<span class="vcat">'+(v.chNum ? "Ch " + v.chNum + " \u00b7 " : "")+esc(v.cat)+'</span></span></div>';
     }).join("") : '<div class="vocab-item"><div class="empty">No terms match that search.</div></div>';
   }
 
@@ -7703,9 +7881,20 @@ tf: [
   segInit($("fcSideSeg"), function(v){ fcSide = v; pref("fcSide", v); buildDeck(); });
   segSet($("fcSideSeg"), fcSide);
 
+  // In a review, stars still belong to each card's own chapter, so starring here shows up there too.
+  function starKey(v){ return cur.isReview ? v.ch + "|" + v.term : v.term; }
+  function loadStars(){
+    if (!cur.isReview) return store("starred") || {};
+    var out = {};
+    cur.chapters.forEach(function(id){
+      var st = chStore(BY_ID[id], "starred") || {};
+      Object.keys(st).forEach(function(t){ out[id + "|" + t] = 1; });
+    });
+    return out;
+  }
   function resetCards(){
     fcCat = "all"; fcFilter = "all";
-    starred = store("starred") || {};
+    starred = loadStars();
     fillCatSeg($("fcCatSeg"));
     segSet($("fcStarSeg"), "all");
     $("fcApBtn").hidden = !cur.hasAP;
@@ -7715,7 +7904,7 @@ tf: [
   function buildDeck(){
     deck = VOCAB.filter(function(v){
       if (fcCat !== "all" && v.cat !== fcCat) return false;
-      if (fcFilter === "starred" && !starred[v.term]) return false;
+      if (fcFilter === "starred" && !starred[starKey(v)]) return false;
       if (fcFilter === "hi" && !isHi(v)) return false;
       if (fcFilter === "teacher" && !isTeacher(v)) return false;
       return true;
@@ -7746,10 +7935,10 @@ tf: [
     fcFrontLabel.textContent = termFirst ? "Term" : "Definition";
     fcBackLabel.textContent = termFirst ? "Definition" : "Term";
     fcCardEl.classList.remove("flipped");
-    fcProgressEl.textContent = "Card " + (fcIndex+1) + " of " + deck.length + " · " + card.cat + (card.ap != null ? " · AP " + card.ap + "/10" : "");
+    fcProgressEl.textContent = "Card " + (fcIndex+1) + " of " + deck.length + " · " + (card.chNum ? "Ch " + card.chNum + " · " : "") + card.cat + (card.ap != null ? " · AP " + card.ap + "/10" : "");
     $("fcAp").innerHTML = apBadge(card);
     fcMeter.style.width = ((fcIndex+1) / deck.length * 100) + "%";
-    var isStar = !!starred[card.term];
+    var isStar = !!starred[starKey(card)];
     fcStarBtn.setAttribute("aria-pressed", String(isStar));
     fcStarBtn.textContent = isStar ? "★" : "☆";
     if (dir){ fcCardEl.style.setProperty("--dir", (dir > 0 ? 18 : -18) + "px"); replay(fcCardEl, "swap"); }
@@ -7758,9 +7947,13 @@ tf: [
   function step(n){ if (!deck.length) return; fcIndex = (fcIndex + n + deck.length) % deck.length; renderCard(n); }
   function toggleStar(){
     if (!deck.length) return;
-    var t = deck[fcIndex].term;
-    if (starred[t]) delete starred[t]; else starred[t] = 1;
-    store("starred", starred);
+    var v = deck[fcIndex], k = starKey(v);
+    if (starred[k]) delete starred[k]; else starred[k] = 1;
+    if (cur.isReview){
+      var c = BY_ID[v.ch], st = chStore(c, "starred") || {};
+      if (starred[k]) st[v.term] = 1; else delete st[v.term];
+      chStore(c, "starred", st);
+    } else store("starred", starred);
     renderCard(0);
     if (fcFilter === "starred") buildDeck();
   }
@@ -7859,7 +8052,7 @@ tf: [
     if (qDiff === "hard" && cur){
       var pool = (hasMode("mc") || hasMode("mixed") ? mcPool() : []).concat(hasMode("tf") || hasMode("mixed") ? tfPool() : []);
       var n = pool.filter(function(it){ return lvlOf(it) >= 2; }).length;
-      base += " About " + n + " available" + (qCat === "all" ? " in this chapter." : " for this theme.");
+      base += " About " + n + " available" + (qCat === "all" ? (cur.isReview ? " across these chapters." : " in this chapter.") : " for this theme.");
     }
     el.textContent = base;
   }
@@ -7873,7 +8066,7 @@ tf: [
   }
   function showBest(){
     var best = store("best");
-    $("quizBest").textContent = best ? ("Your best so far: " + best.score + "/" + best.total + " on " + best.mode + ".") : "Pick your settings and go. Your best score for this chapter shows up here.";
+    $("quizBest").textContent = best ? ("Your best so far: " + best.score + "/" + best.total + " on " + best.mode + ".") : "Pick your settings and go. Your best score for this " + (cur.isReview ? "review" : "chapter") + " shows up here.";
   }
   function vocabPool(){
     if (qCat === "all" || qCat === "content") return VOCAB.slice();
@@ -7881,13 +8074,16 @@ tf: [
     return VOCAB.filter(function(v){ return v.cat === qCat; });
   }
   function pickDistractors(v, field){
-    var same = shuffle(VOCAB.filter(function(o){ return o.term !== v.term && o.cat === v.cat; })).slice(0,3);
-    var guard = 0;
-    while (same.length < 3 && guard++ < 200){
-      var f = VOCAB[Math.floor(Math.random()*VOCAB.length)];
-      if (f.term !== v.term && same.indexOf(f) === -1) same.push(f);
-    }
-    return same.map(function(o){ return o[field]; });
+    // same chapter and theme first; never another chapter's copy of the same term; no repeated choices
+    var out = [], seen = {}; seen[v[field]] = 1;
+    [function(o){ return o.cat === v.cat && o.ch === v.ch; }, function(o){ return o.ch === v.ch; }, function(o){ return o.cat === v.cat; }, function(){ return true; }]
+      .forEach(function(test){
+        if (out.length >= 3) return;
+        shuffle(VOCAB.filter(function(o){ return o.term !== v.term && test(o); })).forEach(function(o){
+          if (out.length < 3 && !seen[o[field]]){ seen[o[field]] = 1; out.push(o[field]); }
+        });
+      });
+    return out;
   }
   function mcPool(){
     var out = [];
@@ -7896,7 +8092,7 @@ tf: [
       out = out.concat(CONTENT_Q.filter(function(q){ return !pf || mentions(q[0] + " " + q[1][q[2]], pf); }).map(function(q){
         var answer = q[1][q[2]];
         var choices = shuffle(q[1]);
-        return {kind:"mc", q:q[0], choices:choices, correct:choices.indexOf(answer), answerText:answer, lvl:1};
+        return {kind:"mc", q:q[0], choices:choices, correct:choices.indexOf(answer), answerText:answer, lvl:1, ch:q.ch};
       }));
     }
     // AP-style questions (level 2 medium, level 3 hard); a correct answer is always first in the bank
@@ -7904,24 +8100,24 @@ tf: [
       var ok = qCat === "missed" ? m.missed : (qCat === "all" || qCat === "content") ? true : pf ? mentions(m.q + " " + m.a[0], pf) : m.cat === qCat;
       if (!ok) return;
       var choices = shuffle(m.a);
-      out.push({kind:"mc", q:m.q, choices:choices, correct:choices.indexOf(m.a[0]), answerText:m.a[0], note:m.why, lvl:m.lvl, fromTest:m.fromTest, missed:m.missed});
+      out.push({kind:"mc", q:m.q, choices:choices, correct:choices.indexOf(m.a[0]), answerText:m.a[0], note:m.why, lvl:m.lvl, fromTest:m.fromTest, missed:m.missed, ch:m.ch});
     });
     if (qCat !== "content"){
       vocabPool().forEach(function(v){
         var c1 = shuffle([v.term].concat(pickDistractors(v, "term")));
-        out.push({kind:"mc", q:"Which term matches this definition? “"+v.def+"”", choices:c1, correct:c1.indexOf(v.term), answerText:v.term, lvl:1});
+        out.push({kind:"mc", q:"Which term matches this definition? “"+v.def+"”", choices:c1, correct:c1.indexOf(v.term), answerText:v.term, lvl:1, ch:v.ch});
         var c2 = shuffle([v.def].concat(pickDistractors(v, "def")));
-        out.push({kind:"mc", q:"What does “"+v.term+"” mean?", choices:c2, correct:c2.indexOf(v.def), answerText:v.def, lvl:1});
+        out.push({kind:"mc", q:"What does “"+v.term+"” mean?", choices:c2, correct:c2.indexOf(v.def), answerText:v.def, lvl:1, ch:v.ch});
       });
     }
     return out;
   }
   function tfPool(){
     function ok(t){ return qCat === "missed" ? t[4] === "test-missed" : qCat === "all" || qCat === "content" || (filterFor(qCat) ? mentions(t[0], filterFor(qCat)) : t[3] === qCat); }
-    function mk(lvl){ return function(t){ return {kind:"tf", q:t[0], isTrue:t[1], note:t[2], answerText:(t[1] ? "True" : "False"), lvl:lvl, fromTest:/^test/.test(t[4] || ""), missed:t[4] === "test-missed"}; }; }
+    function mk(lvl){ return function(t){ return {kind:"tf", q:t[0], isTrue:t[1], note:t[2], answerText:(t[1] ? "True" : "False"), lvl:lvl, fromTest:/^test/.test(t[4] || ""), missed:t[4] === "test-missed", ch:t.ch}; }; }
     return TF_Q.filter(ok).map(mk(1)).concat(AP_TF.filter(ok).map(mk(3)));
   }
-  function typePool(){ return vocabPool().map(function(v){ return {kind:"type", q:v.def, answerText:v.term}; }); }
+  function typePool(){ return vocabPool().map(function(v){ return {kind:"type", q:v.def, answerText:v.term, ch:v.ch}; }); }
   function buildMixed(){
     var n = qCount, hard = qDiff === "hard";
     // AP-level quizzes are all multiple choice and true/false; recall-only "type the term" items would water them down
@@ -7935,7 +8131,7 @@ tf: [
     return qDiff === "hard" ? shuffle(picks).slice(0, n) : rampSort(picks).slice(0, n);
   }
   function buildMatch(n){
-    var picks = shuffle(vocabPool()).slice(0, n), rounds = [];
+    var seenT = {}, picks = shuffle(vocabPool()).filter(function(v){ return seenT[v.term] ? false : (seenT[v.term] = 1); }).slice(0, n), rounds = [];
     for (var i=0;i<picks.length;i+=4){ rounds.push(picks.slice(i, i+4)); }
     if (rounds.length > 1 && rounds[rounds.length-1].length === 1) rounds[rounds.length-2] = rounds[rounds.length-2].concat(rounds.pop());
     return rounds.map(function(r){ return {kind:"match", pairs:r}; });
@@ -8050,7 +8246,7 @@ tf: [
     else {
       // AP-style answers are long, so point at the highlighted choice instead of repeating it
       setFeedback("no", item.note ? "Not quite. The right answer is highlighted." : "Answer: " + item.answerText, item.note);
-      qMissed.push({q:item.q, a:item.answerText, note:item.note});
+      qMissed.push({q:item.q, a:item.answerText, note:item.note, ch:item.ch});
     }
     finishAnswer();
   }
@@ -8073,7 +8269,7 @@ tf: [
     if (said === item.isTrue){ qScore++; setFeedback("ok", "Correct", item.note); }
     else {
       setFeedback("no", item.isTrue ? "Actually true." : "Actually false.", item.note);
-      qMissed.push({q:item.q, a:(item.isTrue ? "True" : "False"), note:item.note});
+      qMissed.push({q:item.q, a:(item.isTrue ? "True" : "False"), note:item.note, ch:item.ch});
     }
     finishAnswer();
   }
@@ -8082,7 +8278,7 @@ tf: [
     input.disabled = true; $("typeSubmit").disabled = true;
     var ok = acceptable(item.answerText).indexOf(normalize(value)) !== -1;
     if (ok){ qScore++; quizFeedback.textContent = "Correct: " + item.answerText; quizFeedback.className = "feedback ok"; input.classList.add("correct"); }
-    else { input.classList.add("wrong"); quizFeedback.textContent = "Answer: " + item.answerText; quizFeedback.className = "feedback no"; qMissed.push({q:item.q, a:item.answerText}); }
+    else { input.classList.add("wrong"); quizFeedback.textContent = "Answer: " + item.answerText; quizFeedback.className = "feedback no"; qMissed.push({q:item.q, a:item.answerText, ch:item.ch}); }
     finishAnswer();
   }
   function renderMatch(item){
@@ -8198,7 +8394,7 @@ tf: [
     if (qMissed.length){
       wrap.hidden = false;
       list.innerHTML = qMissed.map(function(m){
-        return '<div class="missed-item"><b>'+esc(m.a)+'</b> · '+esc(m.q)+(m.note ? '<span class="missed-note">'+esc(m.note)+'</span>' : '')+'</div>';
+        return '<div class="missed-item">'+(m.ch && BY_ID[m.ch] ? chTag(BY_ID[m.ch]) : '')+'<b>'+esc(m.a)+'</b> · '+esc(m.q)+(m.note ? '<span class="missed-note">'+esc(m.note)+'</span>' : '')+'</div>';
       }).join("");
     } else { wrap.hidden = true; }
   }
@@ -8298,7 +8494,7 @@ tf: [
   function renderTimeline(){
     var el = $("timeline");
     el.innerHTML = cur.timeline.map(function(t){
-      return '<div class="tl-row"><div class="tl-year">'+esc(t[0])+'</div><div class="tl-event">'+esc(t[1])+'</div></div>';
+      return '<div class="tl-row"><div class="tl-year">'+esc(t[0])+'</div><div class="tl-event">'+esc(t[1])+(t[2] ? chTag(t[2]) : '')+'</div></div>';
     }).join("");
     stagger(el);
   }
@@ -8328,7 +8524,7 @@ tf: [
         var items = sec.items.filter(function(it){ total++; return !q || (it.q + " " + it.a).toLowerCase().indexOf(q) !== -1; });
         shown += items.length;
         if (!items.length) return "";
-        return (sec.section ? '<h3 class="packet-section">'+esc(sec.section)+'<span class="n">'+items.length+'</span></h3>' : '')+
+        return (sec.section ? '<h3 class="packet-section">'+(sec.chNum ? '<span class="ch-tag">Ch '+sec.chNum+'</span>' : '')+esc(sec.section)+'<span class="n">'+items.length+'</span></h3>' : '')+
           '<div class="packet-list">'+items.map(itemHTML).join("")+'</div>';
       }).join("");
       listEl.innerHTML = html || '<div class="empty">'+emptyMsg+'</div>';
@@ -8354,7 +8550,7 @@ tf: [
   }
 
   var packetPanel = qaPanel("packet", function(){ return cur.packet; }, "Nothing in the packet matches that search.");
-  var tqaPanel = qaPanel("tqa", function(){ return cur.teacherQA && cur.teacherQA.length ? [{section:"", items:cur.teacherQA}] : []; }, "Nothing in your teacher\u2019s Q&amp;A matches that search.");
+  var tqaPanel = qaPanel("tqa", function(){ return cur.tqaSections || (cur.teacherQA && cur.teacherQA.length ? [{section:"", items:cur.teacherQA}] : []); }, "Nothing in your teacher\u2019s Q&amp;A matches that search.");
 
   /* =======================  SITE SETTINGS + BANNERS (managed at /admin)  ======================= */
   var SITE = rawGet("apw.site") || {banners:[], featuredChapter:null, hiddenChapters:[]};
@@ -8386,7 +8582,7 @@ tf: [
     var closed = pref("closedBanners") || [];
     var all = (SITE.banners || []).filter(function(b){ return bannerLive(b) && closed.indexOf(bannerKey(b)) === -1; });
     [["pickerBanners", function(b){ return b.target === "all"; }],
-     ["pageBanners", function(b){ return b.target === "all" || (cur && b.target === cur.id); }]].forEach(function(spec){
+     ["pageBanners", function(b){ return b.target === "all" || (cur && (b.target === cur.id || (cur.isReview && cur.chapters.indexOf(b.target) !== -1))); }]].forEach(function(spec){
       var el = $(spec[0]); if (!el) return;
       var list = all.filter(spec[1]);
       el.hidden = !list.length;
@@ -8438,7 +8634,16 @@ tf: [
   /* =======================  BOOT  ======================= */
   var hash = (location.hash || "").replace("#","").toLowerCase();
   var hashCh = (hash.match(/^ch(\d+)$/) || [])[1];
-  if (hashCh && BY_ID[hashCh]){
+  // #review-9-10-13 opens a review of those chapters directly
+  var hashReview = /^review(-\d+)+$/.test(hash) ? ORDER.filter(function(id){ return hash.split("-").indexOf(id) !== -1; }) : [];
+  if (hashReview.length >= 2){
+    loadReview(hashReview);
+    reviewSel = {}; hashReview.forEach(function(id){ reviewSel[id] = 1; });
+    picker.hidden = true;
+    page.hidden = false;
+    replay(page, "boot");
+    requestAnimationFrame(function(){ moveInk(false); });
+  } else if (hashCh && BY_ID[hashCh]){
     // direct link like #ch11 skips the picker
     loadChapter(hashCh);
     pref("last", hashCh);

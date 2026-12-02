@@ -14,6 +14,10 @@ Single-file study site (`index.html`). Each chapter is a `CH.push((function(){ .
 3. **Question bank**: add an entry for the chapter id in `AP_BANK` (just above the engine). Aim for about 20 medium/hard multiple-choice questions and 12 true/false statements.
 4. **Real tests are private.** The repo is public, so never put a real test's questions in `index.html` or commit them in plain text. Put them in a JSON file outside the repo and run `TEST_KEY=... node scripts/encrypt-tests.mjs <file>`; this writes the encrypted `api/_lib/private-tests.js`, and they show up under Private tests on `/admin`, where they can be switched on for `/tests`. (Chapter 17's test is the one exception: it's public on the site by earlier choice.)
 
+## Multi-chapter review
+
+The picker's "Review several" mode lets students check several chapters (or select/deselect all) and study them mixed together. `buildReview(ids)` in the engine merges every part of the chosen chapters into one chapter-like object, so a new chapter joins reviews automatically. Theme names are merged across chapters: use the standard ones (State-Building, Environment, Economics, Culture, Social Structure, Technology), or add an alias to `CAT_ALIAS`. Stars made in a review save to each card's own chapter. `#review-13-14-17` opens a review directly.
+
 ## Question bank format
 
 ```
