@@ -199,6 +199,11 @@
   input[type="text"]{ font-family:var(--font-body); font-size:0.9rem; padding:9px 12px; border-radius:9px;
     border:1px solid var(--border); background:var(--surface); color:var(--ink); max-width:100%; transition:border-color .2s, box-shadow .2s; }
   input[type="text"]:focus-visible{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+  .count-custom{ display:flex; align-items:center; gap:10px; }
+  .count-custom input[type="text"]{ width:76px; text-align:center; font-variant-numeric:tabular-nums; }
+  .count-custom input.bad{ border-color:var(--danger); }
+  .count-custom .setting-hint{ margin:0; }
+  .count-custom input.nudge-in{ animation:shake .4s var(--ease-out); }
 
   /* cursor spotlight on cards */
   .spot{ position:relative; }
@@ -711,6 +716,11 @@
                 <button data-val="20" aria-pressed="false">20</button>
                 <button data-val="30" aria-pressed="false">30</button>
                 <button data-val="50" aria-pressed="false">50</button>
+                <button data-val="custom" aria-pressed="false">Custom</button>
+              </div>
+              <div class="count-custom" id="qCountCustomWrap" hidden>
+                <input type="text" id="qCountCustom" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" aria-label="Number of questions" aria-describedby="qCountHint">
+                <span class="setting-hint" id="qCountHint">questions (1 to 300)</span>
               </div>
             </div>
             <div class="setting">
@@ -8007,7 +8017,27 @@ tf: [
     $("modeHint").textContent = l.length > 1 ? "Your quiz will include all " + l.length + " types." : "Mixed stands alone. Or pick any combination of the others.";
     updateDiffHint();
   });
-  segInit($("qCountSeg"), function(v){ qCount = parseInt(v,10); });
+  // "Custom" opens a box for any number of questions from 1 to 300 (remembered on this device)
+  var COUNT_MAX = 300, countInput = $("qCountCustom");
+  function readCustomCount(){
+    var raw = countInput.value.replace(/\D/g, ""), n = parseInt(raw, 10);
+    var ok = n >= 1 && n <= COUNT_MAX;
+    countInput.classList.toggle("bad", raw !== "" && !ok);
+    $("qCountHint").textContent = raw !== "" && !ok ? "Pick a number from 1 to " + COUNT_MAX : "questions (1 to " + COUNT_MAX + ")";
+    return ok ? n : null;
+  }
+  countInput.value = pref("qCustom") || 25;
+  segInit($("qCountSeg"), function(v){
+    var custom = v === "custom";
+    $("qCountCustomWrap").hidden = !custom;
+    if (custom){ qCount = readCustomCount() || qCount; countInput.focus(); countInput.select(); }
+    else qCount = parseInt(v,10);
+  });
+  countInput.addEventListener("input", function(){
+    var n = readCustomCount();
+    if (n){ qCount = n; pref("qCustom", n); }
+  });
+  countInput.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); $("quizStart").click(); } });
   segInit($("qDiffSeg"), function(v){ qDiff = v; updateDiffHint(); });
 
   /* ---- difficulty: level 1 = recall, 2 = medium, 3 = hard (AP style) ---- */
@@ -8146,6 +8176,7 @@ tf: [
     return forms.map(normalize);
   }
   $("quizStart").addEventListener("click", function(){
+    if (!$("qCountCustomWrap").hidden && !readCustomCount()){ countInput.focus(); replay(countInput, "nudge-in"); return; }
     var modes = modeList();
     // "Missed on my test": every question missed on the real test, all at once, no difficulty filter
     if (qCat === "missed") qItems = shuffle((hasMode("mc") || hasMode("mixed") ? mcPool() : []).concat(hasMode("tf") || hasMode("mixed") ? tfPool() : []));
