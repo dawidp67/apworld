@@ -259,5 +259,17 @@
   boot();
 })();
 </script>
+<!-- Vercel Web Analytics: counts page views. The script is only requested when
+     the page is served over http(s), so opening this file directly stays quiet. -->
+<script>
+  window.va = window.va || function(){ (window.vaq = window.vaq || []).push(arguments); };
+  (function(){
+    if (location.protocol !== "http:" && location.protocol !== "https:") return;
+    var s = document.createElement("script");
+    s.defer = true;
+    s.src = "/_vercel/insights/script.js";
+    document.head.appendChild(s);
+  })();
+</script>
 </body>
 </html>

@@ -62,3 +62,7 @@ Explanations are one or two short sentences saying why the answer is right, or w
 - Private tests: `api/admin.js` actions `tests` and `test` decrypt `api/_lib/private-tests.js` with the `TEST_KEY` environment variable, only for a logged-in admin. Decrypting and question ids live in `api/_lib/private-tests-access.js`.
 - `/tests` (served from `tests.html`, API `api/tests.js`) is the second panel: practice tests for everyone else, behind one shared password. The owner sets that password in `/admin` (stored only as a salted scrypt hash, `testsPass`, never sent to the browser; changing it signs everyone out). The owner picks which tests show and hides single questions in `/admin`; that is `testsPanel: {note, tests: {id: {on, hidden: [question ids]}}}` in the settings file. A /tests login can't use the admin API. Removing a question from a test for good means re-encrypting the test without it.
 - Neither `/admin` nor `/tests` is linked from the study site. Keep it that way: they are reached by typing the URL only.
+
+## Analytics
+
+Vercel Web Analytics uses the plain-HTML snippet (not the npm package, which needs a build step): a small loader before `</body>` in `index.html` and `tests.html` that pulls `/_vercel/insights/script.js`. It only fires over http/https, so opening the file directly requests nothing. Nothing to do per chapter. `/admin` is left out on purpose, so the owner's own visits stay out of the numbers.
