@@ -9088,5 +9088,15 @@ tf: [
     document.head.appendChild(s);
   })();
 </script>
+<!-- Microsoft Clarity: heatmaps and session recordings. Same rule as above: only
+     loads over http(s). Not on /admin, so the owner's own visits stay out. -->
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    if (location.protocol !== "http:" && location.protocol !== "https:") return;
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "zpn341iaie");
+</script>
 </body>
 </html>
