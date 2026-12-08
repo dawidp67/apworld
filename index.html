@@ -4632,66 +4632,159 @@ CH.push((function(){
 
   var CATS = ["State-Building","Environment","Economics","Culture","Social Structure"];
 
-  // Definitions follow the AMSCO Chapter 19 reading (no teacher Knowt set yet).
+  // Definitions use the teacher's Knowt wording. AP ratings are from the teacher's Knowt set.
+  // Terms with no Knowt card (Sick Man of Europe, Delhi, trade agreements, harem politics, impressed) keep the AMSCO reading's wording,
+  // except Delhi: the reading calls it Akbar's capital, but his capitals were Agra, Fatehpur Sikri, and Lahore.
   var VOCAB = [
     // ---- State-Building ----
-    ["Gunpowder Empires","Large multiethnic states in Southwest, Central, and South Asia that relied on firearms to conquer and control their territories.","State-Building"],
-    ["Tamerlane","Mongol-Turkic ruler (Timur the Lame) of the late 1300s whose ruthless conquests in Persia and India set the stage for the rise of the Turkic empires.","State-Building"],
-    ["Samarkand","Trading city in modern-day Uzbekistan that served as Tamerlane's base and a center of learning and the arts under his rule.","State-Building"],
-    ["Ottoman Empire","The largest and most enduring Islamic empire of the period, founded by the Osman Dynasty in the 1300s and lasting until its defeat in 1918.","State-Building"],
-    ["Constantinople","Byzantine capital that fell to Ottoman cannon in 1453 and was renamed Istanbul.","State-Building"],
-    ["Mehmed II (\"the Conqueror\")","Ottoman sultan (ruled 1451–1481) who besieged and took Constantinople in 1453 and made it the empire's capital.","State-Building"],
-    ["Topkapi Palace","Royal residence of the Ottoman sultans in Istanbul, begun during the reign of Mehmed II.","State-Building"],
-    ["Suleiman I","Ottoman sultan (ruled 1520–1566) under whom the empire reached its peak; called \"the Lawgiver\" for reforming the legal system.","State-Building"],
-    ["Vienna","Main city of Austria that Suleiman's armies besieged in 1529 but failed to take, causing great fear in Christian Europe.","State-Building"],
-    ["Rhodes","Eastern Mediterranean island, long a stronghold of Christian knights, captured by Suleiman's navy in 1522.","State-Building"],
-    ["viziers","Strong advisors who came to occupy influential positions in Ottoman government and spoke for the sultan as sultans became less capable.","State-Building"],
-    ["Battle of Lepanto","1571 naval battle in which a mostly Spanish and Venetian force defeated the Ottomans after Suleiman's death.","State-Building"],
+    ["Gunpowder Empires","Established term for large states that used firearms and cannon to conquer territory.","State-Building"],
+    ["land-based empire","Type of empire that gained territory mainly by extending control over adjoining lands.","State-Building"],
+    ["gunpowder","Explosive technology that made cannon and firearms central to early modern conquest.","State-Building"],
+    ["cannon","Large guns that helped Ottoman forces breach the defenses of Constantinople.","State-Building"],
+    ["Timur (Tamerlane)","Central Asian conqueror who left a political and cultural legacy claimed by the founder of the Mughal state.","State-Building"],
+    ["Samarkand","Central Asian city that became a center of Timur's court and architectural patronage.","State-Building"],
+    ["Ottoman Empire","Empire that ruled parts of southeastern Europe, western Asia, and northern Africa from its Anatolian base.","State-Building"],
+    ["Osman dynasty","Dynasty that gave the Ottoman Empire its name.","State-Building"],
+    ["Mehmed II (\"the Conqueror\")","Ottoman ruler who took the Byzantine capital in 1453.","State-Building"],
+    ["Constantinople","City that fell to Ottoman cannon in 1453.","State-Building"],
+    ["Istanbul","Name that came into widespread use for the Ottoman capital formerly called Constantinople.","State-Building"],
+    ["Byzantine Empire","Empire that ended when Mehmed II captured its capital.","State-Building"],
+    ["sultan","Title that identified the sovereign of the Ottoman Empire.","State-Building"],
+    ["Topkapi Palace","Istanbul palace that served as the Ottoman rulers' principal court for centuries.","State-Building"],
+    ["Suleiman I","Ottoman ruler associated with territorial expansion, legal reform, and major building projects.","State-Building"],
+    ["Vienna","Central European city that resisted major Ottoman sieges during Suleiman's reign.","State-Building"],
+    ["Rhodes","Eastern Mediterranean island that Suleiman captured from Christian knights in 1522.","State-Building"],
+    ["vizier","Title that identified a high-ranking Ottoman minister who advised or governed on behalf of a sultan.","State-Building"],
+    ["Battle of Lepanto","1571 naval battle that showed a European coalition could defeat an Ottoman fleet.","State-Building"],
     ["Sick Man of Europe","Nickname for the Ottoman Empire as it declined under weak sultans and strong European neighbors.","State-Building"],
-    ["Safavids","Shia Islamic empire in Persia (Iran) that rose in the 1500s through military might and strong leadership, despite having no real navy and no natural defenses.","State-Building"],
-    ["Ismail","Young Safavid military leader who conquered Iran, was proclaimed shah in 1501, and used Shia Islam as a unifying force.","State-Building"],
-    ["shah","Persian title equivalent to king or emperor.","State-Building"],
-    ["Shah Abbas I (\"Abbas the Great\")","Safavid ruler (1587–1629) who led the empire at its height, imported European weapons and advisors, and beautified Isfahan.","State-Building"],
-    ["Isfahan","Safavid capital beautified by Shah Abbas with broad avenues, parks, mosques, schools, and famous gardens.","State-Building"],
-    ["Qizilbash","Turkic (Turcoman) militants who helped establish the Safavid Empire and served as its warriors.","State-Building"],
-    ["Babur","Descendant of Tamerlane who founded the Mughal Dynasty in northern India in the 1520s.","State-Building"],
-    ["Akbar","Most capable Mughal ruler (1556–1605), known for efficient government, religious tolerance, and support of the arts.","State-Building"],
-    ["Delhi","Capital of Akbar's Mughal Empire in northern India.","State-Building"],
-    ["Shah Jahan","Mughal ruler (1627–1658) who built the Taj Mahal as a tomb for his wife.","State-Building"],
-    ["Aurangzeb","Mughal ruler (1658–1707) who expanded south, drained the treasury, tried to rid the empire of Hindu influences, and enforced strict Islamic rules.","State-Building"],
+    ["Safavid Empire","Empire that governed much of Iran and promoted Shi'a Islam as a state identity.","State-Building"],
+    ["shah","Persian title for a monarch, borne by rulers of the Safavid Empire.","State-Building"],
+    ["Ismail I","Safavid founder who declared himself shah in 1501 and promoted Shi'a Islam.","State-Building"],
+    ["Qizilbash","Militant tribal coalition that helped establish the early Safavid state.","State-Building"],
+    ["Ottoman-Safavid rivalry","Long-running conflict between Ottoman and Safavid governments over territory, trade, and political-religious authority.","State-Building"],
+    ["Shah Abbas I (\"Abbas the Great\")","Safavid ruler who reorganized the military and developed Isfahan as an imperial capital.","State-Building"],
+    ["Isfahan","Iranian city that became the Safavid imperial capital, famous for its planned spaces and monumental buildings.","State-Building"],
+    ["Portugal","European seafaring kingdom that lost control of Hormuz in 1622.","State-Building"],
+    ["Siege of Isfahan","1722 siege that ended with Afghan forces capturing the Safavid capital.","State-Building"],
+    ["Mughal Empire","Empire that arose in South Asia under a dynasty descended from Timur.","State-Building"],
+    ["Babur","Descendant of Timur who founded Mughal rule in northern India.","State-Building"],
+    ["First Battle of Panipat","1526 battle that helped Babur establish Mughal power with artillery and firearms.","State-Building"],
+    ["Delhi Sultanate","Muslim-ruled state in northern India that Babur defeated in 1526.","State-Building"],
+    ["Akbar","Mughal emperor who expanded the state while cooperating with Hindu elites.","State-Building"],
+    ["Rajputs","Hindu warrior elites who formed important alliances with several Mughal rulers, especially Akbar.","State-Building"],
+    ["Delhi","Northern Indian city, seat of the Delhi Sultanate, that Shah Jahan later made the Mughal capital.","State-Building"],
+    ["Shah Jahan","Mughal emperor who commissioned the Taj Mahal as a tomb for his wife.","State-Building"],
+    ["Aurangzeb","Mughal emperor who restored the jizya and undertook expensive southern campaigns.","State-Building"],
+    ["succession struggle","Political process that often set rival heirs against one another in early modern dynasties.","State-Building"],
     // ---- Environment ----
-    ["Bosporus Strait","The only waterway linking the Aegean Sea with the Black Sea; controlling it made Istanbul a nexus for trade.","Environment"],
-    ["Strait of Hormuz","Vital waterway between the Persian Gulf and the Gulf of Oman, held by the Portuguese until Shah Abbas took it with English help in 1622.","Environment"],
+    ["steppes","Eurasian grasslands that helped sustain the mounted warriors of earlier Turkic and Mongol powers.","Environment"],
+    ["Bosporus Strait","Narrow waterway that links the Black Sea with the Sea of Marmara beside Istanbul.","Environment"],
+    ["Strait of Hormuz","Waterway between the Persian Gulf and Gulf of Oman that mattered to Safavid and European maritime trade.","Environment"],
+    ["Deccan","Plateau region that was a major focus of Aurangzeb's long military campaigns.","Environment"],
+    ["Indian Ocean","Ocean that linked Mughal Indian textiles and other goods with overseas markets.","Environment"],
     // ---- Economics ----
-    ["middlemen","Traders who handle goods moving in both directions and profit from the exchange, as Ottoman traders did between Europe and Asia.","Economics"],
+    ["tax farming","System that allowed officials or private individuals to collect taxes after paying the state for that right.","Economics"],
+    ["tribute","Payment that conquered communities could send to acknowledge Ottoman authority.","Economics"],
+    ["middlemen","Traders who handle exchanges between producers and buyers from different regions.","Economics"],
+    ["jizya","Tax on many non-Muslim subjects that helped distinguish their legal status in Islamic empires.","Economics"],
+    ["Grand Bazaar","Ottoman marketplace in Istanbul that was a major center of commercial exchange.","Economics"],
+    ["Barbary corsairs","Mediterranean raiders who captured some people later sold into slavery in Ottoman lands.","Economics"],
     ["trade agreements","Deals such as the Ottomans' with France that opened commerce but diminished Ottoman profits in the long term.","Economics"],
-    ["Barbary pirates","Mediterranean pirates who captured Europeans and sold them as slaves to the sultan and other high officials.","Economics"],
-    ["Grand Bazaar","Istanbul marketplace full of foreign imports such as Russian amber, Chinese silk and spices, African ivory, and Persian carpets.","Economics"],
+    ["cotton textiles","Manufactured cloth that was one of the Mughal economy's important export goods.","Economics"],
+    ["joint-stock company","Kind of company that gained trade privileges and influence in South Asia as Mughal authority weakened.","Economics"],
     // ---- Culture ----
-    ["ghazi ideal","Model for warrior life from the Eurasian steppes that blended nomadic values with willingness to serve as a holy fighter for Islam.","Culture"],
-    ["Suleimani Mosque","Magnificent mosque Suleiman ordered built in Istanbul, visible from the Golden Horn.","Culture"],
-    ["coffeehouses","Ottoman meeting places for business deals, poetry recitations, and scholarly debates; they thrived even though banned by Islamic law.","Culture"],
-    ["ulama","Scholars and experts in Islamic law who competed with the warrior aristocracy for positions in the Ottoman bureaucracy.","Culture"],
-    ["Shariah Law","System of Islamic jurisprudence covering all aspects of life, such as criminal justice, marriage, and inheritance; it replaced Justinian's law in Ottoman lands.","Culture"],
-    ["harem","Residence where a ruler's wives and concubines lived; rivalry there to promote heirs gave rise to \"harem politics.\"","Culture"],
-    ["miniature paintings","Small detailed Ottoman paintings and illuminated manuscripts that became famous after Mehmed II set up a workshop to produce them.","Culture"],
-    ["Sikhism","Relatively new religion that developed from Hinduism and may have been influenced by Sufism; Akbar gave it land grants.","Culture"],
-    ["sati","Ritual in which a widow killed herself on her husband's funeral pyre; Akbar tried, in vain, to ban it.","Culture"],
-    ["Din-i-Ilahi","\"Divine faith\" that Akbar created to reconcile Hinduism and Islam; it never caught on.","Culture"],
-    ["Taj Mahal","Mughal mausoleum in Agra built by Shah Jahan as a tomb for his wife, blending Islamic and Indian arts.","Culture"],
-    ["Sunni–Shia split","Religious division that fueled conflict between the Sunni Ottomans and the Shia Safavids, still felt in Iraq and Iran today.","Culture"],
+    ["ghazi","Historical name for a Muslim frontier warrior whose fanaticism combined religious duty and fighting.","Culture"],
+    ["Süleymaniye Mosque","Monumental Istanbul mosque commissioned by Suleiman I.","Culture"],
+    ["Hagia Sophia","Former Byzantine church that became an Ottoman mosque after the capture of Constantinople.","Culture"],
+    ["coffeehouses","Public meeting places that hosted Ottoman business deals, poetry, and discussion.","Culture"],
+    ["ulama","Scholars trained in Islamic religious learning and law.","Culture"],
+    ["Sharia","Islamic legal and ethical traditions drawn from religious sources and legal interpretation.","Culture"],
+    ["miniature painting","Illustrated manuscript art form that spread under Ottoman court patronage.","Culture"],
+    ["Shi'a Islam","Branch of Islam that became closely associated with the Safavid state.","Culture"],
+    ["Sunni Islam","Branch of Islam associated with the Ottoman rulers.","Culture"],
+    ["Sikhism","Distinct religion that emerged in Punjab amid contact among Hindu and Muslim communities.","Culture"],
+    ["Din-i Ilahi","Small, court-centered religious fellowship that Akbar established without winning a broad following.","Culture"],
+    ["sati","Longstanding practice of widow burning on her husband's funeral pyre, which Akbar sought to restrict.","Culture"],
+    ["Taj Mahal","Mughal mausoleum that provides an example of architecture used to express imperial wealth and prestige.","Culture"],
     // ---- Social Structure ----
-    ["devshirme","Ottoman system that forcibly recruited Christian boys from conquered lands, converted them to Islam, and trained them for the military or government.","Social Structure"],
-    ["Janissaries","Elite Ottoman infantry made up of boys taken through the devshirme; called \"slaves of the state\" but offered a path of upward mobility.","Social Structure"],
+    ["devshirme","Ottoman system that enslaved boys from certain Christian subject communities into imperial service.","Social Structure"],
+    ["Janissaries","The Ottoman sultan's elite infantry, enslaved through state service systems.","Social Structure"],
+    ["millet","Organized religious community with limited self-government under Ottoman authority.","Social Structure"],
+    ["harem","Court household space associated with the sultan's family and consorts.","Social Structure"],
+    ["harem politics","Competition among a sultan's wives, concubines, and eunuchs to promote heirs; it weakened later Ottoman and Mughal rulers.","Social Structure"],
     ["impressed","Forced into service, as many people were in the Ottoman navy as galley slaves.","Social Structure"],
-    ["zamindars","Mughal officials in charge of taxes, construction, or water supply; later paid in land grants and allowed to keep part of the peasants' taxes.","Social Structure"],
-    ["castes","Social groupings in India, usually tied to specific occupations; merchant castes handled trade, banking, and handicrafts.","Social Structure"],
-    ["harem politics","Competition among a sultan's wives, concubines, and eunuchs to promote heirs; it weakened later Ottoman and Mughal rulers.","Social Structure"]
+    ["zamindars","Local landholders and revenue intermediaries who collected taxes in Mughal India.","Social Structure"],
+    ["caste","Inherited social grouping in South Asia that often shaped marriage, occupation, and status.","Social Structure"]
   ].map(function(v){ return {term:v[0], def:v[1], cat:v[2]}; });
+
+  // AP value ratings from the teacher's Knowt set
+  var AP = {"Gunpowder Empires":9, "land-based empire":10, "gunpowder":10, "cannon":8, "Timur (Tamerlane)":7, "Samarkand":4, "steppes":6, "ghazi":5, "Ottoman Empire":10, "Osman dynasty":4, "Mehmed II (\"the Conqueror\")":8, "Constantinople":9, "Istanbul":8, "Bosporus Strait":6, "Byzantine Empire":8, "sultan":7, "Topkapi Palace":4, "devshirme":10, "Janissaries":9, "Suleiman I":8, "Vienna":6, "Rhodes":3, "Süleymaniye Mosque":5, "Hagia Sophia":6, "tax farming":9, "tribute":7, "middlemen":5, "jizya":8, "millet":7, "coffeehouses":5, "vizier":6, "ulama":6, "Sharia":7, "Grand Bazaar":3, "miniature painting":4, "harem":4, "Barbary corsairs":3, "Battle of Lepanto":5, "Safavid Empire":10, "shah":6, "Ismail I":7, "Qizilbash":6, "Shi'a Islam":10, "Sunni Islam":9, "Ottoman-Safavid rivalry":8, "Shah Abbas I (\"Abbas the Great\")":8, "Isfahan":7, "Strait of Hormuz":6, "Portugal":6, "Siege of Isfahan":4, "Mughal Empire":10, "Babur":8, "First Battle of Panipat":7, "Delhi Sultanate":7, "Akbar":10, "Rajputs":7, "zamindars":9, "Sikhism":10, "Din-i Ilahi":4, "caste":8, "sati":5, "Shah Jahan":8, "Taj Mahal":9, "Aurangzeb":8, "Deccan":7, "Indian Ocean":9, "cotton textiles":8, "succession struggle":7, "joint-stock company":8};
+
+  // Teacher's Q&A Knowt cards
+  var TEACHER_QA = [
+    {q:"What made the Ottoman, Safavid, and Mughal states examples of land-based gunpowder empires?", a:"Each used firearms and artillery in expansion, then had to govern large populations with varied beliefs and local interests."},
+    {q:"Which fourth empire does the chapter group with those three, and what distinguishes its religious setting?", a:"Russia also expanded with gunpowder weapons, but it was ruled by Orthodox Christian monarchs rather than Muslim dynasties."},
+    {q:"Why is gunpowder alone an incomplete explanation for imperial success?", a:"Weapons helped win battles; alliances, revenue, trained personnel, and workable administration helped rulers retain territory."},
+    {q:"How did the weakening of earlier states create openings for new dynasties?", a:"Rulers could recruit soldiers and claim territory where older powers had lost control, including lands once tied to Mongol successor states."},
+    {q:"What did Timur's career foreshadow about later empires?", a:"His conquests joined military force with patronage of art and learning, but his realm lacked a durable structure that held all its lands together."},
+    {q:"How did the Ottoman takeover of Constantinople demonstrate the importance of artillery?", a:"Mehmed II's cannon battered defenses that had long protected the Byzantine capital."},
+    {q:"Why did Constantinople, later widely known as Istanbul, remain valuable after its conquest?", a:"Its location at the Bosporus connected Black Sea shipping with Mediterranean routes and long-distance commerce."},
+    {q:"What could Topkapi Palace communicate about Ottoman rule?", a:"Its scale and role as a royal residence made the sultan's power and court visible in the capital."},
+    {q:"How did the devshirme supply both soldiers and officials?", a:"Ottoman authorities took boys from some Christian communities, converted and trained them, then assigned them to military or administrative service."},
+    {q:"Why is the devshirme difficult to describe as simply an opportunity?", a:"Some recruits attained high office, but recruitment removed boys from their families through state coercion."},
+    {q:"How did Janissaries help the sultan centralize power?", a:"These trained infantrymen served the central government and reduced its reliance on independent regional nobles."},
+    {q:"Why did Janissary influence sometimes become a problem for sultans?", a:"An armed corps with its own interests could pressure rulers and resist changes that threatened its privileges."},
+    {q:"What showed the Ottoman Empire's reach during Suleiman's reign?", a:"Its forces dominated much of the eastern Mediterranean and Hungary and advanced as far as Vienna without capturing it."},
+    {q:"Why was Suleiman called the Lawgiver?", a:"He organized and revised imperial law while ruling a diverse empire."},
+    {q:"What wider political purpose could a monumental Ottoman mosque serve?", a:"It could display a ruler's resources and patronage while giving the capital a prominent place of worship."},
+    {q:"How did Ottoman officials turn conquest and trade into state revenue?", a:"They collected taxes and tribute, profited from commerce across their territory, and supported a large military."},
+    {q:"What did merchants gain from Ottoman control of important routes?", a:"They could exchange goods across an empire linking European, Asian, and African markets, often using Ottoman intermediaries."},
+    {q:"How did coffeehouses contribute to Ottoman urban life?", a:"They offered spaces for business, conversation, poetry, and the exchange of news and ideas."},
+    {q:"How could tax farming help and hurt an empire?", a:"It produced revenue for the treasury, but collectors who paid for the right to collect taxes had incentives to demand extra payments."},
+    {q:"How did Ottoman policy toward Christians and Jews combine accommodation and unequal treatment?", a:"Many could practice their faith and participate in trade, while facing additional taxes and restrictions not imposed on Muslims."},
+    {q:"How did recognized religious communities help Ottoman authorities govern?", a:"Community leaders handled some religious and family affairs while the imperial government retained overall authority and collected taxes."},
+    {q:"Why did Ottoman acceptance of some Jews expelled from Iberia matter?", a:"It brought migrants with commercial, professional, and cultural skills into Ottoman towns."},
+    {q:"What roles could women at the Ottoman court play in politics?", a:"Mothers and consorts could influence succession and appointments, although their power depended on court relationships."},
+    {q:"Why should the Battle of Lepanto not be treated as the immediate end of Ottoman sea power?", a:"The 1571 defeat showed that rivals could check its fleet, yet the Ottoman state continued to wield naval influence."},
+    {q:"Which features of Byzantine Constantinople continued in Ottoman Istanbul?", a:"The city remained a center of trade and learning even as its rulers and leading religious institutions changed."},
+    {q:"What geographic problem faced the Safavids between the Ottomans and Mughals?", a:"They held a contested position in Iran and faced rivals on more than one frontier."},
+    {q:"How did Shah Ismail use religion in building the Safavid state?", a:"He promoted Shi'a Islam as a shared identity and a basis for dynastic authority in Iran."},
+    {q:"Why did Ottoman-Safavid wars have both religious and economic causes?", a:"Sunni-Shi'a rivalry sharpened their conflict, while both governments also sought strategic lands and trade routes."},
+    {q:"What lasting religious distinction did rivalry between the Ottomans and Safavids reinforce?", a:"The Ottoman state identified mainly with Sunni Islam and the Safavid state with Shi'a Islam."},
+    {q:"How did Shah Abbas I strengthen Safavid military power?", a:"He expanded forces loyal to the ruler and sought firearms, equipment, and technical advice from abroad."},
+    {q:"Why did Safavid shahs seek troops beyond their early Qizilbash supporters?", a:"Household forces loyal to the shah could counterbalance tribal warriors whose influence might limit central control."},
+    {q:"Why is Safavid Isfahan useful evidence for imperial ambitions?", a:"Its planned public spaces and monumental buildings displayed the court's wealth and authority."},
+    {q:"Why did the Strait of Hormuz matter to the Safavids and European merchants?", a:"It controlled access between the Persian Gulf and the Gulf of Oman, making it valuable to states competing over maritime trade."},
+    {q:"How did Shah Abbas's alliance with English ships change control of Hormuz?", a:"Their combined effort drove the Portuguese from the island in 1622 and improved Safavid access to the Gulf."},
+    {q:"What combination of problems weakened Safavid government after Abbas?", a:"Revenue difficulties, disputed leadership, military pressure, and rebellion eroded the state's ability to defend and govern its lands."},
+    {q:"Why was the seizure of Isfahan in 1722 significant?", a:"Afghan forces captured the Safavid capital, making the dynasty's loss of effective control unmistakable."},
+    {q:"What limitation should historians remember when using Safavid court histories to study women?", a:"Accounts focused on rulers and officials can overlook women's lives, even though women held legal rights in matters such as inheritance."},
+    {q:"How did Babur establish a Mughal foothold in northern India?", a:"He defeated the Delhi Sultanate at Panipat in 1526 using a force that included gunpowder weapons."},
+    {q:"Why did Akbar recruit allies from different communities?", a:"Alliances and appointments helped him govern a population far larger and more diverse than the Mughal ruling circle."},
+    {q:"How did Akbar's religious policies help him govern?", a:"He included Hindu elites, sponsored discussion among faiths, and ended a tax on non-Muslims during his reign."},
+    {q:"Why was Akbar's Din-i Ilahi limited as a governing tool?", a:"It attracted only a small circle and did not replace the established religions of his subjects."},
+    {q:"What role did zamindars play in Mughal government?", a:"These local intermediaries helped collect land revenue, connecting the imperial treasury with farming communities."},
+    {q:"How could zamindars also weaken central authority?", a:"If local collectors retained resources and built their own followings, imperial officials had less control over taxation and enforcement."},
+    {q:"How does Sikhism fit the history of belief systems in Mughal India?", a:"It arose in Punjab amid interaction among Hindu and Muslim communities and developed its own distinct teachings."},
+    {q:"What did Akbar's conversations with Christian visitors show?", a:"His court engaged with several religious traditions, including Christianity, without making conversion a condition of participation."},
+    {q:"How did Indian Ocean commerce contribute to Mughal prosperity?", a:"Exports such as cotton textiles and other goods connected Indian producers and merchants to overseas markets."},
+    {q:"Why is the Taj Mahal both a personal monument and evidence of imperial power?", a:"Shah Jahan commissioned it as a tomb for his wife; its construction also required extensive court resources and skilled labor."},
+    {q:"How did Mughal art and buildings reflect cultural exchange?", a:"Patrons and artisans combined Persian, Central Asian, and South Asian techniques and designs."},
+    {q:"How did Aurangzeb's expansion into the Deccan strain the empire?", a:"Long campaigns consumed money and troops while making distant territories harder to control."},
+    {q:"How did Aurangzeb's religious policies differ from Akbar's?", a:"Aurangzeb restored the tax on non-Muslims and more explicitly favored Islamic law, while Akbar had courted broader religious cooperation."},
+    {q:"Why is it too simple to attribute Mughal decline only to religious conflict?", a:"Costly warfare, local revolts, growing provincial autonomy, and foreign commercial pressure also mattered."},
+    {q:"How did succession disputes threaten all three dynasties?", a:"Contests among claimants could draw military and court factions into struggles that weakened central rule."},
+    {q:"Why did the rise of European maritime companies matter to these empires?", a:"Competition over shipping and trade challenged rulers' control of revenue and offered outsiders a growing role in regional politics."},
+    {q:"What do Ottoman devshirme and Mughal zamindars illustrate about imperial administration?", a:"Both supplied personnel or revenue to central rulers, but one recruited state servants while the other relied on local tax intermediaries."},
+    {q:"What can a map of three empires reveal that a portrait of one ruler cannot?", a:"It can show borders, neighboring rivals, and access to trade routes; a portrait may better reveal claims about an individual ruler's authority."},
+    {q:"How could two empires use religious policy differently to strengthen rule?", a:"Safavid rulers advanced Shi'a identity, while Akbar used religious accommodation to win support across Mughal India."},
+    {q:"What can a photograph of a mosque or mausoleum show about empire, and what can it not establish on its own?", a:"It shows state patronage and design; by itself it cannot prove that all subjects supported the ruler or benefited from the project."}
+  ];
 
   var SHEET = [
     {name:"Big picture", dates:"1450–1750", items:[
-      "Three Islamic <b>Gunpowder Empires</b>: <b>Ottoman</b>, <b>Safavid</b>, <b>Mughal</b> (Russia was the fourth gunpowder empire)",
+      "Three Islamic <b>Gunpowder Empires</b>: <b>Ottoman</b>, <b>Safavid</b>, <b>Mughal</b> (Russia was the fourth gunpowder empire, but ruled by Orthodox Christian monarchs)",
+      "<b>Land-based empires</b>: grew by taking adjoining land, then had to govern huge populations with varied beliefs",
       "All rose on cannons and firearms, ruled many ethnic groups, and left great art and buildings",
       "All declined as Western Europe got stronger, especially at sea",
       "Russia modernized its army and survived; the Islamic empires did not"
@@ -4699,10 +4792,11 @@ CH.push((function(){
     {name:"What the three shared", dates:"", items:[
       "Muslim rulers from <b>nomadic Turkic</b> backgrounds who spoke Turkic languages",
       "Filled power vacuums left by the breakup of the Mongol khanates",
-      "Armies built on artillery, cannons, and gunpowder",
+      "Armies built on artillery, <b>cannon</b>, and <b>gunpowder</b>",
+      "Gunpowder alone doesn't explain success: rulers also needed alliances, revenue, trained personnel, and workable administration",
       "Rivals were weak and corrupt, and Europe fought itself instead of uniting against them"
     ]},
-    {name:"Tamerlane", dates:"late 1300s", items:[
+    {name:"Timur (Tamerlane)", dates:"late 1300s", items:[
       "Mongol-Turkic conqueror from <b>Samarkand</b>: Persia and India",
       "Massacred about 100,000 Hindus outside Delhi",
       "Supported learning, literature, and architecture in Samarkand",
@@ -4710,8 +4804,8 @@ CH.push((function(){
       "His descendant <b>Babur</b> founded the Mughals"
     ]},
     {name:"Ottoman rise", dates:"1300s–1566", items:[
-      "Osman Dynasty ruled over 600 years, until 1918",
-      "<b>Mehmed II</b> took <b>Constantinople</b> in 1453 with cannon; renamed it Istanbul",
+      "The <b>Osman dynasty</b> gave the empire its name and ruled over 600 years, until 1918",
+      "<b>Mehmed II</b> took <b>Constantinople</b> in 1453 with <b>cannon</b>, ending the <b>Byzantine Empire</b>; the city became <b>Istanbul</b>",
       "Istanbul controlled the <b>Bosporus Strait</b>; <b>Topkapi Palace</b> begun",
       "Took the Balkans, made Venice pay a yearly tax; later Syria, Egypt, Algeria",
       "<b>Suleiman I</b>: took Hungary 1526, besieged <b>Vienna</b> 1529, took <b>Rhodes</b> 1522; \"the Lawgiver\""
@@ -4721,10 +4815,11 @@ CH.push((function(){
       "Converted to Islam, trained in politics, arts, military",
       "Best became <b>Janissaries</b>; others became administrators, scribes, tax collectors",
       "\"Slaves of the state,\" yet a path of upward mobility; some parents wanted it",
-      "Later the Janissaries tried coups against the sultans"
+      "Janissaries helped the <b>sultan</b> centralize power, but later pressured sultans and resisted reforms that threatened their privileges"
     ]},
     {name:"Ottoman economy", dates:"", items:[
-      "Tribute from conquered areas; navy let traders act as <b>middlemen</b>",
+      "<b>Tribute</b> from conquered areas; navy let traders act as <b>middlemen</b>",
+      "<b>Tax farming</b>: collectors paid the state for the right to collect taxes, so they had reason to demand extra",
       "Controlled North African gold and slave trade",
       "Sold own tiles, pottery, rugs; Christian and Jewish merchants taxed but free to trade",
       "<b>Trade agreements</b> with France hurt profits long term",
@@ -4735,43 +4830,44 @@ CH.push((function(){
       "Warrior aristocracy competed with the <b>ulama</b> for posts",
       "<b>Viziers</b> gained power as sultans weakened; <b>harem politics</b>",
       "Small middle class of merchants and artisans, then poor peasants, then slaves",
-      "Slaves from war, <b>Barbary pirates</b>, and <b>impressed</b> galley rowers",
-      "Welcomed Jews expelled from Spain in 1492; non-Muslims paid a tax; elite always Muslim"
+      "Slaves from war, <b>Barbary corsairs</b>, and <b>impressed</b> galley rowers",
+      "Welcomed Jews expelled from Spain in 1492; non-Muslims paid the <b>jizya</b>; elite always Muslim",
+      "<b>Millets</b>: recognized religious communities ran some religious and family affairs; the state kept overall authority"
     ]},
     {name:"Ottoman decline", dates:"1571 on", items:[
-      "<b>Battle of Lepanto</b> 1571: Spanish and Venetian fleet beats the Ottomans",
+      "<b>Battle of Lepanto</b> 1571: Spanish and Venetian fleet beats the Ottomans, but Ottoman sea power doesn't end",
       "Weak sultans, strong European neighbors: \"<b>Sick Man of Europe</b>\"",
-      "Women and eunuchs powerful behind the scenes",
+      "Mothers and consorts in the <b>harem</b> could sway succession and appointments",
       "Grew less tolerant and more insular; slavery lasted into the 1900s"
     ]},
     {name:"Ottoman continuity and change", dates:"", items:[
-      "Change: Orthodox Christianity to Islam, emperor to sultan, Justinian's law to <b>Shariah</b>",
+      "Change: Orthodox Christianity to Islam, emperor to sultan, Justinian's law to <b>Sharia</b>",
       "Continuity: Istanbul still the west end of the Silk Roads; <b>Grand Bazaar</b>",
       "<b>Coffeehouses</b> thrived even though banned; scholars read Aristotle and Ibn Khaldun",
       "Hagia Sophia turned into a mosque; <b>miniature paintings</b>; guilds for gold, silver, silk"
     ]},
     {name:"Safavids", dates:"1501–1760", items:[
       "Squeezed in the middle, no real navy, no natural defenses",
-      "<b>Ismail</b> proclaimed <b>shah</b> in 1501 at about 14 or 15; Shia Islam unified the state",
+      "<b>Ismail I</b> declared himself <b>shah</b> in 1501 at about 14 or 15; <b>Shi'a Islam</b> unified the state",
       "Constant war with the Sunni Ottomans; stopped at <b>Tabriz</b> in 1541",
       "Fights were also over overland trade routes, and kept both from threatening Europe",
       "<b>Qizilbash</b> warriors; no religious tolerance, Sunnis forced to convert"
     ]},
     {name:"Shah Abbas I", dates:"1587–1629", items:[
-      "Safavid height; drafted Christian boys like the Janissaries",
+      "Safavid height; built household forces loyal to the shah (drafting Christian boys like the Janissaries) to balance the Qizilbash",
       "Imported European weapons and European military advisors",
-      "Shahs ran religion too: a Shia theocracy, a model for today's Iran",
-      "Beautified <b>Isfahan</b>; took the <b>Strait of Hormuz</b> in 1622 with English ships"
+      "Shahs ran religion too: a Shi'a theocracy, a model for today's Iran",
+      "Beautified <b>Isfahan</b>; with English ships drove <b>Portugal</b> out of Hormuz in 1622 (<b>Strait of Hormuz</b>)"
     ]},
     {name:"Safavid decline", dates:"1722–1760", items:[
       "Weak shahs, lavish spending, military costs, falling revenue",
-      "1722: Sunni Pashtun (Afghan) rebels sack Isfahan",
+      "1722 <b>Siege of Isfahan</b>: Sunni Pashtun (Afghan) forces capture the capital",
       "Ottomans and Russians grab land; replaced by the Zand Dynasty in 1760",
       "Women veiled but could inherit and sometimes divorce under Islamic law; little political power"
     ]},
     {name:"Mughal India", dates:"1520s–1800s", items:[
-      "<b>Babur</b>, descendant of Tamerlane, founds the dynasty in the 1520s",
-      "<b>Akbar</b> (1556–1605): conquers south and west, rules from <b>Delhi</b>",
+      "<b>Babur</b>, descendant of Timur, beats the <b>Delhi Sultanate</b> at the <b>First Battle of Panipat</b> (1526) with guns",
+      "<b>Akbar</b> (1556–1605): conquers south and west, rules from Agra and Fatehpur Sikri, allies with Hindu <b>Rajputs</b>",
       "Fair laws, appeals to the emperor, strong civil service",
       "<b>Zamindars</b> collect taxes; later paid in land, kept more taxes, built private armies",
       "Peasants paid one third of their produce"
@@ -4779,23 +4875,23 @@ CH.push((function(){
     {name:"Akbar's tolerance", dates:"", items:[
       "Grants to Hindus, Muslims, a Catholic church in Goa, and <b>Sikhs</b>",
       "Hindus in government; married Hindu wives",
-      "Ended the tax on non-Muslims for Hindus; invited Catholic priests to explain Christianity",
+      "Ended the <b>jizya</b> (tax on non-Muslims); invited Catholic priests to explain Christianity",
       "Tried to ban child marriage and <b>sati</b>, in vain",
-      "<b>Din-i-Ilahi</b> failed to unite Hindus and Muslims"
+      "<b>Din-i Ilahi</b> failed to unite Hindus and Muslims"
     ]},
     {name:"Later Mughals", dates:"1627–1707", items:[
-      "Arab traders carried most overseas trade: textiles, spices, gems for gold and silver",
+      "<b>Indian Ocean</b> exports: <b>cotton textiles</b>, spices, gems for gold and silver (Arab traders carried most of it)",
       "<b>Shah Jahan</b> built the <b>Taj Mahal</b>",
-      "<b>Aurangzeb</b> killed his brothers for the throne, expanded south, drained the treasury",
-      "Banned music, pushed strict Islam, sparked Hindu and peasant revolts",
+      "<b>Aurangzeb</b> killed his brothers for the throne; long <b>Deccan</b> wars drained the treasury",
+      "Restored the <b>jizya</b>, banned music, pushed strict Islam; Hindu and peasant revolts",
       "After him, British and French gained power; British took over in the 1800s"
     ]},
     {name:"Why they declined", dates:"", items:[
-      "Pressure from European trading companies, especially the British",
-      "Heirs fighting through harem politics",
+      "Pressure from European <b>joint-stock companies</b>, especially the British",
+      "<b>Succession struggles</b>: heirs fighting through harem politics",
       "Weak or corrupt leaders; fell behind in military and naval technology",
       "Expensive armies meant crushing taxes on peasants",
-      "Religious divisions: Hindu vs Muslim, Sunni vs Shia"
+      "Religious divisions: Hindu vs Muslim, Sunni vs Shi'a"
     ]},
     {name:"Historians' debate", dates:"", items:[
       "<b>Hodgson</b> coined \"Gunpowder Empires\" in the 1970s",
@@ -4808,17 +4904,17 @@ CH.push((function(){
 
   var TABLES = [
     {title:"Ottoman, Safavid, and Mughal Empires, 1450–1750", head:["","Ottoman","Safavid","Mughal"], rows:[
-      ["Religion","Mostly Sunni; some tolerance under Suleiman, less under later rulers","Mostly Shia; no tolerance, Ismail made Sunnis convert","Tolerance under Akbar, but his blend of Islam and Hinduism wasn't popular; less tolerance later"],
-      ["Taxes","Taxes on non-Muslims and on peasants","Taxes used to push people toward Shia Islam","Tax on non-Muslims ended by Akbar, brought back later; taxes on peasants"],
+      ["Religion","Mostly Sunni; millets let religious communities run some affairs; less tolerance under later rulers","Mostly Shi'a; no tolerance, Ismail made Sunnis convert","Tolerance under Akbar, but his blend of Islam and Hinduism wasn't popular; less tolerance later"],
+      ["Taxes","Jizya on non-Muslims; taxes on peasants; tax farming","Taxes used to push people toward Shi'a Islam","Jizya ended by Akbar, restored by Aurangzeb; zamindars collected land revenue"],
       ["Military","Janissaries granted villages for upkeep; military independent of central government; strong navy","Qizilbash warriors helped found the empire; military independent of central government; no real navy","Warriors granted villages; zamindars made the military independent of central government; small navy"]
     ]},
     {title:"The empires at a glance", head:["Empire","Key rulers","Capital","Ended"], rows:[
       ["Ottoman","Mehmed II, Suleiman I","Istanbul","1918, after World War I (became Turkey)"],
       ["Safavid","Ismail, Shah Abbas I","Isfahan","1760, replaced by the Zand Dynasty"],
-      ["Mughal","Babur, Akbar, Shah Jahan, Aurangzeb","Delhi","British took power in the 1800s"]
+      ["Mughal","Babur, Akbar, Shah Jahan, Aurangzeb","Agra; Delhi from Shah Jahan on","British took power in the 1800s"]
     ]},
     {title:"Monumental architecture", head:["Empire","Building","Where"], rows:[
-      ["Ottoman","Suleimani Mosque; Topkapi Palace; Hagia Sophia made a mosque","Istanbul"],
+      ["Ottoman","Süleymaniye Mosque; Topkapi Palace; Hagia Sophia made a mosque","Istanbul"],
       ["Safavid","Mosques, parks, and gardens of Isfahan","Isfahan"],
       ["Mughal","Taj Mahal (a tomb)","Agra"]
     ]},
@@ -4832,15 +4928,15 @@ CH.push((function(){
   ];
 
   var TIMELINE = [
-    ["late 1300s","Tamerlane conquers Persia and India from Samarkand"],
-    ["1300s","Osman Dynasty founds the Ottoman Empire"],
+    ["1300s","Osman dynasty founds the Ottoman Empire"],
+    ["late 1300s","Timur conquers Persia and India from Samarkand"],
     ["1451","Mehmed II becomes sultan"],
     ["1453","Ottomans take Constantinople; it becomes Istanbul"],
     ["1492","Ottomans welcome Jews expelled from Spain"],
-    ["1501","Ismail proclaimed shah of Iran"],
+    ["1501","Ismail I declares himself shah of Iran"],
     ["1520","Suleiman I becomes sultan"],
-    ["1520s","Babur founds the Mughal Dynasty"],
     ["1522","Ottomans capture Rhodes"],
+    ["1526","Babur wins the First Battle of Panipat; Mughal rule begins"],
     ["1526","Ottomans overrun Hungary"],
     ["1529","First Ottoman siege of Vienna fails"],
     ["1541","Ottomans stop the Safavids at Tabriz"],
@@ -4849,29 +4945,35 @@ CH.push((function(){
     ["1571","Battle of Lepanto"],
     ["1587","Shah Abbas I takes the Safavid throne"],
     ["1605","Akbar dies"],
-    ["1622","Abbas takes the Strait of Hormuz with English help"],
+    ["1622","Abbas and English ships drive the Portuguese from Hormuz"],
     ["1627","Shah Jahan begins his reign"],
     ["1639","Lasting Ottoman-Safavid peace"],
     ["1658","Aurangzeb takes the throne"],
     ["1707","Aurangzeb dies; Mughal decline speeds up"],
-    ["1722","Afghan rebels sack Isfahan"],
+    ["1722","Siege of Isfahan: Afghan forces capture the Safavid capital"],
     ["1760","Zand Dynasty replaces the Safavids"],
     ["1918","Ottoman Empire defeated in World War I"]
   ];
 
   var CONTENT_Q = [
     ["What did all three Islamic Gunpowder Empires rely on to conquer and control land?",["Navies","Firearms and cannons","Elephants","Mercenaries from Europe"],1],
-    ["Which city did Tamerlane rule from?",["Baghdad","Samarkand","Delhi","Isfahan"],1],
-    ["Who took Constantinople in 1453?",["Suleiman I","Mehmed II","Tamerlane","Shah Abbas"],1],
+    ["Which city did Timur rule from?",["Baghdad","Samarkand","Delhi","Isfahan"],1],
+    ["Who took Constantinople in 1453?",["Suleiman I","Mehmed II","Timur","Shah Abbas"],1],
     ["What waterway made Istanbul a nexus for trade?",["Strait of Hormuz","Bosporus Strait","Strait of Gibraltar","Red Sea"],1],
     ["Under which sultan did the Ottoman Empire reach its peak?",["Mehmed II","Suleiman I","Osman","Ismail"],1],
     ["What were boys taken through the devshirme trained to become?",["Merchants","Janissaries and administrators","Priests","Farmers"],1],
     ["Which battle in 1571 was a major Ottoman naval defeat?",["Vienna","Lepanto","Tabriz","Rhodes"],1],
-    ["Which branch of Islam did the Safavids use to unify their state?",["Sunni","Shia","Sufi","Ibadi"],1],
+    ["Which branch of Islam did the Safavids use to unify their state?",["Sunni","Shi'a","Sufi","Ibadi"],1],
     ["Who took the Strait of Hormuz with English help in 1622?",["Ismail","Shah Abbas I","Akbar","Suleiman"],1],
     ["Who founded the Mughal Dynasty?",["Akbar","Babur","Aurangzeb","Shah Jahan"],1],
-    ["What faith did Akbar create to reconcile Hinduism and Islam?",["Sikhism","Din-i-Ilahi","Sufism","Zoroastrianism"],1],
+    ["What faith did Akbar create to reconcile Hinduism and Islam?",["Sikhism","Din-i Ilahi","Sufism","Zoroastrianism"],1],
     ["Who built the Taj Mahal?",["Akbar","Shah Jahan","Aurangzeb","Babur"],1],
+    ["What did a tax farmer pay the state for?",["The right to collect taxes","Land along the Bosporus","A seat on the sultan's council","Freedom from the jizya"],0],
+    ["What was a millet?",["A Janissary regiment","A recognized religious community with limited self-government","A Safavid tax on Sunnis","A Mughal land grant"],1],
+    ["Whom did Babur defeat at the First Battle of Panipat in 1526?",["The Rajputs","The Delhi Sultanate","The Safavids","The Portuguese"],1],
+    ["Which Hindu warrior elites allied with Akbar?",["Qizilbash","Rajputs","Zamindars","Janissaries"],1],
+    ["Which Mughal emperor restored the jizya?",["Akbar","Babur","Aurangzeb","Shah Jahan"],2],
+    ["Who captured Isfahan in 1722?",["Ottoman forces","Afghan forces","Russian forces","English forces"],1],
     ["Textbook MC: Busbecq's description of Suleiman's court is best understood in the context of the Ottoman practice of",["Allowing traders to serve as middlemen","Inviting sons of Muslim peasants to become Janissaries","Letting local officials grow rich from taxes","Converting Christian boys to Islam and training them in politics and the military"],3],
     ["Textbook MC: Which development contradicted Busbecq's view that Ottoman officials rose by merit?",["European slaves served as galley slaves","Christians and Jews rose to high posts","Public servants grew wealthy and corrupt by skimming taxes","Parents wanted their sons to become Janissaries"],2],
     ["Textbook MC: According to an Ottoman legal opinion from 1650, one right women had under Islamic law was the right",["To inherit property","To divorce","To represent themselves in court","To legal counsel"],1],
@@ -4881,79 +4983,162 @@ CH.push((function(){
 
   var TF_Q = [
     ["The leaders of all three Islamic Gunpowder Empires came from nomadic Turkic backgrounds.",true,"They also spoke Turkic languages.","State-Building"],
-    ["Tamerlane left behind a strong, lasting government in the lands he conquered.",false,"His empire fell apart except for the area Babur later took.","State-Building"],
+    ["Timur left behind a strong, lasting government in the lands he conquered.",false,"His empire fell apart except for the area Babur later took.","State-Building"],
     ["Mehmed II's cannon helped break the walls of Constantinople.",true,"The city fell in 1453.","State-Building"],
     ["Suleiman's armies captured Vienna in 1529.",false,"They besieged it twice and failed.","State-Building"],
     ["Janissaries were called \"slaves of the state\" but could rise to high positions.",true,"Some parents even wanted their sons taken.","Social Structure"],
     ["The Safavids had a strong navy on the Arabian Sea.",false,"They had no real navy.","State-Building"],
-    ["Akbar ended the tax on non-Muslims for Hindus.",true,"Later rulers brought it back.","Economics"],
+    ["Akbar ended the jizya, the tax on non-Muslims.",true,"Aurangzeb later brought it back.","Economics"],
     ["Aurangzeb continued Akbar's policy of religious tolerance.",false,"He tried to rid the empire of Hindu influences and banned music.","Culture"],
     ["Coffeehouses thrived in the Ottoman Empire even though Islamic law banned them.",true,"They hosted business, poetry, and debates.","Culture"],
-    ["Shah Abbas I took the Strait of Hormuz with the help of English ships.",true,"1622, the start of British interest in Iran.","Environment"]
+    ["Shah Abbas I took the Strait of Hormuz with the help of English ships.",true,"1622, the start of British interest in Iran.","Environment"],
+    ["Babur defeated the Delhi Sultanate at Panipat in 1526.",true,"His army used gunpowder weapons.","State-Building"],
+    ["Akbar restored the jizya on non-Muslims.",false,"Akbar ended it; Aurangzeb restored it.","Economics"]
   ];
 
-  // Reading-guide questions written from the AMSCO reading (the teacher's packet for this chapter hasn't been added yet).
   var PACKET = [
     {section:"Introduction", items:[
-      {q:"What does the term Gunpowder Empires mean?", a:"Large multiethnic states in Southwest, Central, and South Asia that relied on firearms to conquer and control their land."},
-      {q:"Name the three Islamic Gunpowder Empires.", a:"The Ottoman, Safavid, and Mughal Empires. (Russia was the other gunpowder empire.)"},
-      {q:"Why did Russia survive while the Islamic empires fell?", a:"Russia modernized its army on English, French, and Dutch models; the Islamic empires did not modernize."}
+      {q:"What does the term Gunpowder Empires refer to?", a:"Big land-based empires from about 1450 to 1750 that used guns and cannons to conquer and control huge territories."},
+      {q:"What were the four Gunpowder Empires?", a:"The Ottoman, Safavid, and Mughal Empires, plus Russia."},
+      {q:"Which one survived as an independent nation-state?", a:"Russia."},
+      {q:"Why did the other three decline and fall?", a:"They fell behind as Western Europe got stronger, especially in military and naval technology, while Russia modernized its army on Western models."}
     ]},
     {section:"Rise of the Islamic Gunpowder Empires", items:[
-      {q:"List four traits the leaders of the three empires shared.", a:"Nomadic Turkic backgrounds, Turkic languages, they took advantage of power vacuums left by the Mongol khanates, and they relied on gunpowder armies."},
-      {q:"Besides their own military might, what helped these empires succeed early on?", a:"The regimes they replaced were weak and corrupt, and European nations fought each other instead of uniting against them."},
-      {q:"What was the ghazi ideal?", a:"A model for warrior life that blended nomadic values with serving as a holy fighter for Islam."},
-      {q:"What did Tamerlane do well, and where did he fail?", a:"He used artillery to conquer and protect Silk Road routes and supported learning and the arts in Samarkand, but he left no effective government, so wars ruined the economy."}
+      {q:"Trait the Islamic Gunpowder Empires shared 1", a:"Their rulers came from nomadic Turkic backgrounds."},
+      {q:"Trait the Islamic Gunpowder Empires shared 2", a:"They spoke Turkic languages."},
+      {q:"Trait the Islamic Gunpowder Empires shared 3", a:"They took advantage of the power vacuums left when the Mongol khanates broke up."},
+      {q:"Trait the Islamic Gunpowder Empires shared 4", a:"They built their armies around gunpowder weapons like cannons and muskets."},
+      {q:"Analysis: Explain how the four traits the empires shared would be an advantage.", a:"Nomadic roots gave them tough mounted warriors, a shared language held the ruling class together, power vacuums meant few strong rivals, and cannons could smash walls and armies that had no guns."},
+      {q:"What else was their initial success due to?", a:"The states they replaced were weak and corrupt, and European kingdoms were busy fighting each other instead of uniting against them."},
+      {q:"Who was Tamerlane?", a:"Timur, a Mongol-Turkic conqueror based in Samarkand who in the late 1300s conquered Persia and raided as far as Delhi in India."},
+      {q:"Analysis: How would you rate Tamerlane as a ruler? Why?", a:"Great conqueror, poor ruler: he won a huge empire and made Samarkand a center of learning and art, but he was brutal and never built a government, so it fell apart after he died."},
+      {q:"How did he set the stage for the rise of the Turkic empires?", a:"He used artillery to conquer a huge area and protect Silk Road routes, his wars weakened older states, and his descendant Babur later founded the Mughal Empire."},
+      {q:"Tamerlane's rule: Violence", a:"He was brutal, destroying cities that resisted and massacring about 100,000 Hindu prisoners outside Delhi."},
+      {q:"Tamerlane's rule: Learning", a:"He supported scholars, literature, and learning in his capital, Samarkand."},
+      {q:"Tamerlane's rule: Arts", a:"He brought artists and craftsmen from conquered lands to Samarkand and filled it with grand mosques and buildings."},
+      {q:"What would Tamerlane fail to create?", a:"A lasting, effective government, so his empire fell apart after he died in 1405."}
     ]},
     {section:"The Ottoman Empire", items:[
-      {q:"How did Mehmed II take Constantinople, and why did Istanbul prosper?", a:"Ottoman cannon broke the triple walls in 1453. Istanbul controlled the Bosporus Strait, the only link between the Aegean and Black Seas."},
-      {q:"How did the devshirme work?", a:"Christian boys aged 8 to 20 were taken from conquered European lands, converted to Islam, and trained for the army (Janissaries) or government."},
-      {q:"Why was becoming a Janissary a form of upward mobility?", a:"Though called slaves of the state, they could rise to elite military and government posts, so some parents wanted their sons recruited."},
-      {q:"What did Suleiman I accomplish?", a:"He took Hungary (1526) and Rhodes (1522), besieged Vienna (1529), took Tripoli, built the Suleimani Mosque, and reformed the law (\"the Lawgiver\")."},
-      {q:"How did the Ottomans make money from trade?", a:"Tribute from conquered lands, acting as middlemen, controlling North African gold and slaves, selling their own tiles, pottery, and rugs, and taxing Christian and Jewish merchants."},
-      {q:"What economic problems contributed to Ottoman decline?", a:"Heavy taxes on peasants, corrupt local tax collectors, the cost of troops, trade agreements with France that cut profits, and falling import profits by the 1600s."},
-      {q:"Describe the Ottoman social structure.", a:"Warrior aristocracy and ulama at the top, a small middle class of merchants and artisans, then poor peasants, then slaves."},
-      {q:"How did the Ottomans treat Jews and Christians?", a:"They welcomed Jews expelled from Spain in 1492 and let Christians and Jews worship if they paid a tax on non-Muslims, but the elite was always Muslim."},
-      {q:"What caused the Ottoman decline after Suleiman?", a:"The loss at Lepanto (1571), weak sultans, strong European neighbors, harem politics, and growing intolerance."},
-      {q:"What changed and what stayed the same after the Ottomans took Constantinople?", a:"Change: Islam replaced Orthodoxy, a sultan replaced the emperor, Shariah replaced Justinian's law. Continuity: still the west end of the Silk Roads, the Grand Bazaar, a center of arts and learning."}
+      {q:"What city did Mehmed II take in 1453? How did he defeat its triple fortifications? How did the taking of this city help aid the Ottomans into becoming a center of Islam?", a:"Constantinople. His huge cannons blasted through the triple walls. It became the Ottoman capital, the Hagia Sophia became a mosque, and its spot on the Bosporus made it a rich trade hub between Europe and Asia."},
+      {q:"What was this city's name changed to?", a:"Istanbul."},
+      {q:"What is the name of the royal residence of the sultans that was begun during Mehmed II's reign?", a:"Topkapi Palace."},
+      {q:"What was the devshirme system? How did the devshirme system strengthen the Ottoman state?", a:"Christian boys aged 8 to 20 were taken from conquered European lands, converted to Islam, and trained as soldiers or officials. It gave the sultan an army and government loyal only to him instead of to local nobles."},
+      {q:"Who were the Janissaries?", a:"The sultan's elite infantry, made up of the best devshirme boys. They were called slaves of the state, but they could rise to powerful posts."},
+      {q:"What city did Suleiman I almost take twice placing great fear into Christian Europe?", a:"Vienna, which his armies besieged in 1529 but couldn't take."},
+      {q:"What mosque, similar in style to the Hagia Sophia only slightly smaller, did Suleiman I order the construction of?", a:"The Süleymaniye Mosque in Istanbul."},
+      {q:"Why did Suleiman I come to be known as the lawgiver?", a:"He reorganized and updated the empire's laws so one legal system covered his huge, diverse empire."},
+      {q:"How was trade handled in the Ottoman Empire?", a:"The Ottomans sat between Europe and Asia, so their traders worked as middlemen. They also took tribute from conquered lands, and Christian and Jewish merchants were taxed but free to trade."},
+      {q:"What items did the Ottoman sultan control the trade of?", a:"Gold and slaves from North Africa."},
+      {q:"What types of items did the Ottomans themselves make to trade?", a:"Tiles, pottery, and rugs."},
+      {q:"What groups were taxed in the Ottoman Empire? How was taxation an issue that would lead to the decline of the Ottoman Empire?", a:"Peasants, merchants, and non-Muslims, who paid the jizya. Heavy taxes to pay for the army crushed the peasants, and corrupt local tax collectors kept extra money for themselves."},
+      {q:"Describe the role of the coffeehouses.", a:"Meeting places where men made business deals, read poetry, and debated news and ideas. They thrived even though they were sometimes banned."},
+      {q:"Who were the ulama?", a:"Scholars trained in Islamic religion and law. They were near the top of society and competed with the warrior aristocracy for posts."},
+      {q:"What was the role of the vizier?", a:"A top minister who advised the sultan and ran the government for him. Viziers gained power as later sultans got weaker."},
+      {q:"What is meant by harem politics?", a:"The sultan's wives, concubines, mothers, and eunuchs competing to put their son on the throne and sway appointments, which weakened later rulers."},
+      {q:"Describe slavery in the Ottoman Empire.", a:"Slaves were war captives, people seized by Barbary pirates, and men impressed to row galleys. They were at the bottom of society, and slavery lasted into the 1900s."},
+      {q:"What was one social reason for Ottoman success?", a:"Religious tolerance: Christians and Jews could worship and trade if they paid the jizya, and Jews expelled from Spain in 1492 brought useful skills."},
+      {q:"Factor that led to the Ottoman decline 1", a:"Losing the Battle of Lepanto in 1571 and falling behind Europe in naval and military technology."},
+      {q:"Factor that led to the Ottoman decline 2", a:"Weak sultans and harem politics, which let viziers and court factions take over."},
+      {q:"Factor that led to the Ottoman decline 3", a:"Money problems: crushing taxes on peasants, corrupt tax collectors, and trade agreements with France that cut profits."},
+      {q:"Draw a diagram of the Ottoman social hierarchy.", a:"Draw a pyramid with the sultan on top, then the warrior aristocracy and the ulama, then a small middle class of merchants and artisans, then peasants, with slaves at the bottom."},
+      {q:"Chart: Changes", a:"Islam replaced Orthodox Christianity (the Hagia Sophia became a mosque), a sultan replaced the emperor, Sharia replaced Justinian's law, and Constantinople became Istanbul."},
+      {q:"Chart: Continuities", a:"It stayed the western end of the Silk Roads, a busy trade city with the Grand Bazaar, a center of art and learning, and the capital of a huge empire."},
+      {q:"Google Ottoman Miniature Paintings and describe them below.", a:"Small, detailed, brightly colored paintings made for books, showing sultans, battles, festivals, and court life. They look flat, with little shading or depth, and were made in the sultan's court workshops."}
     ]},
     {section:"The Safavids", items:[
-      {q:"What two problems did the Safavids face?", a:"They had no real navy, and their land had no natural defenses."},
-      {q:"How did Ismail unify his empire?", a:"He used Shia Islam as a unifying force and denied legitimacy to Sunnis."},
-      {q:"Why did the Ottomans and Safavids fight?", a:"Religion (Sunni vs Shia) and control of overland trade routes."},
-      {q:"How did Shah Abbas strengthen the Safavids?", a:"He drafted soldiers like the Janissaries, imported European weapons and advisors, beautified Isfahan, and took the Strait of Hormuz with English help."},
-      {q:"What caused the Safavid decline?", a:"Weak, lavish rulers and military spending with falling revenue; the 1722 Afghan revolt sacked Isfahan, and Ottomans and Russians took land."},
-      {q:"What rights did Safavid women have?", a:"They were veiled and restricted but could inherit and, in extreme cases, divorce under Islamic law. They had little political influence."}
+      {q:"Problem the Safavid Empire faced from the start 1", a:"Its land had no natural defenses, and it was squeezed between the Ottomans and the Mughals."},
+      {q:"Problem the Safavid Empire faced from the start 2", a:"It had no real navy."},
+      {q:"What religion would Ismail I unify the Safavid Empire around?", a:"Shi'a Islam."},
+      {q:"What empire was often at war with the Safavids due to religion?", a:"The Sunni Ottoman Empire."},
+      {q:"Analysis: What impact did this religious war between the two empires have on modern day?", a:"It hardened the Sunni and Shi'a split. Iran is still mostly Shi'a, and its rivalry with Sunni neighbors like Turkey goes back partly to these wars."},
+      {q:"Which Safavid leader presided over the empire at its height and therefore is considered one of its greatest leaders?", a:"Shah Abbas I, known as Abbas the Great."},
+      {q:"Describe the Safavid military.", a:"Qizilbash tribal warriors helped found the empire, but Shah Abbas built forces loyal only to him by drafting Christian boys like the Janissaries, and he imported European guns and advisors. There was no real navy."},
+      {q:"Describe the Safavid government.", a:"The shah was an absolute ruler who also controlled religion, making it a Shi'a theocracy. Sunnis were forced to convert, so there was little religious tolerance."},
+      {q:"Analysis: What aspects of the Safavid Empire still influence Iran today?", a:"Shi'a Islam is still Iran's official religion, religious leaders still run the government like the Safavid theocracy, and Isfahan's mosques and Persian art are still national symbols."},
+      {q:"What was the capital city of the Safavid Empire? Describe it.", a:"Isfahan. Shah Abbas filled it with mosques, palaces, parks, gardens, and a huge public square, and people said Isfahan was half the world."},
+      {q:"What event began the history of British interest and intervention in Iran?", a:"In 1622 English ships helped Shah Abbas drive the Portuguese out of Hormuz, on the Strait of Hormuz."},
+      {q:"What events led to the fall of the Safavid Empire?", a:"Weak shahs, lavish spending, and military costs drained the treasury. Afghan forces captured Isfahan in 1722, and the Ottomans and Russians grabbed land."},
+      {q:"Describe the role of women in the Safavid Empire.", a:"They were veiled and restricted and had little political power, but under Islamic law they could inherit property and, in extreme cases, divorce."}
     ]},
     {section:"Mughal India", items:[
-      {q:"Who founded the Mughal Dynasty, and how was he connected to Tamerlane?", a:"Babur, a descendant of Tamerlane, in the 1520s."},
-      {q:"How did Akbar run his government?", a:"From Delhi, with fair laws, the right to appeal to him, and a strong civil service of capable men from Central Asia."},
-      {q:"How did the zamindar system change after Akbar?", a:"Zamindars kept more of the taxes and used the money to build personal armies loyal to them."},
-      {q:"Give three examples of Akbar's tolerance.", a:"He gave Hindus government posts, married Hindu wives, dropped the non-Muslim tax for Hindus, funded a church in Goa and Sikh land, and invited Catholic priests to court."},
-      {q:"What was Din-i-Ilahi, and did it work?", a:"A \"divine faith\" meant to reconcile Hinduism and Islam. It failed to win converts."},
-      {q:"Who carried most Mughal overseas trade, and what was traded?", a:"Arab traders. Textiles, tropical foods, spices, and precious stones, mostly for gold and silver."},
-      {q:"How did Aurangzeb weaken the empire?", a:"He drained the treasury expanding south, banned music, pushed strict Islam, and sparked Hindu and peasant revolts. After him, the British and French gained power."}
+      {q:"Which descendant of Tamerlane founded the Mughal Empire in the 1520s?", a:"Babur, who beat the Delhi Sultanate at the First Battle of Panipat in 1526."},
+      {q:"What about Akbar's rule suggests he was the most capable of the Mughal rulers?", a:"He expanded the empire, made fair laws that people could appeal to him, built a strong civil service, allied with the Hindu Rajputs, and used tolerance to hold a mostly Hindu empire together."},
+      {q:"Who were the zamindars and how did they begin to undermine the Mughal Empire after Akbar's death?", a:"Local landholders who collected taxes for the emperor. After Akbar they were paid in land, kept more of the taxes, and built private armies loyal to themselves."},
+      {q:"What is Sikhism?", a:"A religion founded by Guru Nanak in the Punjab around 1500. It drew on Hindu and Muslim ideas but became its own faith, with one God and no caste system."},
+      {q:"How did Akbar treat religion in the empire?", a:"With tolerance: he gave Hindus government posts, married Hindu wives, ended the jizya on non-Muslims, gave grants to Hindus, Muslims, Sikhs, and a Catholic church, and invited Catholic priests to explain Christianity."},
+      {q:"Describe trade in the Mughal Empire.", a:"India sent cotton textiles, spices, tropical foods, and gems across the Indian Ocean, mostly for gold and silver. Arab traders carried most of it until European trading companies moved in."},
+      {q:"Describe architecture under the Mughal Empire. What is its best example?", a:"It blended Persian, Islamic, and Indian styles, with domes, arches, minarets, and gardens. The best example is the Taj Mahal, the tomb Shah Jahan built for his wife in Agra."},
+      {q:"What actions taken by Aurangzeb led to the decline of the Mughal Empire?", a:"He drained the treasury with long wars in the Deccan, restored the jizya, banned music, and pushed strict Islam, which set off Hindu and peasant revolts."}
     ]},
-    {section:"Decline and Historical Perspectives", items:[
-      {q:"List the main reasons the Gunpowder Empires declined.", a:"European trading companies, harem politics among heirs, weak or corrupt leaders, falling behind in military and naval tech, crushing taxes on peasants, and religious divisions."},
-      {q:"What was McNeill's explanation for decline?", a:"Rulers didn't keep up with European military and naval innovations, leaving them exposed."},
-      {q:"What was Amy Chua's thesis?", a:"Empires held power best when most tolerant; intolerance brought decline, which is why the Ottomans outlasted the Safavids and Mughals."}
+    {section:"Decline of the Gunpowder Empires", items:[
+      {q:"Reason for the decline of the Gunpowder Empires 1", a:"European trading companies, especially the British, took over trade and gained political power."},
+      {q:"Reason for the decline of the Gunpowder Empires 2", a:"Succession struggles, with heirs and harem factions fighting over the throne."},
+      {q:"Reason for the decline of the Gunpowder Empires 3", a:"Weak or corrupt leaders."},
+      {q:"Reason for the decline of the Gunpowder Empires 4", a:"Falling behind Europe in military and naval technology."},
+      {q:"Reason for the decline of the Gunpowder Empires 5", a:"Expensive armies that meant crushing taxes on peasants."},
+      {q:"Reason for the decline of the Gunpowder Empires 6 (extra)", a:"Religious divisions: Hindu vs Muslim in India, Sunni vs Shi'a between the Ottomans and Safavids."},
+      {q:"Analysis: Which of these factors do you believe had the greatest impact on the decline of the Gunpowder Empires? Explain.", a:"Falling behind in military and naval technology, because once Europeans had better ships and guns they could take over trade, and the empires lost both money and land."},
+      {q:"Analysis: Which of these listed do you believe had the least impact on the decline of the Gunpowder Empires? Explain.", a:"Succession struggles, because every dynasty had them and the Ottomans survived them for centuries. They only did real damage when other problems were already there."}
     ]},
-    {section:"Short-answer practice", items:[
-      {q:"Give TWO examples of Akbar's tolerance toward other faiths.", a:"He let Hindus serve in government and dropped the tax on non-Muslims for Hindus. (Also: married Hindu wives, funded a Catholic church in Goa, gave Sikhs land.)"},
-      {q:"Explain ONE example of tolerance in the early Ottoman Empire and its result.", a:"Mehmed II invited Jews expelled from Spain to Istanbul; they became physicians, diplomats, and writers and may have brought the printing press."},
-      {q:"Explain TWO common traits behind the rise of the three empires.", a:"Gunpowder armies, and Turkic leaders who filled the power vacuum left by the Mongol khanates."},
-      {q:"Explain ONE common cause of their decline.", a:"They failed to keep up with European military and naval technology (or: harem politics, weak rulers, heavy peasant taxes)."}
+    {section:"Extra Short-Answer Practice", items:[
+      {q:"Practice: Give TWO examples of Akbar's tolerance toward other faiths.", a:"He gave Hindus government posts and ended the jizya, the tax on non-Muslims."},
+      {q:"Practice: Explain ONE example of tolerance in the Ottoman Empire and its result.", a:"Sultan Bayezid II welcomed Jews expelled from Spain in 1492. Many became doctors, diplomats, and writers, and they set up Istanbul's first printing press."},
+      {q:"Practice: Explain TWO common traits behind the rise of the three empires.", a:"Gunpowder armies, and Turkic leaders who filled the power vacuum left by the Mongol khanates."},
+      {q:"Practice: Explain ONE common cause of their decline.", a:"They failed to keep up with European military and naval technology, so European companies took over their trade."}
     ]}
   ];
+
+  // Guide for the blank NOTES page in the unit packet
+  var NOTES_PAGE = {
+    intro:"Your packet has a full blank notes page for this chapter. The reading guide skips some of the vocab and a few big ideas, so put these on that page. It's all short enough to fit on one page.",
+    blocks:[
+      {title:"Vocab the reading guide never asks about", why:"These are on the packet's vocab list but no question covers them.", items:[
+        "<b>Ghazi ideal</b>: warrior life that mixed nomadic values with fighting as a holy warrior for Islam",
+        "<b>Samarkand</b>: Tamerlane's capital in Central Asia, a center of learning and art",
+        "<b>Bosporus Strait</b>: narrow waterway at Istanbul linking the Black Sea with the Sea of Marmara",
+        "<b>Rhodes</b>: island Suleiman took from Christian knights in 1522",
+        "<b>Battle of Lepanto</b>: 1571 sea loss to a Spanish and Venetian fleet, but Ottoman sea power didn't end",
+        "<b>Grand Bazaar</b>: Istanbul's huge covered market",
+        "<b>Shariah law</b>: Islamic law drawn from the Quran and religious scholars",
+        "<b>Din-i Ilahi</b>: Akbar's blend of Islam and Hinduism, which never caught on",
+        "<b>Sati</b>: Hindu widow burning on her husband's funeral pyre; Akbar tried to ban it",
+        "<b>Castes</b>: inherited Hindu social groups that set job, marriage, and status",
+        "<b>Delhi</b>: seat of the Delhi Sultanate that Babur beat; Shah Jahan later made it the Mughal capital"
+      ]},
+      {title:"Compare the three empires", why:"Good compare question.", items:[
+        "Religion: Ottomans Sunni with millets; Safavids Shi'a, Sunnis forced to convert; Mughals tolerant under Akbar, strict under Aurangzeb",
+        "Military: Janissaries; Qizilbash, then the shah's own troops; zamindars' private armies",
+        "Taxes: jizya and tax farming; taxes pushed people toward Shi'a Islam; jizya ended by Akbar, restored by Aurangzeb"
+      ]},
+      {title:"Why did they rise and fall?", why:"The Historical Perspectives box, good for SAQs.", items:[
+        "<b>Hodgson</b>: coined \"Gunpowder Empires\"",
+        "<b>Pomeranz and Topik</b>: they joined the growing global economy (coffee)",
+        "<b>Minorsky</b>: Safavids fell from poor leadership and the harem's shadow government",
+        "<b>McNeill</b>: they didn't keep up with European military and naval innovations",
+        "<b>Amy Chua</b>: strongest when most tolerant, so the Ottomans outlasted the others"
+      ]},
+      {title:"Key dates", items:[
+        "1453 Constantinople falls, 1492 Jews from Spain welcomed, 1501 Ismail becomes shah",
+        "1526 Panipat, 1529 Vienna, 1556 Akbar, 1571 Lepanto, 1587 Shah Abbas",
+        "1622 Hormuz, 1658 Aurangzeb, 1707 he dies, 1722 Isfahan falls"
+      ]},
+      {title:"Big themes for the test", items:[
+        "Guns won the land, but tolerance, revenue, and good government kept it",
+        "Religion as a tool: Safavid Shi'a identity vs Akbar's tolerance",
+        "Tax farming and zamindars weakened central control",
+        "The Sunni vs Shi'a rivalry still shapes the region",
+        "All three fell behind Europe at sea; compare with Russia, which survived"
+      ]}
+    ]
+  };
 
   return {
     id:"19", num:19, short:"Gunpowder Empires",
     title:"Islamic Gunpowder Empires", years:"1450–1750 C.E.",
     pages:"353–369", heading:"Chapter 19 Study Hub",
-    blurb:"The Ottomans, Safavids, and Mughals: Mehmed II and Suleiman, Janissaries, Shah Abbas and Shia Iran, Akbar's tolerance, and why all three fell behind Europe.",
-    cats:CATS, vocab:VOCAB, sheet:SHEET, tables:TABLES,
-    timeline:TIMELINE, contentQ:CONTENT_Q, tfQ:TF_Q, packet:PACKET
+    blurb:"The Ottomans, Safavids, and Mughals: Mehmed II and Suleiman, Janissaries, Shah Abbas and Shi'a Iran, Akbar's tolerance, and why all three fell behind Europe.",
+    cats:CATS, vocab:VOCAB, ap:AP, sheet:SHEET, tables:TABLES,
+    timeline:TIMELINE, contentQ:CONTENT_Q, tfQ:TF_Q, packet:PACKET, notesPage:NOTES_PAGE, teacherQA:TEACHER_QA
   };
 })());
 
@@ -5225,62 +5410,126 @@ CH.push((function(){
     ["Korea created a new alphabet so that even peasants could learn to read.",true,"Ordered by the king in 1444.","Culture"]
   ];
 
-  // Reading-guide questions written from the AMSCO reading (the teacher's packet for this chapter hasn't been added yet).
   var PACKET = [
     {section:"Ming Dynasty", items:[
-      {q:"In what sense was the Ming Dynasty conservative?", a:"It wanted to return to China's past: it erased Mongol dress and names and revived Confucian ways."},
-      {q:"What did the Ming bring back or build to run the government?", a:"The civil service exam, a national school system, and the bureaucracy that had fallen apart under the Mongols."},
-      {q:"Why did the Ming restore the Great Wall?", a:"Mongol armies defeated the Ming and captured an emperor in the 1440s, so the wall was rebuilt to keep northern invaders out."}
-    ]},
-    {section:"The Voyages of Zheng He", items:[
-      {q:"Who was Zheng He, and where did he go?", a:"A Muslim admiral sent by Yongle in 1405; he reached Indonesia, Ceylon, India, Arabia, and East Africa on seven voyages."},
-      {q:"What was the main purpose of the voyages?", a:"To display Ming might and receive tribute."},
-      {q:"How did Zheng He's fleet compare to Columbus's?", a:"Over 300 ships and about 28,000 people, vs Columbus's three small ships."},
-      {q:"What were the results of the voyages?", a:"Prestige, new markets, exotic goods like a giraffe, more knowledge of the world, Chinese migration to Southeast Asia, and a short-term end to piracy."},
-      {q:"Why were the voyages controversial, and how did they end?", a:"Confucian scholars feared trade would upset social order, some saw foreigners as barbaric, and Zhu Gaozhi found them too costly. He ended them and banned ships with more than two masts."}
+      {q:"What were the two capitals of Ming China?", a:"Beijing in the north, with the Forbidden City, and Nanjing in the south."},
+      {q:"In what ways did the Ming Dynasty return to beliefs and customs from China's past (continuities)?", a:"They wiped out Mongol dress and names, revived Confucianism, and brought back the civil service exam and the bureaucracy."},
+      {q:"Analysis: While the Ming Dynasty did a lot to return to more traditional Chinese beliefs and customs, how did it continue to change China?", a:"It built a national school system, grew the silk industry, built the Forbidden City, rebuilt the Great Wall, and sent Zheng He's huge fleets across the Indian Ocean."},
+      {q:"Why did the Ming Dynasty restore and expand the Great Wall?", a:"Mongol armies beat the Ming and captured an emperor in the 1440s, so the Ming rebuilt the wall to keep northern invaders out."},
+      {q:"Who did China send on seven great voyages to a number of places within the Indian Ocean trading network?", a:"Zheng He, a Muslim admiral sent by Emperor Yongle starting in 1405."},
+      {q:"What was the purpose of these seven voyages?", a:"To show off Ming power and collect tribute from other states."},
+      {q:"What did his fleet consist of?", a:"Over 300 ships, including giant treasure ships, carrying about 28,000 people. Columbus had just three ships."},
+      {q:"Analysis: If you had been alive to see these seven Chinese voyages, would you have supported them? Why or why not?", a:"Yes, because they brought prestige, tribute, new markets, and knowledge, and could have kept China the leading sea power before Europeans arrived."},
+      {q:"Were the voyages successful?", a:"Yes, at what they set out to do: they brought prestige, tribute, and exotic goods like a giraffe, stopped pirates for a while, and led Chinese merchants to settle in Southeast Asian ports. They didn't lead to lasting overseas power, though."},
+      {q:"For what reasons were the voyages stopped?", a:"Confucian scholars feared foreign trade would upset social order, some saw other cultures as barbaric, and Yongle's son thought they cost too much. Building ships with more than two masts was even banned."}
     ]},
     {section:"A Portuguese Trading Empire in Asia", items:[
-      {q:"Why could the Portuguese control Indian Ocean trade?", a:"They had Europe's best ships and weapons, won at Diu in 1509, and built forts at Hormuz, Goa, and Malacca."},
-      {q:"What was the goal of the Portuguese forts?", a:"A monopoly on the spice trade and licensing ships between Malacca and Hormuz: a trading post empire, not territorial control."},
-      {q:"How successful were the Jesuits in China?", a:"Their learning impressed the court, but the scholar-gentry saw them as barbaric and few converted."},
-      {q:"Why did the Portuguese trading empire weaken?", a:"Portugal was small, lacked men and ships, merchants traded on their own, officials were corrupt, and the Dutch and English pushed them out."}
+      {q:"When did the Portuguese arrive in China?", a:"1514."},
+      {q:"What did the Portuguese establish in the Indian Ocean? How?", a:"A trading post empire of forts at Hormuz, Goa, and Malacca. They had Europe's best ships and guns, beat a fleet backed by Egypt, the Ottomans, and Venice at Diu in 1509, and tried to control the spice trade by licensing ships."},
+      {q:"What impact did Portuguese missionaries have on the Chinese?", a:"Very little: they won few converts, since most Chinese saw them and their religion as foreign and barbaric."},
+      {q:"Who did the Jesuits try to convert? Were they more successful? Why or why not?", a:"The elite: the scholar-gentry and the emperor's court. They won more respect, since men like Matteo Ricci learned Chinese, respected Confucianism, and impressed the court with science, but they still made few converts."},
+      {q:"Reason the Portuguese failed to maintain their success in global trade 1", a:"Portugal was a small country without enough people to run a huge empire."},
+      {q:"Reason the Portuguese failed to maintain their success in global trade 2", a:"They didn't have enough ships to control the whole Indian Ocean."},
+      {q:"Reason the Portuguese failed to maintain their success in global trade 3", a:"Their officials were corrupt, and many merchants ignored the rules and traded on their own."},
+      {q:"Reason the Portuguese failed to maintain their success in global trade 4", a:"The Dutch and English arrived with more ships and money and pushed them out."},
+      {q:"What two European nations would displace the Portuguese in the Indian Ocean?", a:"The Dutch and the English."}
     ]},
     {section:"The Rise of the Qing Dynasty", items:[
-      {q:"How did the Manchu come to power?", a:"After Li Zicheng's peasant revolt took Beijing in 1644, the Manchu pretended to help the Ming, ousted Li, and declared the Qing Dynasty."},
-      {q:"How were the Manchu like and unlike the Mongols?", a:"Like them, they were foreign, put their own people in top jobs, and kept the bureaucracy. Unlike them, they were less tolerant and forced Manchu culture, like queues, on the Chinese."},
-      {q:"What did Kangxi accomplish?", a:"He expanded into Taiwan, Mongolia, and Central Asia, controlled Tibet, encouraged schools, and sponsored the Kangxi Dictionary and the Collection of Books."},
-      {q:"Why did the Chinese respect the Jesuits?", a:"They learned Chinese, respected Confucianism, and taught European science."},
-      {q:"What did Qianlong do?", a:"He annexed Xinjiang, installed the Dalai Lama, beat Nepal, lost costly wars in Burma and Vietnam, and confined European trade to Canton."},
-      {q:"What caused the White Lotus Rebellion?", a:"Corrupt officials, high taxes, and a wish to restore the Ming."}
-    ]},
-    {section:"Qing Economy, Society, and Arts", items:[
-      {q:"Why was China called proto-industrial?", a:"Some industry existed, but most people still farmed."},
-      {q:"Why did silk workshops grow?", a:"European demand for silk and the silver flowing in to pay for it; former peasants worked there for wages."},
-      {q:"How did Confucianism shape family life?", a:"Family came before the individual; generations lived together, elders were revered, and clans kept order."},
-      {q:"Describe the status of women in Ming and Qing China.", a:"Lower than men: no formal education, no divorce, widows pressured not to remarry, and foot binding."},
-      {q:"Name three works of Chinese literature from this era.", a:"Journey to the West, The Golden Lotus, and The Dream of the Red Chamber."}
+      {q:"How was the Qing Dynasty able to take power?", a:"A famine set off a peasant revolt under Li Zicheng that took Beijing in 1644. The Manchu pretended to help the Ming, kicked Li out, and declared their own Qing Dynasty."},
+      {q:"Who were the Manchu?", a:"A people from Manchuria, northeast of China, who founded the Qing Dynasty."},
+      {q:"What are some examples of how the Manchu were less tolerant than the Mongols?", a:"They forced Chinese men to wear the queue or be executed, pushed Manchu dress and customs on the Chinese, and punished writers who criticized Manchu rule."},
+      {q:"Which Manchu ruler was one of China's longest-reigning emperors?", a:"Kangxi, who ruled from 1661 to 1722."},
+      {q:"Why did Kangxi, and other Chinese, respect the Jesuit missionaries over others?", a:"The Jesuits learned Chinese, respected Confucian ideas, and brought useful European science like astronomy and math."},
+      {q:"What two works did Kangxi, a scholar and poet himself, authorize/sponsor?", a:"The Kangxi Dictionary and the Collection of Books."},
+      {q:"While Qianlong was successful in expanding China west, what types of long-term issues did he create for China?", a:"Costly wars in Burma and Vietnam emptied the treasury, corruption and high taxes grew and led to the White Lotus Rebellion, and his brutal conquest of Xinjiang's Muslim Uighurs left tensions that last to today."},
+      {q:"What Chinese port did Qianlong restrict all European trading to?", a:"Guangzhou (Canton)."},
+      {q:"Why did Qianlong feel he did not need to expand European trading rights?", a:"He believed China already had everything it needed, and in his 1793 letter to Britain's George III he said China had no need for British goods."},
+      {q:"What were the causes of the White Lotus Rebellion?", a:"Corrupt officials, high taxes, and poverty. The rebels, a Buddhist sect, hoped to restore the Ming."},
+      {q:"How did the Chinese government respond to the White Lotus Rebellion?", a:"It crushed the rebellion brutally, but that took from 1796 to 1804 and cost a fortune, showing the Qing were getting weaker."},
+      {q:"Describe China's proto-industrial society.", a:"There was some industry, like silk workshops where former peasants worked for wages, but most people still farmed."},
+      {q:"How did China try to deal with the country's growing land shortage?", a:"It passed laws limiting how much land one person could own."},
+      {q:"What were China's primary exports during this period?", a:"Tea, silk, and porcelain."},
+      {q:"What did China exchange these products for and what did they use this imported product for?", a:"Silver, mostly from the Americas. China used it as money, including to pay taxes."},
+      {q:"How did women continue to have a lower status than men throughout the Ming and Qing Dynasties?", a:"They got no formal education, couldn't divorce, had their feet bound, and widows were pressured not to remarry."},
+      {q:"What type of written work began to be written during this time in China?", a:"Novels, like Journey to the West, The Golden Lotus, and The Dream of the Red Chamber."}
     ]},
     {section:"Japan", items:[
-      {q:"How was Japan unified?", a:"Three daimyo, helped by gunpowder: Oda Nobunaga took Kyoto, Toyotomi Hideyoshi controlled most of Japan, and Tokugawa Ieyasu became shogun in 1603."},
-      {q:"How did the Tokugawa control the daimyo?", a:"Daimyo had to keep homes in Edo, and their families stayed there as hostages when they went home."},
-      {q:"What happened to the samurai in peacetime?", a:"They lost importance; some became ronin or bandits, and the government urged them to become bureaucrats."},
-      {q:"Describe Japan's social order.", a:"Emperor and court, then warriors (daimyo, samurai, ronin), then peasants, then artisans and merchants, with the Eta at the bottom."},
-      {q:"Why were merchants ranked low, and why is that ironic?", a:"Confucian ideas saw them as parasites, but some grew richer than the daimyo."},
-      {q:"How did Japan's economy grow under the Tokugawa?", a:"Silk, a huge silver mine, banking and paper money, and surplus rice and cotton."},
-      {q:"Why did Japan turn against Europeans?", a:"Christian converts destroyed Buddhist shrines; Hideyoshi banned Christianity in 1587, and by the 1630s almost all foreigners were expelled."}
+      {q:"Characteristic that let the daimyo cause a Warring States period 1", a:"Each daimyo controlled his own land."},
+      {q:"Characteristic that let the daimyo cause a Warring States period 2", a:"Each had his own army of samurai."},
+      {q:"Characteristic that let the daimyo cause a Warring States period 3", a:"The shogun was too weak to control them, so they fought each other."},
+      {q:"What invention would help end this time of disunity and unify Japan?", a:"Gunpowder weapons, especially muskets brought by the Portuguese."},
+      {q:"Powerful daimyo who unified Japan 1", a:"Oda Nobunaga, who took Kyoto in 1568."},
+      {q:"Powerful daimyo who unified Japan 2", a:"Toyotomi Hideyoshi, who brought most of Japan under his control."},
+      {q:"Powerful daimyo who unified Japan 3", a:"Tokugawa Ieyasu, who became shogun in 1603."},
+      {q:"What city would power shift to under the Tokugawa shoguns?", a:"Edo, which is modern Tokyo."},
+      {q:"What did the Tokugawa Shogunate require of the daimyo to help keep them subordinate?", a:"They had to keep homes in Edo and spend every other year there, and their families stayed in Edo as hostages when the daimyo went home."},
+      {q:"What happened to the samurai under the Tokugawa Shogunate?", a:"With no wars to fight they lost their purpose. Some became ronin who roamed as bandits, and the government pushed others to become bureaucrats."},
+      {q:"What classes remained at the bottom of Japanese society despite many of them becoming wealthier than the daimyo? Why?", a:"Merchants, along with artisans. Confucian ideas said merchants made nothing and profited off others' work, so they were seen as parasites."},
+      {q:"Who were the Eta?", a:"Japan's lowest class, outcasts who did unclean jobs like executioner and butcher, similar to India's untouchables."},
+      {q:"What form of literature did the poet Matsuo Basho develop?", a:"The haiku."},
+      {q:"What was kabuki?", a:"Stylized Japanese theater with dance, music, and dramatic costumes and makeup. It was so popular with the growing middle class that people watched for whole days."},
+      {q:"How did the Japanese treat the Europeans at first?", a:"They welcomed Portuguese traders and missionaries, and many Japanese converted to Christianity."},
+      {q:"Why did Hideyoshi ban Christian worship in 1587 and then expel all missionaries?", a:"Christian converts were destroying Buddhist shrines, and he feared missionaries and their converts would be loyal to Europeans instead of to him."},
+      {q:"Law in place by the 1630s to discourage European interference 1", a:"Nearly all Europeans were expelled and Christianity was banned; only Dutch merchants could still trade, at Nagasaki."},
+      {q:"Law in place by the 1630s to discourage European interference 2", a:"Foreign books were banned."},
+      {q:"Law in place by the 1630s to discourage European interference 3", a:"Japanese people couldn't travel abroad."},
+      {q:"Law in place by the 1630s to discourage European interference 4", a:"Building large ocean-going ships was banned."},
+      {q:"Analysis: Do you think this isolation that Japan created would overall help or hurt it economically? Why?", a:"Helped overall in this period: peace let farming, silver mining, banking, and trade inside Japan grow, and the Dutch and Chinese still traded. It hurt later, when Japan fell behind Western technology."}
     ]},
     {section:"Korea", items:[
-      {q:"How did Korea keep its identity?", a:"It kept its own language and created a simple alphabet in 1444."},
-      {q:"What happened to Korea between 1592 and the 1630s?", a:"With Ming help it fought off Japan, but the war weakened it, and the Manchu took over in the 1630s."},
-      {q:"Why was Korea called the Hermit Kingdom?", a:"Except for its ties with China, it stayed isolated from the rest of the world."}
+      {q:"Why did Korea earn the title of Hermit Kingdom during this time period?", a:"It cut itself off from the world except for close ties with China, especially after fighting off Japan in the 1590s and falling to the Manchu in the 1630s."},
+      {q:"What happened in 1444 that allows Korean to be one of the easiest writing systems to learn?", a:"King Sejong ordered a simple new alphabet, hangul, so even uneducated peasants could learn to read."}
     ]},
-    {section:"Short-answer practice", items:[
-      {q:"Give ONE similarity between Zheng He's voyages and Portuguese voyages.", a:"Both used armed ships to dominate ports and trade routes in the Indian Ocean."},
-      {q:"Give TWO differences between Zheng He's voyages and Portuguese voyages.", a:"Zheng He sought tribute and prestige while Portugal wanted a spice monopoly and profit; China stopped after 1433 while Portugal built lasting forts."},
-      {q:"Explain TWO similarities between China and Japan in dealing with European traders, 1450–1750.", a:"Both limited where Europeans could trade, and both distrusted missionaries at times."},
-      {q:"Explain ONE difference between China and Japan in dealing with European traders.", a:"China traded through Canton and let some Jesuits work at court, while Japan expelled nearly all Europeans and traded only with the Dutch."}
+    {section:"Extra Short-Answer Practice", items:[
+      {q:"Practice: Give ONE similarity between Zheng He's voyages and Portuguese voyages.", a:"Both used big armed fleets to show power over Indian Ocean ports and trade routes."},
+      {q:"Practice: Give TWO differences between Zheng He's voyages and Portuguese voyages.", a:"Zheng He wanted tribute and prestige while Portugal wanted a spice monopoly and profit, and China stopped after 1433 while Portugal built lasting forts."},
+      {q:"Practice: Explain TWO similarities between China and Japan in dealing with European traders, 1450 to 1750.", a:"Both limited where Europeans could trade, and both came to distrust Christian missionaries."},
+      {q:"Practice: Explain ONE difference between China and Japan in dealing with European traders.", a:"China traded through Canton and let some Jesuits work at court, while Japan expelled nearly all Europeans and traded only with the Dutch."}
     ]}
   ];
+
+  // Guide for the blank NOTES page in the unit packet
+  var NOTES_PAGE = {
+    intro:"Your packet has a full blank notes page for this chapter. The reading guide skips some of the vocab and a few big ideas, so put these on that page. It's all short enough to fit on one page.",
+    blocks:[
+      {title:"Vocab the reading guide never asks about", why:"These are on the packet's vocab list but no question covers them.", items:[
+        "<b>Forbidden City</b>: walled palace compound in Beijing where the Ming royal family lived",
+        "<b>Li Zicheng</b>: leader of the peasant revolt that took Beijing in 1644 and ended the Ming",
+        "<b>Tibet</b>: mountain land north of India that Kangxi made a Chinese protectorate",
+        "<b>Macau</b>: Portuguese base in China where Jesuits like Matteo Ricci worked",
+        "<b>Monopoly</b>: total control of a market, like Portugal wanted over spices",
+        "<b>Kyoto</b>: city Oda Nobunaga took in 1568",
+        "<b>Hans</b>: Japan's roughly 250 territories, each run by a daimyo",
+        "<b>Period of Great Peace</b>: Tokugawa rule from 1603 into the mid-1800s",
+        "<b>Journey to the West</b> (1590s): based on a monk's pilgrimage to India",
+        "<b>The Golden Lotus</b> (1610): China's first realistic novel",
+        "<b>The Dream of the Red Chamber</b> (1791): romance about aristocrats, in everyday Mandarin"
+      ]},
+      {title:"Why did Zheng He sail, and why did China stop?", why:"The Historical Perspectives box, good for SAQs.", items:[
+        "<b>Geoff Wade</b>: \"proto-colonialistic\" gunboat diplomacy to control ports and trade",
+        "<b>Jin Guo Ping and Wu Zhilian</b>: domestic politics, to show Yongle was the rightful emperor",
+        "Some historians: China saw itself as the middle of the world and needed nothing",
+        "<b>Zhang Jian</b>: the voyages were just too expensive"
+      ]},
+      {title:"Kangxi and Louis XIV", why:"Good compare question.", items:[
+        "Both: became ruler as a child, supported the arts and science, ruled in a golden age",
+        "Kangxi: 61 years, studied Western science, controlled Tibet",
+        "Louis XIV: 72 years, the Sun King, built Versailles"
+      ]},
+      {title:"Key dates", items:[
+        "1368 Ming, 1405 to 1433 Zheng He, 1444 Korean alphabet, 1511 Malacca, 1514 Portuguese in China",
+        "1568 Nobunaga takes Kyoto, 1587 Christianity banned, 1603 Tokugawa shogun, 1630s Japan closes",
+        "1644 Qing, 1661 Kangxi, 1736 Qianlong, 1793 letter to George III, 1796 White Lotus"
+      ]},
+      {title:"Big themes for the test", items:[
+        "Ming and Qing kept Confucian government and the civil service exam",
+        "China, Japan, and Korea all limited contact with Europeans",
+        "Gunpowder unified Japan, like the Gunpowder Empires in Chapter 19",
+        "European demand for tea, silk, and porcelain pulled American silver into China",
+        "Portugal built a trading post empire, not a land empire"
+      ]}
+    ]
+  };
 
   return {
     id:"20", num:20, short:"East Asia",
@@ -5288,7 +5537,7 @@ CH.push((function(){
     pages:"372–385", heading:"Chapter 20 Study Hub",
     blurb:"The Ming and Zheng He, Portugal's trading post empire, the Manchu Qing under Kangxi and Qianlong, Tokugawa Japan, and Korea the Hermit Kingdom.",
     cats:CATS, vocab:VOCAB, sheet:SHEET, tables:TABLES,
-    timeline:TIMELINE, contentQ:CONTENT_Q, tfQ:TF_Q, packet:PACKET
+    timeline:TIMELINE, contentQ:CONTENT_Q, tfQ:TF_Q, packet:PACKET, notesPage:NOTES_PAGE
   };
 })());
 
@@ -7030,11 +7279,11 @@ mc: [
  ["Why did the Ottoman, Safavid, and Mughal Empires rise in the same period?",
   ["Turkic leaders with gunpowder armies filled the power vacuum left by the Mongol khanates",
    "European powers helped Muslim rulers overthrow the Mongols in exchange for trading rights",
-   "A shared Shia faith united Turkic tribes from the Mediterranean to India",
-   "Each empire was founded by a son of Tamerlane, who divided his lands among his heirs at his death"],
+   "A shared Shi'a faith united Turkic tribes from the Mediterranean to India",
+   "Each empire was founded by a son of Timur, who divided his lands among his heirs at his death"],
   "All three were led by Turkic Muslims who relied on artillery and cannons.", "State-Building", 2],
  ["Why did Istanbul prosper after Mehmed II made it the Ottoman capital?",
-  ["It controlled the Bosporus Strait, the only waterway linking the Aegean and Black Seas",
+  ["It controlled the Bosporus, which connected Black Sea shipping with Mediterranean routes",
    "It had the only port on the Mediterranean that the Venetian navy could not reach",
    "It sat at the eastern end of the Silk Roads, where Chinese merchants unloaded goods",
    "It was surrounded by rich farmland that let the sultans stop taxing the peasants"],
@@ -7075,13 +7324,13 @@ mc: [
    "Jewish refugees were drafted into the Janissaries through the devshirme system.",
    "The Ottomans tolerated Jews only because Spain demanded that they take them in."],
   "Some accounts credit Jewish settlers with bringing the printing press. The elite was still always Muslim.", "Culture", 3],
- ["Ismail used Shia Islam to unify his empire and denied legitimacy to any Sunni. Which consequence would most directly follow?",
+ ["Ismail used Shi'a Islam to unify his empire and denied legitimacy to any Sunni. Which consequence would most directly follow?",
   ["Frequent hostility with the Sunni Ottoman Empire",
    "An alliance with the Ottomans against the Mughals in India",
    "The rapid spread of Sunni Islam throughout Persia under his heirs",
    "Peaceful relations with every Sunni state that bordered Persia"],
   "The Safavids were stopped at Tabriz in 1541, and the split still shapes Iraq and Iran.", "Culture", 3],
- ["Historical summary: Akbar gave Hindus government posts; he dropped the tax on non-Muslims for Hindus; he funded a Catholic church and Sikh land. Which relationship does this pattern illustrate?",
+ ["Historical summary: Akbar gave Hindus government posts; he ended the tax on non-Muslims; he funded a Catholic church and Sikh land. Which relationship does this pattern illustrate?",
   ["A ruler could use tolerance to hold together a religiously divided empire.",
    "Mughal rulers were forced by Hindu princes to give up control of religion.",
    "Akbar planned to convert all of India to Christianity through Catholic priests.",
@@ -7127,7 +7376,7 @@ mc: [
   ["To match the gunpowder strength of the rival Ottoman Empire.",
    "To prepare an invasion of Western Europe by sea.",
    "To convert his soldiers to Christianity through European teachers.",
-   "To replace the Shia clergy with foreign officials loyal to Europe."],
+   "To replace the Shi'a clergy with foreign officials loyal to Europe."],
   "He also drafted soldiers in a way similar to the Janissaries.", "State-Building", 3],
  ["Shah Abbas took the Strait of Hormuz from the Portuguese in 1622 with the help of English ships. Which interpretation best fits this evidence?",
   ["European rivalries could create openings for Asian rulers.",
@@ -7135,7 +7384,7 @@ mc: [
    "England had become an enemy of the Safavids and their trade.",
    "Portugal willingly handed the strait over to the Safavid shah."],
   "The Safavids had no real navy, and this began Britain's long interest in Iran.", "Environment", 3],
- ["After 1453, Islam replaced Orthodoxy, a sultan replaced the emperor, and Shariah replaced Justinian's law, yet Istanbul stayed the western end of the Silk Roads. Which statement best describes this?",
+ ["After 1453, Islam replaced Orthodoxy, a sultan replaced the emperor, and Sharia replaced Justinian's law, yet Istanbul stayed the western end of the Silk Roads. Which statement best describes this?",
   ["Political and religious change happened alongside economic continuity.",
    "The Ottoman conquest ended Constantinople's role in long-distance trade.",
    "Ottoman rule changed little about religion or government in the region.",
@@ -7148,9 +7397,9 @@ mc: [
    "Arab traders were the only merchants who accepted Mughal silver."],
   "Goods like textiles, spices, and gems were traded for gold and silver.", "Economics", 3],
  ["Which evidence most strongly qualifies the claim that Akbar's religious policy succeeded?",
-  ["His Din-i-Ilahi faith failed to win over his Hindu and Muslim subjects.",
+  ["His Din-i Ilahi faith failed to win over his Hindu and Muslim subjects.",
    "He gave grants of land and money to both Hindus and Muslims.",
-   "He invited Roman Catholic priests to Delhi to explain Christianity.",
+   "He invited Roman Catholic priests to his court to explain Christianity.",
    "He appointed Hindus as zamindars at both high and low levels."],
   "The other choices support the claim. Later rulers also brought back the tax on non-Muslims.", "Culture", 3],
  ["Which factor contributed to the decline of all three Islamic Gunpowder Empires?",
@@ -7158,7 +7407,127 @@ mc: [
    "All three were conquered by Russia during the eighteenth century.",
    "All three converted to Christianity after contact with Europeans.",
    "All three lost their capitals to the Mongols in the seventeenth century."],
-  "Others: weak leaders, harem politics, religious division, and falling behind in military technology.", "Economics", 3]
+  "Others: weak leaders, harem politics, religious division, and falling behind in military technology.", "Economics", 3],
+ ["Ottoman officials sold the right to collect taxes to individuals who paid the treasury in advance. Which consequence would most directly follow?",
+  ["Collectors could demand extra payments from taxpayers to make a profit.",
+   "The treasury lost all of its revenue to private collectors within a few years.",
+   "Peasants gained the right to choose which officials would collect their taxes.",
+   "The sultan stopped relying on tribute and commerce to pay for the military."],
+  "Tax farming raised money for the treasury, but collectors had a reason to squeeze taxpayers.", "Economics", 3],
+ ["Ottoman authorities let recognized religious communities handle some religious and family affairs under their own leaders. Which conclusion is best supported?",
+  ["Limited self-government could help a ruler govern a religiously diverse empire.",
+   "Religious communities governed themselves entirely without paying imperial taxes.",
+   "The sultan gave non-Muslims equal standing with Muslims in every legal matter.",
+   "The Ottoman state chiefly relied on Christian clergy to command its armed forces."],
+  "This was the millet system. The imperial government kept overall authority and still collected taxes.", "Social Structure", 3],
+ ["Which statement most carefully describes Ottoman policy toward Christians and Jews?",
+  ["Many could worship and trade, though they faced taxes Muslims did not pay.",
+   "They were forced to convert to Islam or leave Ottoman lands after 1453.",
+   "They enjoyed full equality with Muslims, including access to every office.",
+   "They were barred from all trade and confined to separate walled districts."],
+  "The policy combined accommodation with unequal treatment, such as the jizya.", "Social Structure", 3],
+ ["Babur defeated the Delhi Sultanate at Panipat in 1526 with a force that included gunpowder weapons. Which interpretation best fits this evidence?",
+  ["Firearms could help a smaller invading force establish a new dynasty.",
+   "Gunpowder weapons alone guaranteed that the Mughals would rule all of India.",
+   "The Delhi Sultanate fell because of a Portuguese naval blockade of its ports.",
+   "Babur won by uniting Hindu Rajput kingdoms in a religious war against Delhi."],
+  "\"Alone guaranteed\" overstates it. Later rulers still needed alliances and revenue to hold India.", "State-Building", 3],
+ ["Which evidence most strongly qualifies the claim that gunpowder weapons explain the success of the Ottoman, Safavid, and Mughal states?",
+  ["Rulers also needed revenue, alliances, and workable administration to hold land.",
+   "Mehmed II's cannon battered the walls that had long protected the Byzantine capital.",
+   "Babur's army used firearms and artillery to defeat the Delhi Sultanate at Panipat in 1526.",
+   "Shah Abbas I sought firearms and technical advice from abroad for his army."],
+  "The other choices support the claim. Weapons won battles; administration kept the territory.", "State-Building", 3],
+ ["Akbar formed alliances with Rajput elites and appointed them to high posts. Which conclusion is best supported?",
+  ["Cooperation with local elites helped a small ruling group govern a vast population.",
+   "Akbar intended to replace Islam with Hinduism as the empire's official faith.",
+   "The Rajputs forced Akbar to give up control of the army and the treasury in the north.",
+   "Mughal rulers chiefly relied on Hindu elites because Muslims refused to serve them."],
+  "The Mughal ruling circle was far smaller than the population it governed.", "State-Building", 3],
+ ["Which statement best compares the Ottoman devshirme with Mughal zamindars?",
+  ["One recruited state servants, while the other relied on local tax intermediaries.",
+   "Both took boys from Christian villages and trained them as elite infantry for the ruler.",
+   "Both were religious councils that advised rulers on Islamic law and court ritual.",
+   "One collected land revenue in India, while the other ran trade along the Bosporus."],
+  "Both supplied central rulers with personnel or revenue, but in different ways.", "Social Structure", 3],
+ ["Why would it be misleading to attribute Mughal decline only to Aurangzeb's religious policies?",
+  ["Costly Deccan wars, local revolts, and provincial autonomy also weakened rule.",
+   "Aurangzeb actually kept Akbar's policy of not collecting the jizya at all.",
+   "The Mughal Empire reached its greatest strength only after Aurangzeb's death.",
+   "Religious conflict played no part in any of the revolts against later Mughal rulers."],
+  "Foreign commercial pressure also mattered. Aurangzeb did restore the jizya.", "State-Building", 3],
+ ["Historical summary: English and Dutch trading companies won privileges in South Asia; Mughal authority weakened; the companies gained influence in regional politics. Which relationship does this pattern illustrate?",
+  ["Weakening central rule could give foreign merchants a larger political role.",
+   "European companies conquered the Mughal Empire immediately after Akbar's death.",
+   "Mughal rulers chiefly invited European companies to replace their zamindars.",
+   "Indian Ocean trade ended once European joint-stock companies arrived in India."],
+  "\"Immediately\" is the trap. The companies' role grew as Mughal power declined after 1707.", "Economics", 3],
+ ["From the perspective of Shah Ismail I, why would promoting Shi'a Islam strengthen his new state?",
+  ["It gave subjects a shared identity and supported his dynasty's claim to rule.",
+   "It won him an alliance with the Sunni Ottomans against the Mughals in India.",
+   "It let him end his reliance on firearms and the Qizilbash warriors for defense.",
+   "It persuaded European powers to hand him control of the Strait of Hormuz."],
+  "Shi'a Islam became the basis of Safavid identity and dynastic authority in Iran.", "Culture", 3],
+ ["Ottoman-Safavid wars were sharpened by Sunni-Shi'a rivalry, yet both sides also fought over strategic lands and trade routes. Which statement most carefully expresses this connection?",
+  ["Religious differences and economic interests could reinforce political rivalry.",
+   "Religious difference was the only real cause of every Ottoman-Safavid war.",
+   "Trade disputes caused the wars, and religion played no role in either state.",
+   "Both states fought chiefly to decide which one would control trade on the Indian Ocean."],
+  "The careful answer keeps both causes and avoids \"only\" or \"no role.\"", "State-Building", 3],
+ ["The Janissaries began as trained infantry serving the sultan, but later resisted changes that threatened their privileges. Which conclusion is best supported?",
+  ["A force created to centralize power could later become a check on rulers.",
+   "The Janissaries were always a threat to the sultan from the moment they formed.",
+   "The sultans disbanded the Janissaries soon after the capture of Constantinople.",
+   "Janissary resistance was chiefly caused by the Safavid promotion of Shi'a Islam."],
+  "At first they reduced the sultan's reliance on regional nobles; later they could pressure him.", "State-Building", 3],
+ ["The Ottomans lost at Lepanto in 1571 but continued to wield naval influence afterward. Which interpretation best fits this evidence?",
+  ["A major defeat could check a power without ending its influence.",
+   "Lepanto immediately ended Ottoman sea power across the Mediterranean.",
+   "The Ottoman navy was the strongest in the world for the next two centuries.",
+   "European fleets went on to capture Istanbul in the years after the battle."],
+  "Lepanto showed rivals could check the fleet, but it was not the end of Ottoman sea power.", "State-Building", 3],
+ ["A historian wants to study an empire's borders, neighboring rivals, and access to trade routes. Why would a map be more useful than a portrait of the ruler?",
+  ["A map shows spatial relationships; a portrait better shows claims about a ruler.",
+   "A portrait can never be used as historical evidence about any early modern empire.",
+   "A map proves that all subjects supported the ruler and benefited from his reign.",
+   "Portraits were banned in the Islamic empires, so none survive from this period."],
+  "Each source has its own use. A portrait shows how a ruler wanted his authority seen.", "Culture", 3],
+ ["A photograph of the Süleymaniye Mosque shows its size and design. Which claim can it NOT establish on its own?",
+  ["That all of the sultan's subjects supported him and benefited from the project.",
+   "That the Ottoman state could fund large and elaborate building projects in its capital.",
+   "That the builders used domes and minarets in the mosque's overall design.",
+   "That the sultan's patronage gave the capital a prominent place of worship."],
+  "A building shows patronage and design, not how every subject felt about the ruler.", "Culture", 3],
+ ["Shah Jahan commissioned the Taj Mahal as a tomb for his wife, and building it required extensive court resources and skilled labor. Which conclusion is best supported?",
+  ["A personal monument could also display a dynasty's wealth and power.",
+   "The Taj Mahal was built chiefly to serve as the Mughal capital's main mosque.",
+   "The project shows that the Mughal treasury was nearly empty under Shah Jahan.",
+   "Building the tomb was a purely private act with no political meaning at all."],
+  "It was both a personal monument and evidence of imperial power.", "Culture", 3],
+ ["Historical summary: Safavid revenue fell; leaders disputed the throne; rebels rose; Afghan forces captured Isfahan in 1722. Which relationship does this pattern illustrate?",
+  ["Internal weakness could leave a state unable to defend its own capital.",
+   "Foreign navies were the main threat to the survival of land-based empires.",
+   "The Ottomans conquered Isfahan after ending their rivalry with the Safavids.",
+   "Shah Abbas I's reforms caused the dynasty to collapse within his own lifetime."],
+  "The 1722 Siege of Isfahan made the dynasty's loss of control unmistakable.", "State-Building", 3],
+ ["Why are Ottoman coffeehouses useful evidence about urban life?",
+  ["They show spaces where people met for business, poetry, news, and ideas.",
+   "They show that the sultans banned all public meetings in their capital.",
+   "They show that coffee was grown chiefly on Ottoman farms in the Balkans.",
+   "They show that only the ulama were allowed to discuss politics or news."],
+  "Coffeehouses were places for conversation and the exchange of news and ideas.", "Culture", 2],
+ ["How did succession struggles threaten the Ottoman, Safavid, and Mughal dynasties?",
+  ["Rival claimants drew military and court factions into fights that weakened rule.",
+   "They let European trading companies choose each new ruler in all three of the empires.",
+   "They forced the dynasties to elect rulers through assemblies of the ulama.",
+   "They ended in each case with the dynasty's capital falling to the Mongols."],
+  "Aurangzeb, for example, fought his brothers for the throne.", "State-Building", 2],
+ ["Why is the devshirme difficult to describe as simply an opportunity?",
+  ["Some recruits rose high, but boys were taken from families by state force.",
+   "No boy taken through the devshirme ever rose above the rank of soldier.",
+   "Families paid the sultan large fees in order to have their sons chosen for service.",
+   "Recruits kept their Christian faith and could return home after training."],
+  "Recruits could reach high office, but recruitment was coercive.", "Social Structure", 3]
 ],
 tf: [
  ["The Ottoman Empire was the largest and most enduring of the Islamic Gunpowder Empires.", true, "One dynasty ruled it for over 600 years, until 1918.", "State-Building"],
@@ -7166,13 +7535,23 @@ tf: [
  ["Suleiman's armies captured Vienna in 1529, which caused great fear in Christian Europe.", false, "They besieged Vienna but failed to take it.", "State-Building"],
  ["The devshirme recruited Muslim peasant boys from Anatolia to serve as Janissaries.", false, "It took Christian boys from conquered lands in Europe.", "Social Structure"],
  ["In 1571, a mostly Spanish and Venetian force defeated the Ottomans at the Battle of Lepanto.", true, "This came after Suleiman's death.", "State-Building"],
- ["Ismail made Sunni Islam the unifying faith of the Safavid Empire.", false, "He used Shia Islam and denied legitimacy to Sunnis.", "Culture"],
+ ["Ismail made Sunni Islam the unifying faith of the Safavid Empire.", false, "He used Shi'a Islam and denied legitimacy to Sunnis.", "Culture"],
  ["The Safavid Empire fell after Sunni Pashtun rebels sacked Isfahan and Ottomans and Russians seized its lands.", true, "The Zand Dynasty replaced it in 1760.", "State-Building"],
- ["Babur, a descendant of Tamerlane, founded the Mughal Dynasty in the 1520s.", true, "His grandson was Akbar.", "State-Building"],
+ ["Babur, a descendant of Timur, founded the Mughal Dynasty in the 1520s.", true, "His grandson was Akbar.", "State-Building"],
  ["Akbar succeeded in banning sati and child marriage throughout the Mughal Empire.", false, "He tried, but in vain.", "Social Structure"],
  ["Shah Jahan built the Taj Mahal as a mosque for the people of Delhi.", false, "It is a tomb for his wife, in Agra.", "Culture"],
  ["Ottoman coffeehouses were places for business deals, poetry, and scholarly debate.", true, "They thrived even though Islamic law banned them.", "Culture"],
- ["Unlike the three Islamic empires, Russia modernized its army on Western European models and survived as an independent state.", true, "The Islamic empires did not modernize.", "State-Building"]
+ ["Unlike the three Islamic empires, Russia modernized its army on Western European models and survived as an independent state.", true, "The Islamic empires did not modernize.", "State-Building"],
+ ["Babur established Mughal rule in northern India after defeating the Delhi Sultanate at the First Battle of Panipat in 1526.", true, "His force included gunpowder weapons.", "State-Building"],
+ ["Shah Abbas I drove the Portuguese from Hormuz in 1622 chiefly with a Safavid war fleet.", false, "He relied on English ships; the Safavids had no real navy.", "Environment"],
+ ["The 1722 Siege of Isfahan ended with Ottoman forces capturing the Safavid capital.", false, "Afghan forces captured it.", "State-Building"],
+ ["Tax farmers paid the state for the right to collect taxes, which gave them reason to demand extra payments.", true, "It raised revenue but could burden taxpayers.", "Economics"],
+ ["Akbar's Din-i Ilahi replaced Hinduism and Islam as the main faith of most Mughal subjects.", false, "It attracted only a small circle at court.", "Culture"],
+ ["Aurangzeb restored the jizya and more explicitly favored Islamic law than Akbar had.", true, "Akbar had ended the tax on non-Muslims.", "Culture"],
+ ["Sikhism arose in Punjab as a branch of Islam introduced by Safavid missionaries.", false, "It arose amid Hindu-Muslim interaction and developed its own distinct teachings.", "Culture"],
+ ["Under the millet system, recognized religious communities handled some religious and family affairs while the imperial government kept overall authority.", true, "Community leaders helped the Ottomans govern a diverse empire.", "Social Structure"],
+ ["Mughal zamindars were Hindu warrior elites who formed military alliances with Akbar.", false, "Those were the Rajputs. Zamindars were local landholders who collected land revenue.", "Social Structure"],
+ ["The Ottoman Empire accepted some Jews expelled from Iberia, bringing commercial, professional, and cultural skills into its towns.", true, "Some became physicians, diplomats, and writers.", "Culture"]
 ]
 },
 
@@ -8714,6 +9093,16 @@ tf: [
     s.src = "/_vercel/insights/script.js";
     document.head.appendChild(s);
   })();
+</script>
+<!-- Microsoft Clarity: heatmaps and session recordings. Same rule as above: only
+     loads over http(s). Not on /admin, so the owner's own visits stay out. -->
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+    if (location.protocol !== "http:" && location.protocol !== "https:") return;
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "zpn341iaie");
 </script>
 </body>
 </html>
