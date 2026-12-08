@@ -66,3 +66,5 @@ Explanations are one or two short sentences saying why the answer is right, or w
 ## Analytics
 
 Vercel Web Analytics uses the plain-HTML snippet (not the npm package, which needs a build step): a small loader before `</body>` in `index.html` and `tests.html` that pulls `/_vercel/insights/script.js`. It only fires over http/https, so opening the file directly requests nothing. Nothing to do per chapter. `/admin` is left out on purpose, so the owner's own visits stay out of the numbers.
+
+Microsoft Clarity (heatmaps and session recordings, project id `zpn341iaie`) sits right after the Vercel loader in the same two pages, with the same http/https check. It loads `https://www.clarity.ms/tag/...`. Keep it off `/admin` too.
