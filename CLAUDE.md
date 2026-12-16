@@ -4,7 +4,7 @@ Single-file study site (`index.html`). Each chapter is a `CH.push((function(){ .
 
 ## Adding a new chapter (do all of this every time)
 
-1. **Chapter block**: copy an existing chapter's structure (vocab, sheet, tables, timeline, contentQ, tfQ, packet, optional notesPage). Use the next chapter number as `id`/`num`.
+1. **Chapter block**: copy an existing chapter's structure (vocab, sheet, tables, timeline, contentQ, tfQ, packet, optional notesPage, optional videos). Use the next chapter number as `id`/`num`.
 2. **Teacher material** (when the user sends Knowt sets or test screenshots):
    - Vocab definitions use the teacher's wording. Turn Knowt question-style cards ("What process transferred...?") into statements ("The process that transferred...").
    - AP value ratings go in `var AP = {term: rating}` and `ap:AP` in the return. Terms must match vocab terms exactly.
@@ -72,3 +72,7 @@ The hub page ends with `<footer class="site-foot">`: "Made by Dawid Pankiewicz",
 Vercel Web Analytics uses the plain-HTML snippet (not the npm package, which needs a build step): a small loader before `</body>` in `index.html` and `tests.html` that pulls `/_vercel/insights/script.js`. It only fires over http/https, so opening the file directly requests nothing. Nothing to do per chapter. `/admin` is left out on purpose, so the owner's own visits stay out of the numbers.
 
 Microsoft Clarity (heatmaps and session recordings, project id `zpn341iaie`) sits right after the Vercel loader in the same two pages, with the same http/https check. It loads `https://www.clarity.ms/tag/...`. Keep it off `/admin` too.
+
+## Videos tab
+
+A chapter can have `var VIDEOS = [{section, note?, items:[{topic, title, covers, url}]}]` and `videos:VIDEOS` in its return. The Videos tab shows only on chapters that have it (Chapter 20 has the Heimler's History videos), and reviews merge them like the other parts.

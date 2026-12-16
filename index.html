@@ -412,6 +412,17 @@
   #tqaList .packet-item{ border-left-color:var(--accent); }
   .packet-list.teacher .packet-item{ border-left-color:var(--accent); }
 
+  /* Videos tab */
+  .video-list{ display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:12px; margin-bottom:8px; }
+  .video-card{ display:flex; flex-direction:column; gap:6px; background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent-2);
+    border-radius:10px; padding:14px 17px; color:inherit; text-decoration:none; transition:border-color .25s, transform .25s var(--ease-out); }
+  .video-card:hover{ border-color:var(--border-strong); border-left-color:var(--accent); transform:translateY(-2px); }
+  .video-card:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+  .video-topic{ font-family:var(--font-mono); font-size:0.66rem; font-weight:600; color:var(--ink-faint); letter-spacing:0.08em; text-transform:uppercase; }
+  .video-title{ font-family:var(--font-display); font-weight:600; font-variation-settings:"opsz" 24, "SOFT" 30; font-size:1.02rem; line-height:1.35; margin:0; }
+  .video-covers{ color:var(--ink-soft); font-size:0.9rem; line-height:1.45; margin:0; }
+  .video-go{ margin-top:auto; padding-top:4px; font-size:0.82rem; font-weight:600; color:var(--accent-2); }
+
   /* AP value badges (teacher ratings) */
   .apb{ font-family:var(--font-mono); font-size:0.62rem; font-weight:700; letter-spacing:0.06em; border-radius:6px; padding:3px 7px;
     white-space:nowrap; border:1px solid transparent; font-variant-numeric:tabular-nums; }
@@ -599,6 +610,7 @@
       <button role="tab" id="tab-packet" aria-selected="false" aria-controls="panel-packet" tabindex="-1">Packet Answers</button>
       <button role="tab" id="tab-tqa" aria-selected="false" aria-controls="panel-tqa" tabindex="-1" hidden>Teacher Q&amp;A</button>
       <button role="tab" id="tab-notes" aria-selected="false" aria-controls="panel-notes" tabindex="-1" hidden>Notes Page</button>
+      <button role="tab" id="tab-videos" aria-selected="false" aria-controls="panel-videos" tabindex="-1" hidden>Videos</button>
     </nav></div>
   </div>
 
@@ -841,6 +853,11 @@
         <p class="notes-sub" id="notesIntro"></p>
       </div>
       <div class="notes-sheet" id="notesSheet"></div>
+    </section>
+
+    <!-- VIDEOS -->
+    <section id="panel-videos" class="panel" role="tabpanel" aria-labelledby="tab-videos" hidden>
+      <div id="videoList"></div>
     </section>
   </main>
   <footer class="site-foot">
@@ -5531,13 +5548,29 @@ CH.push((function(){
     ]
   };
 
+  // Heimler's History videos that line up with this chapter
+  var VIDEOS = [
+    {section:"Heimler's History: topic videos", note:"Heimler goes by AP unit and topic, not textbook chapter, so this chapter is spread across these.", items:[
+      {topic:"Unit 2 · Topic 3", title:"The Indian Ocean Trade Network, Explained", covers:"Zheng He's voyages and the trade network he sailed into.", url:"https://www.youtube.com/watch?v=r-D9F2TiirY"},
+      {topic:"Unit 3 · Topic 1", title:"Empires Expand", covers:"The Manchu conquest and Qing expansion.", url:"https://www.youtube.com/watch?v=kG_A3ET3foc"},
+      {topic:"Unit 3 · Topic 2", title:"Empires: Administration", covers:"How Kangxi and Qianlong ran the Qing.", url:"https://www.youtube.com/watch?v=Dmy4qP2lLHw"},
+      {topic:"Unit 4 · Topic 2", title:"Causes of European Exploration", covers:"Why Portugal went looking for sea routes to Asia.", url:"https://www.youtube.com/watch?v=h3m5yT8DaZ8"},
+      {topic:"Unit 4 · Topic 4", title:"Maritime Empires Established", covers:"Portugal's trading post empire: Hormuz, Goa, Malacca.", url:"https://www.youtube.com/watch?v=KeEiIhNvCeY"},
+      {topic:"Unit 4 · Topic 5", title:"Maritime Empires Developed & Maintained", covers:"Tokugawa Japan shutting out Europeans and Qing limits on trade.", url:"https://www.youtube.com/watch?v=h8UIo1HokAE"}
+    ]},
+    {section:"Heimler's History: unit reviews", items:[
+      {topic:"Unit 3 review", title:"AP World Unit 3 Review", covers:"All of the land-based empires, including the Qing.", url:"https://www.youtube.com/watch?v=dOdU3J39mFk"},
+      {topic:"Unit 4 review", title:"AP World Unit 4 Review", covers:"All of the maritime empires and European exploration.", url:"https://www.youtube.com/watch?v=JnmHOBcILmg"}
+    ]}
+  ];
+
   return {
     id:"20", num:20, short:"East Asia",
     title:"East Asian Stability Meets Foreign Traders", years:"1368–1800 C.E.",
     pages:"372–385", heading:"Chapter 20 Study Hub",
     blurb:"The Ming and Zheng He, Portugal's trading post empire, the Manchu Qing under Kangxi and Qianlong, Tokugawa Japan, and Korea the Hermit Kingdom.",
     cats:CATS, vocab:VOCAB, sheet:SHEET, tables:TABLES,
-    timeline:TIMELINE, contentQ:CONTENT_Q, tfQ:TF_Q, packet:PACKET, notesPage:NOTES_PAGE
+    timeline:TIMELINE, contentQ:CONTENT_Q, tfQ:TF_Q, packet:PACKET, notesPage:NOTES_PAGE, videos:VIDEOS
   };
 })());
 
@@ -7915,6 +7948,7 @@ tf: [
       apTF:each(function(c){ return c.apTF.map(tf(c)); }),
       packet:each(function(c){ return c.packet.map(function(sec){ return {section:sec.section, chNum:c.num, items:sec.items}; }); }),
       teacherQA:each(function(c){ return c.teacherQA || []; }),
+      videos:each(function(c){ return (c.videos || []).map(function(g){ return Object.assign({}, g, {chTag:chTag(c)}); }); }),
       tqaSections:tqa.map(function(c){ return {section:c.title, chNum:c.num, items:c.teacherQA}; }),
       notesPage:withNotes.length ? {
         intro:"The notes-page guides from " + (withNotes.length === 1 ? "Chapter " + withNotes[0].num : "Chapters " + withNotes.map(function(c){ return c.num; }).join(", ")) + ", one after another.",
@@ -8148,12 +8182,13 @@ tf: [
     $("tab-tqa").hidden = !(cur.teacherQA && cur.teacherQA.length);
     tqaPanel.reset();
     renderNotesPage();
+    renderVideos();
     renderSiteBanners();
     selectTab("sheet", false);
   }
 
   /* =======================  TABS  ======================= */
-  var TABS = ["sheet","vocab","cards","quiz","time","packet","tqa","notes"];
+  var TABS = ["sheet","vocab","cards","quiz","time","packet","tqa","notes","videos"];
   var curTab = "sheet", tabToken = 0;
   var tabInk = $("tabInk");
 
@@ -8962,6 +8997,23 @@ tf: [
     $("notesSheet").innerHTML = np.blocks.map(function(b, i){
       return '<div class="notes-block"><h3><span class="n">'+String(i+1).padStart(2,"0")+'</span>'+b.title+'</h3>'+
         (b.why ? '<p class="why">'+b.why+'</p>' : '')+'<ul>'+b.items.map(function(x){ return '<li>'+x+'</li>'; }).join("")+'</ul></div>';
+    }).join("");
+  }
+
+  /* =======================  VIDEOS  ======================= */
+  function renderVideos(){
+    var groups = cur.videos || [];
+    $("tab-videos").hidden = !groups.length;
+    $("videoList").innerHTML = groups.map(function(g, gi){
+      return '<h2 class="packet-section">'+(g.chTag || '')+'<span class="n">'+String(gi+1).padStart(2,"0")+'</span> '+esc(g.section)+'</h2>'+
+        (g.note ? '<p class="packet-note">'+esc(g.note)+'</p>' : '')+
+        '<div class="video-list">'+g.items.map(function(v){
+          return '<a class="video-card" href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer">'+
+            (v.topic ? '<span class="video-topic">'+esc(v.topic)+'</span>' : '')+
+            '<h3 class="video-title">'+esc(v.title)+'</h3>'+
+            (v.covers ? '<p class="video-covers">'+esc(v.covers)+'</p>' : '')+
+            '<span class="video-go">Watch on YouTube \u2197</span></a>';
+        }).join("")+'</div>';
     }).join("");
   }
 
